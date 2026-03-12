@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Leaf, BarChart3, Users, Sprout, ArrowRight } from 'lucide-react';
 import Testimonials from '../../components/sections/Testimonials';
+import Pricing from '../../components/sections/Pricing';
 
 export default function Home() {
     return (
@@ -65,6 +66,9 @@ export default function Home() {
 
             {/* Testimonials Section */}
             <Testimonials />
+
+            {/* Pricing Section */}
+            <Pricing />
         </div>
     );
 }
