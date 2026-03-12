@@ -13,6 +13,18 @@ import PageBanner from '../../components/common/PageBanner';
 export default function Login() {
     const navigate = useNavigate();
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+
+    const handleQuickLogin = (role) => {
+        if (role === 'agriculteur') {
+            setEmail('agriculteur@recolty.tn');
+            setPassword('agri123');
+        } else if (role === 'agence') {
+            setEmail('agence@recolty.tn');
+            setPassword('agence123');
+        }
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -109,6 +121,8 @@ export default function Login() {
                                                     type="text"
                                                     placeholder="votre@email.com"
                                                     className="h-14 rounded-2xl border-slate-100"
+                                                    value={email}
+                                                    onChange={(e) => setEmail(e.target.value)}
                                                     required
                                                 />
                                             </div>
@@ -123,6 +137,8 @@ export default function Login() {
                                                     type="password"
                                                     placeholder="••••••••"
                                                     className="h-14 rounded-2xl border-slate-100"
+                                                    value={password}
+                                                    onChange={(e) => setPassword(e.target.value)}
                                                     required
                                                 />
                                             </div>
@@ -176,6 +192,29 @@ export default function Login() {
                                                 Créer un compte
                                             </Link>
                                         </p>
+
+                                        {/* Quick Access Section */}
+                                        <div className="pt-6 border-t border-slate-50">
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-4">Accès Rapide (Test)</p>
+                                            <div className="flex gap-3">
+                                                <Button
+                                                    type="button"
+                                                    variant="outline"
+                                                    onClick={() => handleQuickLogin('agriculteur')}
+                                                    className="flex-1 text-xs h-10 rounded-xl border-slate-200 hover:bg-slate-50 font-bold"
+                                                >
+                                                    Agriculteur
+                                                </Button>
+                                                <Button
+                                                    type="button"
+                                                    variant="outline"
+                                                    onClick={() => handleQuickLogin('agence')}
+                                                    className="flex-1 text-xs h-10 rounded-xl border-slate-200 hover:bg-slate-50 font-bold"
+                                                >
+                                                    Agence
+                                                </Button>
+                                            </div>
+                                        </div>
                                     </CardContent>
                                 </Card>
                             </motion.div>
