@@ -20,19 +20,32 @@ export default function Login() {
         if (role === 'agriculteur') {
             setEmail('agriculteur@recolty.tn');
             setPassword('agri123');
+            localStorage.setItem('userRole', 'farmer');
+            window.location.href = '/dashboard/farmer';
         } else if (role === 'agence') {
             setEmail('agence@recolty.tn');
             setPassword('agence123');
+            localStorage.setItem('userRole', 'admin');
+            window.location.href = '/dashboard/admin';
         }
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
+
+        let role = 'farmer';
+        if (email.includes('agence')) {
+            role = 'admin';
+        }
+
+        localStorage.setItem('userRole', role);
+
         // Simulate auth logic
         await new Promise(resolve => setTimeout(resolve, 1500));
         setIsSubmitting(false);
-        navigate('/dashboard');
+
+        window.location.href = role === 'admin' ? '/dashboard/admin' : '/dashboard/farmer';
     };
 
     return (
