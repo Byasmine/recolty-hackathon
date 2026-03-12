@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Leaf, BarChart3, Users, Sprout, ArrowRight } from 'lucide-react';
+import Testimonials from '../../components/sections/Testimonials';
 
 export default function Home() {
     return (
@@ -61,6 +62,9 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+
+            {/* Testimonials Section */}
+            <Testimonials />
         </div>
     );
 }
