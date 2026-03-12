@@ -1,11 +1,40 @@
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Leaf, User, Mail, Lock, Phone } from 'lucide-react';
+import { Leaf, User, Mail, Lock, Phone, Globe, Map, MapPin } from 'lucide-react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import PageBanner from '../../components/common/PageBanner';
 
+const tunisiaLocations = {
+    "Ariana": ["Ariana Ville", "Ettadhamen", "La Soukra", "Mnihla", "Raoued"],
+    "Béja": ["Béja Nord", "Béja Sud", "Medjez el-Bab", "Testour"],
+    "Ben Arous": ["Ben Arous", "El Mourouj", "Ezzahra", "Radès", "Hammam Lif"],
+    "Bizerte": ["Bizerte Nord", "Bizerte Sud", "Menzel Bourguiba", "Mateur", "Ras Jebel"],
+    "Gabès": ["Gabès Médina", "Gabès Ouest", "Gabès Sud", "Mareth"],
+    "Gafsa": ["Gafsa Nord", "Gafsa Sud", "Metlaoui", "Redeyef"],
+    "Jendouba": ["Jendouba Ville", "Tabarka", "Aïn Draham"],
+    "Kairouan": ["Kairouan Nord", "Kairouan Sud", "Bou Hajla"],
+    "Kasserine": ["Kasserine Nord", "Sbeïtla", "Thala"],
+    "Kébili": ["Kébili Ville", "Douz"],
+    "Le Kef": ["Le Kef Ville", "Dahmani"],
+    "Mahdia": ["Mahdia Ville", "El Jem", "Ksour Essef"],
+    "Manouba": ["Manouba Ville", "Denden", "Douar Hicher"],
+    "Médenine": ["Médenine Ville", "Zarzis", "Houmt Souk", "Midoun"],
+    "Monastir": ["Monastir Ville", "Moknine", "Ksar Hellal"],
+    "Nabeul": ["Nabeul Ville", "Hammamet", "Korba", "Soliman", "Menzel Temime"],
+    "Sfax": ["Sfax Médina", "Sfax Ouest", "Sfax Sud", "Sakiet Ezzit", "Sakiet Eddaier"],
+    "Sidi Bouzid": ["Sidi Bouzid Ville", "Regueb"],
+    "Siliana": ["Siliana Ville", "Makthar"],
+    "Sousse": ["Sousse Ville", "Hammam Sousse", "Akouda", "M'saken", "Kalaâ Kebira"],
+    "Tataouine": ["Tataouine Ville", "Ghomrassen"],
+    "Tozeur": ["Tozeur Ville", "Nefta"],
+    "Tunis": ["Tunis Médina", "Le Bardo", "La Marsa", "Carthage", "La Goulette", "Sidi Bou Saïd"],
+    "Zaghouan": ["Zaghouan Ville", "El Fahs"]
+};
+
 export default function Register() {
     const navigate = useNavigate();
+    const [selectedGov, setSelectedGov] = useState('');
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -60,6 +89,63 @@ export default function Register() {
                                         <Phone className="h-5 w-5 text-slate-400" />
                                     </div>
                                     <input id="phone" type="tel" className="focus:ring-brand focus:border-brand block w-full pl-10 sm:text-sm border-slate-300 rounded-xl py-3 px-4 bg-slate-50 border outline-none" placeholder="+33 6 12 34 56 78" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label htmlFor="region" className="block text-sm font-medium text-slate-700">Région</label>
+                                <div className="mt-1 relative rounded-xl shadow-sm">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <Globe className="h-5 w-5 text-slate-400" />
+                                    </div>
+                                    <select id="region" required defaultValue="" className="block w-full pl-10 sm:text-sm border-slate-300 rounded-xl py-3 px-4 bg-slate-50 border outline-none focus:ring-brand focus:border-brand">
+                                        <option value="" disabled>Sélectionner une région</option>
+                                        <option value="nord">Nord</option>
+                                        <option value="centre">Centre</option>
+                                        <option value="sud">Sud</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label htmlFor="gov" className="block text-sm font-medium text-slate-700">Gouvernorat</label>
+                                    <div className="mt-1 relative rounded-xl shadow-sm">
+                                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <Map className="h-5 w-5 text-slate-400" />
+                                        </div>
+                                        <select
+                                            id="gov"
+                                            required
+                                            value={selectedGov}
+                                            onChange={(e) => setSelectedGov(e.target.value)}
+                                            className="block w-full pl-10 sm:text-sm border-slate-300 rounded-xl py-3 px-4 bg-slate-50 border outline-none focus:ring-brand focus:border-brand"
+                                        >
+                                            <option value="" disabled>Gouvernorat</option>
+                                            {Object.keys(tunisiaLocations).map(gov => (
+                                                <option key={gov} value={gov}>{gov}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label htmlFor="city" className="block text-sm font-medium text-slate-700">Ville</label>
+                                    <div className="mt-1 relative rounded-xl shadow-sm">
+                                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <MapPin className="h-5 w-5 text-slate-400" />
+                                        </div>
+                                        <select
+                                            id="city"
+                                            required
+                                            disabled={!selectedGov}
+                                            className="block w-full pl-10 sm:text-sm border-slate-300 rounded-xl py-3 px-4 bg-slate-50 border outline-none focus:ring-brand focus:border-brand"
+                                        >
+                                            <option value="" disabled selected>Ville</option>
+                                            {selectedGov && tunisiaLocations[selectedGov].map(city => (
+                                                <option key={city} value={city}>{city}</option>
+                                            ))}
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
 
