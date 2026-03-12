@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Leaf, Mail, Lock } from 'lucide-react';
+import { Leaf, User, Lock } from 'lucide-react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import PageBanner from '../../components/common/PageBanner';
@@ -35,21 +35,22 @@ export default function Login() {
                     <div className="bg-white py-8 px-4 shadow-sm sm:rounded-3xl sm:px-10 border border-slate-100">
                         <form className="space-y-6" onSubmit={handleSubmit}>
                             <div>
-                                <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-                                    Adresse email
+                                <label htmlFor="username" className="block text-sm font-medium text-slate-700">
+                                    Nom d'utilisateur
                                 </label>
                                 <div className="mt-1 relative rounded-xl shadow-sm">
                                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <Mail className="h-5 w-5 text-slate-400" />
+                                        <User className="h-5 w-5 text-slate-400" />
                                     </div>
                                     <input
-                                        id="email"
-                                        name="email"
-                                        type="email"
-                                        autoComplete="email"
+                                        id="username"
+                                        name="username"
+                                        type="text"
+                                        autoComplete="username"
                                         required
                                         className="focus:ring-brand focus:border-brand block w-full pl-10 sm:text-sm border-slate-300 rounded-xl py-3 px-4 bg-slate-50 border outline-none"
-                                        placeholder="nom@exemple.com"
+                                        placeholder="Ex: jean.dupont"
+                                        value="Oussama.Naya"
                                     />
                                 </div>
                             </div>
