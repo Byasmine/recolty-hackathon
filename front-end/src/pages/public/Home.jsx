@@ -3,6 +3,7 @@ import { Leaf, BarChart3, Users, Sprout, ArrowRight } from 'lucide-react';
 import Testimonials from '../../components/sections/Testimonials';
 import Pricing from '../../components/sections/Pricing';
 import FeatureSteps from '../../components/sections/FeatureSteps';
+import FAQ from '../../components/sections/FAQ';
 
 export default function Home() {
     return (
@@ -44,6 +45,9 @@ export default function Home() {
 
             {/* Pricing Section */}
             <Pricing />
+
+            {/* FAQ Section */}
+            <FAQ />
         </div>
     );
 }
