@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Leaf, Mail, Lock } from 'lucide-react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
+import PageBanner from '../../components/common/PageBanner';
 
 export default function Login() {
     const navigate = useNavigate();
@@ -13,24 +14,19 @@ export default function Login() {
     };
 
     return (
-        <>
+        <div className="min-h-screen bg-slate-50 flex flex-col">
             <Header />
-            <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-                <div className="sm:mx-auto sm:w-full sm:max-w-md">
-                    <div className="flex justify-center">
-                        <Link to="/" className="flex items-center gap-2 group">
-                            <div className="bg-brand text-white p-3 rounded-2xl shadow-brand/20 shadow-lg">
-                                <Leaf size={32} />
-                            </div>
-                        </Link>
-                    </div>
-                    <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900">
-                        Bon retour !
-                    </h2>
-                    <p className="mt-2 text-center text-sm text-slate-600">
-                        Ou{' '}
+            <PageBanner
+                title="Connexion"
+                description="Accédez à votre espace professionnel"
+            />
+
+            <div className="flex-grow flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+                <div className="sm:mx-auto sm:w-full sm:max-w-md text-center mb-8 px-4">
+                    <p className="mt-2 text-sm text-slate-600">
+                        Vous n'avez pas de compte ?{' '}
                         <Link to="/register" className="font-medium text-brand hover:text-brand-dark">
-                            créer un compte gratuitement
+                            Créer un compte gratuitement
                         </Link>
                     </p>
                 </div>
@@ -111,6 +107,6 @@ export default function Login() {
                 </div>
             </div>
             <Footer />
-        </>
+        </div>
     );
 }

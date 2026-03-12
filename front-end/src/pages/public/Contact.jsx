@@ -1,15 +1,15 @@
 import { Mail, Phone, MapPin } from 'lucide-react';
+import PageBanner from '../../components/common/PageBanner';
 
 export default function Contact() {
     return (
-        <div className="bg-slate-50 py-16">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h1 className="text-4xl font-extrabold text-slate-900 mb-4">Contactez-nous</h1>
-                    <p className="text-xl text-slate-600">
-                        Une question sur notre plateforme ? Envie de déployer Recolty dans votre entreprise ? Notre équipe est là pour vous accompagner.
-                    </p>
-                </div>
+        <div className="bg-slate-50 min-h-screen">
+            <PageBanner
+                title="Contactez-nous"
+                description="Une question sur notre plateforme ? Envie de déployer Recolty dans votre entreprise ? Notre équipe est là pour vous accompagner."
+            />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
                 <div className="grid lg:grid-cols-2 gap-12 bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
                     <div className="p-8 lg:p-12 bg-brand text-white">

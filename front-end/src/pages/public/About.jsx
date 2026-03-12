@@ -1,15 +1,15 @@
 import { Leaf, Shield, Globe2 } from 'lucide-react';
+import PageBanner from '../../components/common/PageBanner';
 
 export default function About() {
     return (
-        <div className="bg-slate-50 py-16">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h1 className="text-4xl font-extrabold text-slate-900 mb-4">À propos de Recolty</h1>
-                    <p className="text-xl text-slate-600">
-                        Notre mission est de digitaliser et d'optimiser l'agriculture en fournissant aux exploitants des outils intelligents pour gérer chaque aspect de leur activité.
-                    </p>
-                </div>
+        <div className="bg-slate-50 min-h-screen">
+            <PageBanner
+                title="À propos de Recolty"
+                description="Notre mission est de digitaliser et d'optimiser l'agriculture en fournissant aux exploitants des outils intelligents pour gérer chaque aspect de leur activité."
+            />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
                 <div className="grid md:grid-cols-3 gap-8 mt-12">
                     <div className="bg-white p-8 rounded-3xl text-center shadow-sm border border-slate-100">
