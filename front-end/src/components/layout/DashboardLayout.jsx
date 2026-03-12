@@ -33,7 +33,7 @@ export default function DashboardLayout() {
 
     const bottomNav = [
         { name: 'Support Technique', icon: Bell, href: '#' },
-        { name: 'Mon Compte', icon: User, href: '#' },
+        { name: 'Mon Compte', icon: User, href: '/dashboard/account' },
     ];
 
     return (

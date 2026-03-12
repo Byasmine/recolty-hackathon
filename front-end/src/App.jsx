@@ -9,6 +9,7 @@ import FarmerDashboard from './pages/private/FarmerDashboard';
 import Projects from './pages/private/Projects';
 import Messaging from './pages/private/Messaging';
 import Employees from './pages/private/Employees';
+import Account from './pages/private/Account';
 import PublicLayout from './components/layout/PublicLayout';
 import DashboardLayout from './components/layout/DashboardLayout';
 
@@ -40,6 +41,7 @@ function App() {
           <Route path="/dashboard/projects" element={<Projects />} />
           <Route path="/dashboard/messages" element={<Messaging />} />
           <Route path="/dashboard/employees" element={<Employees />} />
+          <Route path="/dashboard/account" element={<Account />} />
           <Route path="/dashboard/*" element={<Navigate to="/dashboard" replace />} />
         </Route>
 
