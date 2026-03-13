@@ -494,7 +494,11 @@ const resources = {
                     "total_advances": "Avances",
                     "net": "Net",
                     "give_advance": "Donner une avance",
-                    "add_advance_btn": "Ajouter"
+                    "add_advance_btn": "Ajouter",
+                    "pointage_history": "Historique du Pointage",
+                    "pointage_date": "Date",
+                    "pointage_status": "Statut",
+                    "no_pointage": "Aucun pointage trouvé pour cette période."
                 },
                 "transactions": {
                     "title": "Gestion Financière",
@@ -1045,7 +1049,11 @@ const resources = {
                     "total_advances": "Advances",
                     "net": "Net",
                     "give_advance": "Give an advance",
-                    "add_advance_btn": "Add"
+                    "add_advance_btn": "Add",
+                    "pointage_history": "Attendance History",
+                    "pointage_date": "Date",
+                    "pointage_status": "Status",
+                    "no_pointage": "No attendance records found for this period."
                 },
                 "transactions": {
                     "title": "Financial Management",
@@ -1596,7 +1604,11 @@ const resources = {
                     "total_advances": "السلف",
                     "net": "صافي",
                     "give_advance": "منح سلفة",
-                    "add_advance_btn": "إضافة"
+                    "add_advance_btn": "إضافة",
+                    "pointage_history": "سجل الحضور",
+                    "pointage_date": "التاريخ",
+                    "pointage_status": "الحالة",
+                    "no_pointage": "لا توجد سجلات حضور لهذه الفترة."
                 },
                 "transactions": {
                     "title": "الإدارة المالية",
