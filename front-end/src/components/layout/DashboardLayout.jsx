@@ -25,8 +25,8 @@ export default function DashboardLayout() {
         { name: 'Mes Projets', icon: Briefcase, href: '/dashboard/projects' },
         { name: 'Messagerie', icon: MessageSquare, href: '/dashboard/messages' },
         { name: 'Mes Employés', icon: Users, href: '/dashboard/employees' },
-        { name: 'Météo Locale', icon: CloudRain, href: '#' },
-        { name: 'Paramètres', icon: Settings, href: '#' },
+        { name: 'Météo Locale', icon: CloudRain, href: '/dashboard/weather' },
+        { name: 'Paramètres', icon: Settings, href: '/dashboard/settings' },
     ];
 
     const navigation = userRole === 'farmer' ? farmerNavigation : adminNavigation;
