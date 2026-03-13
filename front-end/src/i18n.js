@@ -429,6 +429,33 @@ const resources = {
                     "join_date": "Date d'inscription",
                     "status": "Statut",
                     "action": "Action"
+                },
+                "menu": {
+                    "dashboard": "Dashboard",
+                    "farmers": "Gestion Agriculteurs",
+                    "projects": "Tous les Projets",
+                    "team": "Gestion de l'Équipe",
+                    "news": "Actualités",
+                    "payments": "Transactions Plateforme"
+                },
+                "team": {
+                    "title": "Gestion de l'Équipe",
+                    "subtitle": "Gérez les administrateurs et le personnel de support de Recolty.",
+                    "add_btn": "Ajouter Membre",
+                    "table": {
+                        "member": "Membre",
+                        "role": "Rôle",
+                        "email": "Email",
+                        "status": "Statut",
+                        "actions": "Actions"
+                    },
+                    "roles": {
+                        "admin": "Administrateur",
+                        "support": "Support Client",
+                        "agronomist": "Expert Agronome"
+                    },
+                    "status_active": "Actif",
+                    "status_inactive": "Inactif"
                 }
             },
             "farmer_dashboard": {
@@ -1011,6 +1038,33 @@ const resources = {
                     "join_date": "Join Date",
                     "status": "Status",
                     "action": "Action"
+                },
+                "menu": {
+                    "dashboard": "Dashboard",
+                    "farmers": "Farmer Management",
+                    "projects": "Global Projects",
+                    "team": "Team Management",
+                    "news": "News",
+                    "payments": "Platform Payments"
+                },
+                "team": {
+                    "title": "Team Management",
+                    "subtitle": "Manage Recolty administrators and support staff.",
+                    "add_btn": "Add Member",
+                    "table": {
+                        "member": "Member",
+                        "role": "Role",
+                        "email": "Email",
+                        "status": "Status",
+                        "actions": "Actions"
+                    },
+                    "roles": {
+                        "admin": "Administrator",
+                        "support": "Customer Support",
+                        "agronomist": "Agronomist Expert"
+                    },
+                    "status_active": "Active",
+                    "status_inactive": "Inactive"
                 }
             },
             "farmer_dashboard": {
@@ -1593,6 +1647,33 @@ const resources = {
                     "join_date": "تاريخ التسجيل",
                     "status": "الحالة",
                     "action": "إجراء"
+                },
+                "menu": {
+                    "dashboard": "لوحة التحكم",
+                    "farmers": "إدارة المزارعين",
+                    "projects": "جميع المشاريع",
+                    "team": "إدارة الفريق",
+                    "news": "الأخبار",
+                    "payments": "معاملات المنصة"
+                },
+                "team": {
+                    "title": "إدارة الفريق",
+                    "subtitle": "إدارة مسؤولي وموظفي دعم Recolty.",
+                    "add_btn": "إضافة عضو",
+                    "table": {
+                        "member": "العضو",
+                        "role": "الدور",
+                        "email": "البريد الإلكتروني",
+                        "status": "الحالة",
+                        "actions": "الإجراءات"
+                    },
+                    "roles": {
+                        "admin": "مدير",
+                        "support": "دعم العملاء",
+                        "agronomist": "خبير زراعي"
+                    },
+                    "status_active": "نشط",
+                    "status_inactive": "غير نشط"
                 }
             },
             "farmer_dashboard": {

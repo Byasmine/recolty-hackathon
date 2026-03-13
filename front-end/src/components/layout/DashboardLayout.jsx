@@ -14,13 +14,12 @@ export default function DashboardLayout() {
     const userRole = localStorage.getItem('userRole') || 'farmer';
 
     const adminNavigation = [
-        { name: 'Dashboard', icon: LayoutDashboard, href: '/dashboard/admin' },
-        { name: 'Crop Management', icon: Leaf, href: '#' },
-        { name: 'Soil & Water', icon: Droplets, href: '#' },
-        { name: 'Weather', icon: CloudRain, href: '#' },
-        { name: 'Equipment', icon: Wrench, href: '#' },
-        { name: 'Task Management', icon: Settings, href: '#' },
-        { name: 'Labor Management', icon: Users, href: '#' },
+        { name: t('admin_dashboard.menu.dashboard'), icon: LayoutDashboard, href: '/dashboard/admin' },
+        { name: t('admin_dashboard.menu.farmers'), icon: Leaf, href: '/dashboard/admin/farmers' },
+        { name: t('admin_dashboard.menu.projects'), icon: Briefcase, href: '/dashboard/admin/projects' },
+        { name: t('admin_dashboard.menu.team'), icon: Users, href: '/dashboard/admin/team' },
+        { name: t('admin_dashboard.menu.news'), icon: Newspaper, href: '/dashboard/news' },
+        { name: t('admin_dashboard.menu.payments'), icon: CreditCard, href: '/dashboard/payments' },
     ];
 
     const farmerNavigation = [

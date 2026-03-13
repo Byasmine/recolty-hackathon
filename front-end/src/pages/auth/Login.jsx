@@ -38,7 +38,7 @@ export default function Login() {
         setIsSubmitting(true);
 
         let role = 'farmer';
-        if (email.includes('agence')) {
+        if (email.includes('agence') || email.includes('admin')) {
             role = 'admin';
         }
 
@@ -215,7 +215,7 @@ export default function Login() {
                                         {/* Quick Access Section */}
                                         <div className="pt-6 border-t border-slate-50">
                                             <p className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-4">{t('login.quick_access')}</p>
-                                            <div className="flex gap-3">
+                                            <div className="flex gap-3 mb-4">
                                                 <Button
                                                     type="button"
                                                     variant="outline"
@@ -232,6 +232,26 @@ export default function Login() {
                                                 >
                                                     {t('common.admin')}
                                                 </Button>
+                                            </div>
+
+                                            {/* Test Credentials */}
+                                            <div className="grid grid-cols-2 gap-2 text-[11px]">
+                                                {/* Farmer */}
+                                                <div className="bg-brand/5 border border-brand/10 rounded-2xl p-3 space-y-1">
+                                                    <p className="font-black text-brand uppercase tracking-widest text-[10px] flex items-center gap-1">
+                                                        🌾 {t('common.farmer')}
+                                                    </p>
+                                                    <p className="text-slate-500"><span className="font-bold text-slate-700">User:</span> oussama.naya</p>
+                                                    <p className="text-slate-500"><span className="font-bold text-slate-700">Pass:</span> agri123</p>
+                                                </div>
+                                                {/* Admin */}
+                                                <div className="bg-purple-50 border border-purple-100 rounded-2xl p-3 space-y-1">
+                                                    <p className="font-black text-purple-500 uppercase tracking-widest text-[10px] flex items-center gap-1">
+                                                        🛡️ Admin
+                                                    </p>
+                                                    <p className="text-slate-500"><span className="font-bold text-slate-700">User:</span> admin.recolty</p>
+                                                    <p className="text-slate-500"><span className="font-bold text-slate-700">Pass:</span> agence123</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </CardContent>

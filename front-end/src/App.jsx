@@ -25,6 +25,11 @@ import ProjectTransactions from './pages/private/project/ProjectTransactions';
 import ProjectExtraTransactions from './pages/private/project/ProjectExtraTransactions';
 import ProjectMonitoring from './pages/private/project/ProjectMonitoring';
 
+// Admin sub-pages
+import AdminFarmers from './pages/private/admin/AdminFarmers';
+import AdminProjects from './pages/private/admin/AdminProjects';
+import AdminTeam from './pages/private/admin/AdminTeam';
+
 function App() {
   const userRole = localStorage.getItem('userRole') || 'farmer';
 
@@ -45,6 +50,9 @@ function App() {
         {/* Private Routes */}
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard/admin" element={<AdminDashboard />} />
+          <Route path="/dashboard/admin/farmers" element={<AdminFarmers />} />
+          <Route path="/dashboard/admin/projects" element={<AdminProjects />} />
+          <Route path="/dashboard/admin/team" element={<AdminTeam />} />
           <Route path="/dashboard/farmer" element={<FarmerDashboard />} />
           <Route
             path="/dashboard"
