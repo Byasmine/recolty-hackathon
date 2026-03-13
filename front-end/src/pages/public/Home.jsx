@@ -28,7 +28,7 @@ export default function Home() {
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-100 shadow-xl shadow-brand/5 text-slate-600 font-bold text-xs mb-8 group cursor-default"
                         >
                             <span className="flex h-2 w-2 rounded-full bg-brand animate-ping"></span>
-                            <span className="tracking-widest uppercase">L'agriculture Tunisienne en Mode IA</span>
+                            <span className="tracking-widest uppercase">L'agriculture Marocaine en Mode IA</span>
                             <ChevronRight size={14} className="text-slate-300 group-hover:text-brand transition-colors" />
                         </motion.div>
 
@@ -73,7 +73,7 @@ export default function Home() {
                             transition={{ delay: 0.5, duration: 1 }}
                             className="mt-20 flex flex-wrap justify-center gap-8 md:gap-16 opacity-40 grayscale hover:grayscale-0 transition-all duration-500"
                         >
-                            <div className="flex items-center gap-2 font-black text-lg text-slate-900"><Globe size={20} /> TUNISIE</div>
+                            <div className="flex items-center gap-2 font-black text-lg text-slate-900"><Globe size={20} /> MAROC</div>
                             <div className="flex items-center gap-2 font-black text-lg text-slate-900"><ShieldCheck size={20} /> SÉCURISÉ</div>
                             <div className="flex items-center gap-2 font-black text-lg text-slate-900"><Star size={20} /> 4.9/5</div>
                         </motion.div>

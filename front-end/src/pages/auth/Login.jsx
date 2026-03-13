@@ -13,17 +13,17 @@ import PageBanner from '../../components/common/PageBanner';
 export default function Login() {
     const navigate = useNavigate();
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [email, setEmail] = useState('');
+    const [email, setEmail] = useState('oussama.naya');
     const [password, setPassword] = useState('');
 
     const handleQuickLogin = (role) => {
         if (role === 'agriculteur') {
-            setEmail('agriculteur@recolty.tn');
+            setEmail('ussama.naya');
             setPassword('agri123');
             localStorage.setItem('userRole', 'farmer');
             window.location.href = '/dashboard/farmer';
         } else if (role === 'agence') {
-            setEmail('agence@recolty.tn');
+            setEmail('ussama.naya');
             setPassword('agence123');
             localStorage.setItem('userRole', 'admin');
             window.location.href = '/dashboard/admin';
@@ -128,11 +128,11 @@ export default function Login() {
 
                                         <form className="space-y-5" onSubmit={handleSubmit}>
                                             <div className="space-y-2">
-                                                <Label htmlFor="email" className="font-bold text-slate-700">Email ou Nom d'utilisateur</Label>
+                                                <Label htmlFor="email" className="font-bold text-slate-700">Nom d'utilisateur</Label>
                                                 <Input
                                                     id="email"
                                                     type="text"
-                                                    placeholder="votre@email.com"
+                                                    placeholder="votre nom d'utilisateur"
                                                     className="h-14 rounded-2xl border-slate-100"
                                                     value={email}
                                                     onChange={(e) => setEmail(e.target.value)}

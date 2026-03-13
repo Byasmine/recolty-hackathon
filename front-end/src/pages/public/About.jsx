@@ -34,7 +34,7 @@ export default function About() {
                             <div className="absolute -top-12 -left-12 inline-flex items-center gap-2 p-6 bg-white rounded-3xl shadow-xl border border-slate-50">
                                 <History className="text-brand" size={32} />
                                 <div>
-                                    <p className="text-2xl font-bold text-slate-900">2024</p>
+                                    <p className="text-2xl font-bold text-slate-900">2026</p>
                                     <p className="text-sm text-slate-500 uppercase tracking-wider font-bold">Fondation</p>
                                 </div>
                             </div>
