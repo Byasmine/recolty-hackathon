@@ -31,7 +31,6 @@ export default function DashboardLayout() {
         { name: t('common.news'), icon: Newspaper, href: '/dashboard/news' },
         { name: t('payments.title'), icon: CreditCard, href: '/dashboard/payments' },
         { name: t('common.weather'), icon: CloudRain, href: '/dashboard/weather' },
-        { name: t('common.settings'), icon: Settings, href: '/dashboard/settings' },
     ];
 
     const navigation = userRole === 'farmer' ? farmerNavigation : adminNavigation;

@@ -10,7 +10,6 @@ import Projects from './pages/private/Projects';
 import Messaging from './pages/private/Messaging';
 import Employees from './pages/private/Employees';
 import Account from './pages/private/Account';
-import Settings from './pages/private/Settings';
 import Weather from './pages/private/Weather';
 import News from './pages/private/News';
 import Payments from './pages/private/Payments';
@@ -46,7 +45,6 @@ function App() {
           <Route path="/dashboard/messages" element={<Messaging />} />
           <Route path="/dashboard/employees" element={<Employees />} />
           <Route path="/dashboard/account" element={<Account />} />
-          <Route path="/dashboard/settings" element={<Settings />} />
           <Route path="/dashboard/weather" element={<Weather />} />
           <Route path="/dashboard/news" element={<News />} />
           <Route path="/dashboard/payments" element={<Payments />} />
