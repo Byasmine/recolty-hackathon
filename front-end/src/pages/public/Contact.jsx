@@ -59,22 +59,22 @@ export default function Contact() {
     const supportChannels = [
         {
             icon: <Users className="text-brand" size={24} />,
-            title: t('contact.sales_title'),
-            desc: t('contact.sales_desc'),
+            title: t('Sales'),
+            desc: t('Sales'),
             email: "sales@recolty.tn",
             color: "brand"
         },
         {
             icon: <Headphones className="text-blue-500" size={24} />,
-            title: t('contact.tech_title'),
-            desc: t('contact.tech_desc'),
+            title: t('Technical Support'),
+            desc: t('Technical Support'),
             email: "support@recolty.tn",
             color: "blue"
         },
         {
             icon: <Briefcase className="text-purple-500" size={24} />,
-            title: t('contact.partnership_title'),
-            desc: t('contact.partnership_desc'),
+            title: t('Partnership'),
+            desc: t('Partnership'),
             email: "partners@recolty.tn",
             color: "purple"
         }
@@ -83,17 +83,17 @@ export default function Contact() {
     return (
         <div className="bg-white min-h-screen">
             <PageBanner
-                title={t('contact.title')}
-                description={t('contact.desc')}
+                title={t('Recolty Contact')}
+                description={t('Our team is available to answer your questions and help you transition to digital.')}
             />
 
             {/* Support Channels Grid */}
             <section className="py-24 bg-slate-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-3xl mx-auto mb-16">
-                        <Badge variant="outline" className="border-brand text-brand mb-4">{t('contact.channels_badge')}</Badge>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">{t('contact.channels_title')}</h2>
-                        <p className="text-slate-500 text-lg">{t('contact.channels_subtitle')}</p>
+                        <Badge variant="outline" className="border-brand text-brand mb-4">{t('Channels')}</Badge>
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">{t('Channels')}</h2>
+                        <p className="text-slate-500 text-lg">{t('Our team is available to answer your questions and help you transition to digital.')}</p>
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-8">
@@ -133,11 +133,11 @@ export default function Contact() {
                                     transition={{ duration: 0.5, delay: 0.1 }}
                                     className="relative"
                                 >
-                                    <Badge variant="outline" className="border-brand text-brand mb-6">{t('contact.form_badge')}</Badge>
+                                    <Badge variant="outline" className="border-brand text-brand mb-6">{t('Contact Form')}</Badge>
                                     <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-none mb-4">
-                                        {t('contact.form_title')}
+                                        {t('Contact Form')}
                                     </h2>
-                                    <p className="text-slate-500 text-lg mb-8">{t('contact.form_desc')}</p>
+                                    <p className="text-slate-500 text-lg mb-8">{t('Fill out the form to contact us.')}</p>
 
                                     <SparklesCore
                                         id="contact-sparkles"
@@ -237,15 +237,15 @@ export default function Contact() {
                                 <div className="relative z-10 text-center max-w-sm">
                                     <div className="mb-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
                                         <MessageSquare size={16} className="text-brand" />
-                                        <span className="text-xs font-bold tracking-widest uppercase">{t('contact.support_local')}</span>
+                                        <span className="text-xs font-bold tracking-widest uppercase">{t('Support Local')}</span>
                                     </div>
 
                                     <h3 className="text-3xl md:text-4xl font-extrabold mb-6 leading-tight text-white">
-                                        {t('contact.presence_title')}
+                                        {t('Presence')}
                                     </h3>
 
                                     <p className="text-slate-400 text-lg mb-12">
-                                        {t('contact.presence_desc')}
+                                        {t('We are present in Tunisia and Morocco.')}
                                     </p>
 
                                     <div className="flex justify-center transition-all duration-700 hover:scale-110">
@@ -267,15 +267,15 @@ export default function Contact() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
                         <div>
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8 tracking-tight">{t('contact.where_find')}</h2>
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8 tracking-tight">{t('Where to find us')}</h2>
                             <div className="space-y-8">
                                 <div className="flex gap-6">
                                     <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-brand shadow-sm border border-slate-100">
                                         <MapPin size={28} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('contact.hq')}</h4>
-                                        <p className="text-slate-600">{t('contact.address')}</p>
+                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('HQ')}</h4>
+                                        <p className="text-slate-600">{t('Address')}</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-6">
@@ -283,8 +283,8 @@ export default function Contact() {
                                         <Phone size={28} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('contact.phone_label')}</h4>
-                                        <p className="text-slate-600">{t('contact.phone_val')}</p>
+                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('Phone')}</h4>
+                                        <p className="text-slate-600">{t('Phone Number')}</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-6">
@@ -292,14 +292,14 @@ export default function Contact() {
                                         <Mail size={28} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('contact.email_label')}</h4>
+                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('Email')}</h4>
                                         <p className="text-slate-600">contact@recolty.tn</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div className="mt-12">
-                                <p className="text-slate-900 font-bold mb-6">{t('contact.follow_us')}</p>
+                                <p className="text-slate-900 font-bold mb-6">{t('Follow us on social media')}</p>
                                 <div className="flex gap-4">
                                     {[
                                         { icon: <Linkedin size={20} />, link: "#" },
@@ -320,7 +320,7 @@ export default function Contact() {
 
                         <div className="relative">
                             <div className="aspect-[4/3] bg-slate-50 rounded-[3rem] overflow-hidden border border-slate-100 shadow-inner group">
-                                {/* Stylized Tunisia placeholder */}
+                               
                                 <div className="absolute inset-0 flex items-center justify-center">
                                     <motion.div
                                         initial={{ opacity: 0.5 }}
@@ -332,8 +332,8 @@ export default function Contact() {
                                         <div className="p-4 bg-white rounded-2xl shadow-xl border border-slate-50 inline-block mb-4">
                                             <Map size={32} className="text-brand" />
                                         </div>
-                                        <p className="text-slate-900 font-bold">{t('contact.tunisia')}</p>
-                                        <p className="text-slate-500 text-sm italic">{t('contact.national_coverage')}</p>
+                                        <p className="text-slate-900 font-bold">{t('Morocco')}</p>
+                                        <p className="text-slate-500 text-sm italic">{t('National Coverage')}</p>
                                     </div>
                                 </div>
                             </div>
