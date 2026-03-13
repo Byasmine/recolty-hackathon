@@ -55,8 +55,8 @@ export default function Login() {
         <div className="min-h-screen bg-white flex flex-col font-sans">
             <Header />
             <PageBanner
-                title="Connexion"
-                description="Accédez à votre espace professionnel Recolty"
+                title={t('login.title')}
+                description={t('login_page.hero_desc')}
             />
 
             <main className="flex-grow">
@@ -75,25 +75,25 @@ export default function Login() {
                             >
                                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand/10 text-brand font-bold text-sm">
                                     <Leaf size={16} />
-                                    <span>Innovation Agricole Tunisienne</span>
+                                    <span>{t('login_page.hero_badge')}</span>
                                 </div>
 
                                 <h1 className="text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                                    L'intelligence digitale au service de <span className="text-brand">votre terre</span>.
+                                    {t('login_page.hero_title').split('votre terre')[0]}<span className="text-brand">votre terre</span>.
                                 </h1>
 
                                 <p className="text-lg text-slate-500 max-w-md">
-                                    Accédez à votre plateforme Recolty pour piloter votre exploitation, suivre vos employés et optimiser vos rendements.
+                                    {t('login_page.hero_desc')}
                                 </p>
 
                                 <div className="grid grid-cols-2 gap-6 pt-4">
                                     <div className="flex flex-col gap-2">
                                         <span className="text-3xl font-black text-slate-900">4.9/5</span>
-                                        <span className="text-sm text-slate-500 font-medium">Note moyenne agriculteurs</span>
+                                        <span className="text-sm text-slate-500 font-medium">{t('login_page.avg_rating')}</span>
                                     </div>
                                     <div className="flex flex-col gap-2">
                                         <span className="text-3xl font-black text-slate-900">+1.2k</span>
-                                        <span className="text-sm text-slate-500 font-medium">Exploitations gérées</span>
+                                        <span className="text-sm text-slate-500 font-medium">{t('login_page.farms_managed')}</span>
                                     </div>
                                 </div>
 
@@ -109,7 +109,7 @@ export default function Login() {
                                         </div>
                                         <div>
                                             <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">Rendement</p>
-                                            <p className="text-sm font-black text-slate-900">+25% en moyenne</p>
+                                            <p className="text-sm font-black text-slate-900">{t('login_page.yield_growth')}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -138,7 +138,7 @@ export default function Login() {
                                                 <Input
                                                     id="email"
                                                     type="text"
-                                                    placeholder="votre nom d'utilisateur"
+                                                    placeholder={t('login.username')}
                                                     className="h-14 rounded-2xl border-slate-100"
                                                     value={email}
                                                     onChange={(e) => setEmail(e.target.value)}
@@ -174,7 +174,7 @@ export default function Login() {
                                                     {isSubmitting ? (
                                                         <>
                                                             <Loader2 className="animate-spin" size={20} />
-                                                            Vérification...
+                                                            {t('login_page.checking')}
                                                         </>
                                                     ) : (
                                                         t('login.submit')
@@ -222,7 +222,7 @@ export default function Login() {
                                                     onClick={() => handleQuickLogin('agriculteur')}
                                                     className="flex-1 text-xs h-10 rounded-xl border-slate-200 hover:bg-slate-50 font-bold"
                                                 >
-                                                    Agriculteur
+                                                    {t('common.farmer')}
                                                 </Button>
                                                 <Button
                                                     type="button"
@@ -230,7 +230,7 @@ export default function Login() {
                                                     onClick={() => handleQuickLogin('agence')}
                                                     className="flex-1 text-xs h-10 rounded-xl border-slate-200 hover:bg-slate-50 font-bold"
                                                 >
-                                                    Agence
+                                                    {t('common.admin')}
                                                 </Button>
                                             </div>
                                         </div>
@@ -252,8 +252,8 @@ export default function Login() {
                                 <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-brand flex items-center justify-center">
                                     <ShieldCheck size={28} />
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900">Données Sécurisées</h3>
-                                <p className="text-slate-500">Vos données d'exploitation sont cryptées et stockées en toute sécurité sur nos serveurs locaux en Tunisie.</p>
+                                <h3 className="text-xl font-bold text-slate-900">{t('login_page.secure_data_title')}</h3>
+                                <p className="text-slate-500">{t('login_page.secure_data_desc')}</p>
                             </motion.div>
 
                             <motion.div
@@ -263,8 +263,8 @@ export default function Login() {
                                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center">
                                     <Headphones size={28} />
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900">Support 24/7</h3>
-                                <p className="text-slate-500">Une équipe de spécialistes est à votre disposition en arabe et français pour vous accompagner sur le terrain.</p>
+                                <h3 className="text-xl font-bold text-slate-900">{t('login_page.support_title')}</h3>
+                                <p className="text-slate-500">{t('login_page.support_desc')}</p>
                             </motion.div>
 
                             <motion.div
@@ -274,8 +274,8 @@ export default function Login() {
                                 <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-900 flex items-center justify-center">
                                     <Lock size={28} />
                                 </div>
-                                <h3 className="text-xl font-bold text-slate-900">Contrôle Accès</h3>
-                                <p className="text-slate-500">Gérez finement les droits d'accès pour vos employés, comptables et partenaires agricoles.</p>
+                                <h3 className="text-xl font-bold text-slate-900">{t('login_page.access_control_title')}</h3>
+                                <p className="text-slate-500">{t('login_page.access_control_desc')}</p>
                             </motion.div>
                         </div>
                     </div>
@@ -287,14 +287,16 @@ export default function Login() {
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
                             <div className="max-w-xl space-y-6">
-                                <h2 className="text-4xl font-extrabold tracking-tight">Pas encore partenaire ?</h2>
-                                <p className="text-slate-400 text-lg">Rejoignez la communauté Recolty et commencez à digitaliser votre exploitation dès aujourd'hui.</p>
+                                <div className="max-w-xl space-y-6">
+                                    <h2 className="text-4xl font-extrabold tracking-tight">{t('login_page.not_partner')}</h2>
+                                    <p className="text-slate-400 text-lg">{t('login_page.join_community')}</p>
+                                </div>
                             </div>
                             <Link
                                 to="/register"
                                 className="group inline-flex items-center gap-3 px-8 py-5 bg-brand hover:bg-emerald-600 text-white rounded-2xl text-xl font-bold transition-all shadow-xl shadow-brand/20"
                             >
-                                Créer un compte gratuit
+                                {t('login_page.create_free')}
                                 <ChevronRight className="group-hover:translate-x-1 transition-transform" />
                             </Link>
                         </div>

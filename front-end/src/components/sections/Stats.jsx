@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { NumberFlow } from '@number-flow/react';
+import NumberFlow from '@number-flow/react';
 
 export default function Stats() {
     const { t } = useTranslation();

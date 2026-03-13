@@ -74,7 +74,7 @@ export default function Home() {
                             transition={{ delay: 0.5, duration: 1 }}
                             className="mt-20 flex flex-wrap justify-center gap-8 md:gap-16 opacity-40 grayscale hover:grayscale-0 transition-all duration-500"
                         >
-                            <div className="flex items-center gap-2 font-black text-lg text-slate-900"><Globe size={20} /> {t('home.trust_morocco')}</div>
+                            <div className="flex items-center gap-2 font-black text-lg text-slate-900"><Globe size={20} /> {t('home.trust_tunisia')}</div>
                             <div className="flex items-center gap-2 font-black text-lg text-slate-900"><ShieldCheck size={20} /> {t('home.trust_secure')}</div>
                             <div className="flex items-center gap-2 font-black text-lg text-slate-900"><Star size={20} /> {t('home.trust_rating')}</div>
                         </motion.div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { Label } from '../../components/ui/Label';
@@ -42,6 +43,7 @@ const tunisiaLocations = {
 };
 
 export default function Register() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const [step, setStep] = useState(1);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -73,8 +75,8 @@ export default function Register() {
         <div className="min-h-screen bg-white flex flex-col font-sans">
             <Header />
             <PageBanner
-                title="Devenir Partenaire"
-                description="Rejoignez plus de 1,200 exploitations qui transforment l'agriculture tunisienne."
+                title={t('register.title')}
+                description={t('register.subtitle')}
             />
 
             <main className="flex-grow">
@@ -94,18 +96,18 @@ export default function Register() {
                                 <div className="space-y-6">
                                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand/10 text-brand font-bold text-sm">
                                         <Leaf size={16} />
-                                        <span>Cultivez votre futur</span>
+                                        <span>{t('register.badge_hero')}</span>
                                     </div>
                                     <h1 className="text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                                        Pourquoi choisir <span className="text-brand">Recolty</span> ?
+                                        {t('register.why_title').split('Recolty')[0]}<span className="text-brand">Recolty</span> ?
                                     </h1>
                                 </div>
 
                                 <div className="space-y-6">
                                     {[
-                                        { title: "Optimisation de Rendement", desc: "Suivez vos indicateurs en temps réel et augmentez votre productivité de 25%." },
-                                        { title: "Gestion Main d'Oeuvre", desc: "Planifiez les tâches et suivez les présences de vos ouvriers en un clic." },
-                                        { title: "Sécurité Totale", desc: "Vos données sont cryptées et hébergées localement en Tunisie." }
+                                        { title: t('register.benefit1_title'), desc: t('register.benefit1_desc') },
+                                        { title: t('register.benefit2_title'), desc: t('register.benefit2_desc') },
+                                        { title: t('register.benefit3_title'), desc: t('register.benefit3_desc') }
                                     ].map((benefit, i) => (
                                         <div key={i} className="flex gap-4">
                                             <div className="mt-1 w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-brand flex-shrink-0">
@@ -130,9 +132,9 @@ export default function Register() {
                                             <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-brand">
                                                 <TrendingUp size={16} />
                                             </div>
-                                            <span className="font-black text-slate-900">Direct</span>
+                                            <span className="font-black text-slate-900">{t('register.direct_stat')}</span>
                                         </div>
-                                        <p className="text-xs text-slate-500 font-medium">Réduction de 40% des pertes post-récolte constatée.</p>
+                                        <p className="text-xs text-slate-500 font-medium">{t('register.stat_desc')}</p>
                                     </div>
                                 </div>
                             </motion.div>
@@ -162,11 +164,11 @@ export default function Register() {
                                             </div>
                                             <div className="text-center">
                                                 <h2 className="text-2xl font-black text-slate-900">
-                                                    {step === 1 && "Informations personnelles"}
-                                                    {step === 2 && "Localisation"}
-                                                    {step === 3 && "Votre exploitation"}
+                                                    {step === 1 && t('register.step1_title')}
+                                                    {step === 2 && t('register.step2_title')}
+                                                    {step === 3 && t('register.step3_title')}
                                                 </h2>
-                                                <p className="text-slate-500 text-sm">Étape {step} sur 3</p>
+                                                <p className="text-slate-500 text-sm">{t('register.step_of', { step })}</p>
                                             </div>
                                         </div>
 
@@ -182,24 +184,24 @@ export default function Register() {
                                                         className="space-y-4"
                                                     >
                                                         <div className="space-y-2">
-                                                            <Label htmlFor="name" className="font-bold text-slate-700">Nom complet</Label>
+                                                            <Label htmlFor="name" className="font-bold text-slate-700">{t('register.name_label')}</Label>
                                                             <div className="relative">
                                                                 <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                                                                <Input id="name" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder="Ex: Mohamed Ben Ali" />
+                                                                <Input id="name" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder={t('register.name_placeholder')} />
                                                             </div>
                                                         </div>
                                                         <div className="space-y-2">
-                                                            <Label htmlFor="email" className="font-bold text-slate-700">Email professionnel</Label>
+                                                            <Label htmlFor="email" className="font-bold text-slate-700">{t('register.email_label')}</Label>
                                                             <div className="relative">
                                                                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                                                                <Input id="email" type="email" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder="mohamed@exploitation.tn" />
+                                                                <Input id="email" type="email" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder={t('register.email_placeholder')} />
                                                             </div>
                                                         </div>
                                                         <div className="space-y-2">
-                                                            <Label htmlFor="phone" className="font-bold text-slate-700">Téléphone</Label>
+                                                            <Label htmlFor="phone" className="font-bold text-slate-700">{t('register.phone_label')}</Label>
                                                             <div className="relative">
                                                                 <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                                                                <Input id="phone" type="tel" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder="+216 -- --- ---" />
+                                                                <Input id="phone" type="tel" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder={t('register.phone_placeholder')} />
                                                             </div>
                                                         </div>
                                                     </motion.div>
@@ -215,7 +217,7 @@ export default function Register() {
                                                         className="space-y-4"
                                                     >
                                                         <div className="space-y-2">
-                                                            <Label htmlFor="gov" className="font-bold text-slate-700">Gouvernorat</Label>
+                                                            <Label htmlFor="gov" className="font-bold text-slate-700">{t('register.gov_label')}</Label>
                                                             <div className="relative">
                                                                 <Map className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                                                 <select
@@ -225,7 +227,7 @@ export default function Register() {
                                                                     onChange={(e) => setSelectedGov(e.target.value)}
                                                                     className="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-100 bg-white font-medium focus:ring-2 focus:ring-brand/20 outline-none appearance-none"
                                                                 >
-                                                                    <option value="" disabled>Sélectionner...</option>
+                                                                    <option value="" disabled>{t('register.gov_placeholder')}</option>
                                                                     {Object.keys(tunisiaLocations).map(gov => (
                                                                         <option key={gov} value={gov}>{gov}</option>
                                                                     ))}
@@ -233,7 +235,7 @@ export default function Register() {
                                                             </div>
                                                         </div>
                                                         <div className="space-y-2">
-                                                            <Label htmlFor="city" className="font-bold text-slate-700">Ville / Délégation</Label>
+                                                            <Label htmlFor="city" className="font-bold text-slate-700">{t('register.city_label')}</Label>
                                                             <div className="relative">
                                                                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                                                 <select
@@ -242,7 +244,7 @@ export default function Register() {
                                                                     disabled={!selectedGov}
                                                                     className="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-100 bg-white font-medium focus:ring-2 focus:ring-brand/20 outline-none appearance-none disabled:opacity-50"
                                                                 >
-                                                                    <option value="" disabled>Ville...</option>
+                                                                    <option value="" disabled>{t('register.city_placeholder')}</option>
                                                                     {selectedGov && tunisiaLocations[selectedGov].map(city => (
                                                                         <option key={city} value={city}>{city}</option>
                                                                     ))}
@@ -262,7 +264,7 @@ export default function Register() {
                                                         className="space-y-4"
                                                     >
                                                         <div className="space-y-2">
-                                                            <Label htmlFor="role" className="font-bold text-slate-700">Votre profil</Label>
+                                                            <Label htmlFor="role" className="font-bold text-slate-700">{t('register.profile_label')}</Label>
                                                             <div className="relative">
                                                                 <Globe className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                                                 <select
@@ -270,23 +272,23 @@ export default function Register() {
                                                                     required
                                                                     className="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-100 bg-white font-medium focus:ring-2 focus:ring-brand/20 outline-none appearance-none"
                                                                 >
-                                                                    <option value="farmer">Agriculteur indépendant</option>
-                                                                    <option value="company">Entreprise / Coopérative</option>
-                                                                    <option value="investor">Investisseur agricole</option>
+                                                                    <option value="farmer">{t('register.profile_independent')}</option>
+                                                                    <option value="company">{t('register.profile_company')}</option>
+                                                                    <option value="investor">{t('register.profile_investor')}</option>
                                                                 </select>
                                                             </div>
                                                         </div>
                                                         <div className="space-y-2">
-                                                            <Label htmlFor="password" title="password" className="font-bold text-slate-700">Définir un mot de passe</Label>
+                                                            <Label htmlFor="password" title="password" className="font-bold text-slate-700">{t('register.password_label')}</Label>
                                                             <div className="relative">
                                                                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                                                                <Input id="password" type="password" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder="••••••••" />
+                                                                <Input id="password" type="password" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder={t('register.password_placeholder')} />
                                                             </div>
                                                         </div>
                                                         <div className="flex items-start gap-2 pt-2">
                                                             <input type="checkbox" id="terms" required className="mt-1 h-4 w-4 text-brand rounded focus:ring-brand" />
                                                             <label htmlFor="terms" className="text-xs text-slate-500 leading-relaxed font-medium">
-                                                                En m'inscrivant, j'accepte les <a href="#" className="text-brand hover:underline">conditions d'utilisation</a> et la <a href="#" className="text-brand hover:underline">politique de confidentialité</a> de Recolty.
+                                                                {t('register.terms_accept')}
                                                             </label>
                                                         </div>
                                                     </motion.div>
@@ -301,7 +303,7 @@ export default function Register() {
                                                         className="flex-1 h-14 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-2xl font-bold flex items-center justify-center gap-2"
                                                     >
                                                         <ChevronLeft size={20} />
-                                                        Retour
+                                                        {t('register.back')}
                                                     </Button>
                                                 )}
                                                 <Button
@@ -312,11 +314,11 @@ export default function Register() {
                                                     {isSubmitting ? (
                                                         <>
                                                             <Loader2 className="animate-spin" size={20} />
-                                                            Création...
+                                                            {t('register.creating')}
                                                         </>
                                                     ) : (
                                                         <>
-                                                            {step === 3 ? "Finaliser" : "Suivant"}
+                                                            {step === 3 ? t('register.finalize') : t('register.next')}
                                                             {step < 3 && <ChevronRight size={20} />}
                                                         </>
                                                     )}
@@ -325,9 +327,9 @@ export default function Register() {
                                         </form>
 
                                         <p className="text-center text-sm text-slate-500 pt-4 border-t border-slate-50">
-                                            Déjà partenaire ?{' '}
+                                            {t('register.already_partner')}{' '}
                                             <Link to="/login" className="text-brand font-bold hover:underline">
-                                                Connectez-vous ici
+                                                {t('register.login_here')}
                                             </Link>
                                         </p>
                                     </CardContent>
@@ -343,11 +345,11 @@ export default function Register() {
                         <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale transition-all hover:grayscale-0">
                             <div className="flex items-center gap-2">
                                 <ShieldCheck size={24} />
-                                <span className="font-bold text-sm">RGPD TUNISIE</span>
+                                <span className="font-bold text-sm">{t('register.trust_rgpd')}</span>
                             </div>
                             <div className="flex items-center gap-2">
                                 <Globe size={24} />
-                                <span className="font-bold text-sm">DISPONIBLE PARTOUT</span>
+                                <span className="font-bold text-sm">{t('register.trust_available')}</span>
                             </div>
                         </div>
                     </div>
