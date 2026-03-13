@@ -1,15 +1,15 @@
-import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import NumberFlow from '@number-flow/react';
-
-const stats = [
-    { label: 'Hectares protégés', value: 12400, suffix: '+', color: 'text-brand' },
-    { label: 'Agriculteurs partenaires', value: 3500, suffix: '+', color: 'text-emerald-500' },
-    { label: 'Augmentation rendement', value: 25, suffix: '%', color: 'text-blue-500' },
-    { label: 'Ouvriers suivis', value: 18000, suffix: '+', color: 'text-purple-500' },
-];
+import { NumberFlow } from '@number-flow/react';
 
 export default function Stats() {
+    const { t } = useTranslation();
+    const stats = [
+        { label: t('stats.hectares'), value: 12400, suffix: '+', color: 'text-brand' },
+        { label: t('stats.farmers'), value: 3500, suffix: '+', color: 'text-emerald-500' },
+        { label: t('stats.yield'), value: 25, suffix: '%', color: 'text-blue-500' },
+        { label: t('stats.workers'), value: 18000, suffix: '+', color: 'text-purple-500' },
+    ];
     return (
         <section className="py-12 bg-white border-y border-slate-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -2,8 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Smartphone, WifiOff, CloudSync, Map } from 'lucide-react';
 import { Badge } from '../ui/Badge';
+import { useTranslation } from 'react-i18next';
 
 export default function Mobility() {
+    const { t } = useTranslation();
     return (
         <section className="py-24 bg-slate-900 text-white overflow-hidden relative">
             <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
@@ -14,32 +16,31 @@ export default function Mobility() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
                     <div className="lg:w-1/2">
-                        <Badge variant="outline" className="border-brand/30 text-brand mb-6 bg-brand/5">MOBILITÉ & CONNECTIVITÉ</Badge>
+                        <Badge variant="outline" className="border-brand/30 text-brand mb-6 bg-brand/5">{t('mobility.badge')}</Badge>
                         <h2 className="text-4xl md:text-5xl font-extrabold mb-8 leading-tight tracking-tight">
-                            Gardez le contrôle, même <br />
-                            <span className="text-brand">en plein champ</span>
+                            {t('mobility.title_main')} <br />
+                            <span className="text-brand">{t('mobility.title_highlight')}</span>
                         </h2>
                         <p className="text-slate-400 text-lg md:text-xl leading-relaxed mb-10">
-                            L'agriculture n'attend pas d'avoir du réseau. Recolty a été pensé pour le terrain :
-                            saisissez vos tâches, vos présences et vos récoltes sans connexion internet.
+                            {t('mobility.desc')}
                         </p>
 
                         <div className="space-y-8">
                             {[
                                 {
                                     icon: <WifiOff className="text-brand" size={24} />,
-                                    title: "Mode Hors-ligne complet",
-                                    desc: "Enregistrez vos actions même dans les zones blanches. La synchronisation est automatique dès le retour du réseau."
+                                    title: t('mobility.offline_title'),
+                                    desc: t('mobility.offline_desc')
                                 },
                                 {
                                     icon: <CloudSync className="text-brand" size={24} />,
-                                    title: "Synchronisation Intelligente",
-                                    desc: "Vos données sont sauvegardées localement et envoyées au cloud dès que possible sans aucune intervention."
+                                    title: t('mobility.sync_title'),
+                                    desc: t('mobility.sync_desc')
                                 },
                                 {
                                     icon: <Map className="text-brand" size={24} />,
-                                    title: "Géolocalisation Précise",
-                                    desc: "Marquez les incidents ou les besoins d'irrigation précisément sur vos parcelles grâce au GPS de votre smartphone."
+                                    title: t('mobility.gps_title'),
+                                    desc: t('mobility.gps_desc')
                                 }
                             ].map((item, idx) => (
                                 <motion.div
@@ -79,7 +80,7 @@ export default function Mobility() {
                             <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-slate-900 to-transparent">
                                 <div className="bg-brand/20 backdrop-blur-md border border-brand/30 rounded-2xl p-4 text-center">
                                     <Smartphone className="mx-auto text-brand mb-2" size={32} />
-                                    <p className="text-sm font-bold tracking-wider">APP MOBILE INCLUSE</p>
+                                    <p className="text-sm font-bold tracking-wider">{t('mobility.app_badge')}</p>
                                 </div>
                             </div>
                         </motion.div>

@@ -59,24 +59,24 @@ export default function Contact() {
     const supportChannels = [
         {
             icon: <Users className="text-brand" size={24} />,
-            title: "Service Commercial",
-            desc: "Pour toute demande de démonstration ou d'offre personnalisée.",
+            title: t('contact.sales_title'),
+            desc: t('contact.sales_desc'),
             email: "sales@recolty.tn",
-            color: "bg-emerald-50"
+            color: "brand"
         },
         {
             icon: <Headphones className="text-blue-500" size={24} />,
-            title: "Support Technique",
-            desc: "Besoin d'aide sur la plateforme ? Notre équipe technique vous répond.",
+            title: t('contact.tech_title'),
+            desc: t('contact.tech_desc'),
             email: "support@recolty.tn",
-            color: "bg-blue-50"
+            color: "blue"
         },
         {
             icon: <Briefcase className="text-purple-500" size={24} />,
-            title: "Partenariats",
-            desc: "Vous souhaitez devenir un partenaire Recolty ou proposer une collaboration.",
+            title: t('contact.partnership_title'),
+            desc: t('contact.partnership_desc'),
             email: "partners@recolty.tn",
-            color: "bg-purple-50"
+            color: "purple"
         }
     ];
 
@@ -93,7 +93,7 @@ export default function Contact() {
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <Badge variant="outline" className="border-brand text-brand mb-4">{t('contact.channels_badge')}</Badge>
                         <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">{t('contact.channels_title')}</h2>
-                        <p className="text-slate-500 text-lg">Choisissez le service qui correspond le mieux à votre besoin pour une réponse plus rapide.</p>
+                        <p className="text-slate-500 text-lg">{t('contact.channels_subtitle')}</p>
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-8">
@@ -106,7 +106,7 @@ export default function Contact() {
                                 transition={{ delay: idx * 0.1 }}
                                 className="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-xl transition-all group"
                             >
-                                <div className={`w-14 h-14 ${channel.color} rounded-2xl flex items-center justify-center mb-6 shadow-inner`}>
+                                <div className={`w-14 h-14 bg-${channel.color}-50 rounded-2xl flex items-center justify-center mb-6 shadow-inner`}>
                                     {channel.icon}
                                 </div>
                                 <h3 className="text-xl font-bold text-slate-900 mb-3">{channel.title}</h3>
@@ -137,7 +137,7 @@ export default function Contact() {
                                     <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-none mb-4">
                                         {t('contact.form_title')}
                                     </h2>
-                                    <p className="text-slate-500 text-lg mb-8">Remplissez ce formulaire et nous reviendrons vers vous sous 24h.</p>
+                                    <p className="text-slate-500 text-lg mb-8">{t('contact.form_desc')}</p>
 
                                     <SparklesCore
                                         id="contact-sparkles"
@@ -164,7 +164,7 @@ export default function Contact() {
                                                 id="name"
                                                 value={name}
                                                 onChange={(e) => setName(e.target.value)}
-                                                placeholder="Votre nom"
+                                                placeholder={t('contact.name_placeholder')}
                                                 required
                                                 className="rounded-2xl border-slate-100 py-6"
                                             />
@@ -177,7 +177,7 @@ export default function Contact() {
                                                 type="email"
                                                 value={email}
                                                 onChange={(e) => setEmail(e.target.value)}
-                                                placeholder="agriculteur@recolty.tn"
+                                                placeholder={t('contact.email_placeholder')}
                                                 required
                                                 className="rounded-2xl border-slate-100 py-6"
                                             />
@@ -190,7 +190,7 @@ export default function Contact() {
                                             id="message"
                                             value={message}
                                             onChange={(e) => setMessage(e.target.value)}
-                                            placeholder="Comment pouvons-nous vous aider ?"
+                                            placeholder={t('contact.message_placeholder')}
                                             required
                                             className="h-40 resize-none rounded-2xl border-slate-100 p-4"
                                         />
@@ -237,7 +237,7 @@ export default function Contact() {
                                 <div className="relative z-10 text-center max-w-sm">
                                     <div className="mb-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
                                         <MessageSquare size={16} className="text-brand" />
-                                        <span className="text-xs font-bold tracking-widest uppercase">Support local</span>
+                                        <span className="text-xs font-bold tracking-widest uppercase">{t('contact.support_local')}</span>
                                     </div>
 
                                     <h3 className="text-3xl md:text-4xl font-extrabold mb-6 leading-tight text-white">
@@ -245,7 +245,7 @@ export default function Contact() {
                                     </h3>
 
                                     <p className="text-slate-400 text-lg mb-12">
-                                        De Bizerte à Tataouine, Recolty digitalise les exploitations sur tout le territoire tunisien.
+                                        {t('contact.presence_desc')}
                                     </p>
 
                                     <div className="flex justify-center transition-all duration-700 hover:scale-110">
@@ -267,15 +267,15 @@ export default function Contact() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
                         <div>
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8 tracking-tight">Où nous trouver ?</h2>
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-8 tracking-tight">{t('contact.where_find')}</h2>
                             <div className="space-y-8">
                                 <div className="flex gap-6">
                                     <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-brand shadow-sm border border-slate-100">
                                         <MapPin size={28} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xl font-bold text-slate-900 mb-1">Siège Social</h4>
-                                        <p className="text-slate-600">Avenue Habib Bourguiba, Berges du Lac 1,<br />1053 Tunis, Tunisie</p>
+                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('contact.hq')}</h4>
+                                        <p className="text-slate-600">{t('contact.address')}</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-6">
@@ -283,8 +283,8 @@ export default function Contact() {
                                         <Phone size={28} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xl font-bold text-slate-900 mb-1">Téléphone</h4>
-                                        <p className="text-slate-600">+216 71 000 000 (Lun-Ven, 8h-18h)</p>
+                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('contact.phone_label')}</h4>
+                                        <p className="text-slate-600">{t('contact.phone_val')}</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-6">
@@ -292,14 +292,14 @@ export default function Contact() {
                                         <Mail size={28} />
                                     </div>
                                     <div>
-                                        <h4 className="text-xl font-bold text-slate-900 mb-1">Email Général</h4>
+                                        <h4 className="text-xl font-bold text-slate-900 mb-1">{t('contact.email_label')}</h4>
                                         <p className="text-slate-600">contact@recolty.tn</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div className="mt-12">
-                                <p className="text-slate-900 font-bold mb-6">Suivez notre actualité :</p>
+                                <p className="text-slate-900 font-bold mb-6">{t('contact.follow_us')}</p>
                                 <div className="flex gap-4">
                                     {[
                                         { icon: <Linkedin size={20} />, link: "#" },
@@ -332,8 +332,8 @@ export default function Contact() {
                                         <div className="p-4 bg-white rounded-2xl shadow-xl border border-slate-50 inline-block mb-4">
                                             <Map size={32} className="text-brand" />
                                         </div>
-                                        <p className="text-slate-900 font-bold">Tunisie</p>
-                                        <p className="text-slate-500 text-sm italic">Couverture nationale</p>
+                                        <p className="text-slate-900 font-bold">{t('contact.tunisia')}</p>
+                                        <p className="text-slate-500 text-sm italic">{t('contact.national_coverage')}</p>
                                     </div>
                                 </div>
                             </div>

@@ -28,7 +28,7 @@ export default function About() {
                             >
                                 <img
                                     src="https://images.unsplash.com/photo-1595113316349-9fa4eb24f884?q=80&w=2072&auto=format&fit=crop"
-                                    alt="L'origine de Recolty"
+                                    alt={t('about.origin_alt') || "L'origine de Recolty"}
                                     className="w-full h-auto"
                                 />
                             </motion.div>
@@ -37,7 +37,7 @@ export default function About() {
                                 <History className="text-brand" size={32} />
                                 <div>
                                     <p className="text-2xl font-bold text-slate-900">2026</p>
-                                    <p className="text-sm text-slate-500 uppercase tracking-wider font-bold">Fondation</p>
+                                    <p className="text-sm text-slate-500 uppercase tracking-wider font-bold">{t('about.foundation')}</p>
                                 </div>
                             </div>
                         </div>
@@ -47,15 +47,9 @@ export default function About() {
                                 {t('about.history_title')}
                             </h2>
                             <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
-                                <p>
-                                    Recolty n'est pas simplement une plateforme de gestion ; c'est le résultat d'une observation directe des défis auxquels font face nos agriculteurs locaux chaque jour.
-                                </p>
-                                <p>
-                                    Tout a commencé dans les champs d'oliviers, où nous avons réalisé que la gestion d'une exploitation reposait trop souvent sur de simples carnets de notes et une mémoire infatigable, mais faillible.
-                                </p>
-                                <p>
-                                    Nous avons décidé d'utiliser notre expertise technologique pour créer un pont entre la sagesse ancestrale de l'agriculteur et l'efficacité des outils numériques modernes.
-                                </p>
+                                <p>{t('about.history_text1')}</p>
+                                <p>{t('about.history_text2')}</p>
+                                <p>{t('about.history_text3')}</p>
                             </div>
                         </div>
                     </div>
@@ -70,7 +64,7 @@ export default function About() {
                         <Badge variant="outline" className="border-brand text-brand mb-4">{t('about.values_badge')}</Badge>
                         <h2 className="text-4xl font-extrabold text-slate-900 mb-6">{t('about.values_title')}</h2>
                         <p className="text-slate-500 text-lg italic uppercase tracking-widest font-bold">
-                            "Rendre l'agriculture plus humaine, plus connectée et plus rentable."
+                            "{t('about.values_quote')}"
                         </p>
                     </div>
 
@@ -106,8 +100,8 @@ export default function About() {
                                 <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-8 bg-${valeur.color}-50 text-${valeur.color}-500 shadow-inner`}>
                                     {valeur.icon}
                                 </div>
-                                <h3 className="text-2xl font-bold text-slate-900 mb-4">{valeur.title}</h3>
-                                <p className="text-slate-600 leading-relaxed text-lg">{valeur.desc}</p>
+                                <h3 className="text-2xl font-bold text-slate-900 mb-4">{t(`about.${valeur.color}_title`)}</h3>
+                                <p className="text-slate-600 leading-relaxed text-lg">{t(`about.${valeur.color}_desc`)}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -128,16 +122,16 @@ export default function About() {
                                 {t('about.vision_title')}
                             </h2>
                             <p className="text-xl text-slate-400 mb-12 leading-relaxed font-light">
-                                Notre ambition est de devenir le partenaire indispensable de chaque exploitation en Tunisie, en intégrant l'IA agricole dans le quotidien pour anticiper les défis climatiques et économiques.
+                                {t('about.vision_desc')}
                             </p>
                             <div className="grid grid-cols-2 gap-8 mb-10">
                                 <div>
                                     <p className="text-4xl font-bold text-brand mb-2">50,000+</p>
-                                    <p className="text-slate-400 uppercase tracking-widest text-sm font-bold">Hectares gérés</p>
+                                    <p className="text-slate-400 uppercase tracking-widest text-sm font-bold">{t('about.hectares_managed')}</p>
                                 </div>
                                 <div>
                                     <p className="text-4xl font-bold text-brand mb-2">1,000+</p>
-                                    <p className="text-slate-400 uppercase tracking-widest text-sm font-bold">Partenaires</p>
+                                    <p className="text-slate-400 uppercase tracking-widest text-sm font-bold">{t('about.partners')}</p>
                                 </div>
                             </div>
                         </div>
@@ -158,7 +152,7 @@ export default function About() {
                                         <div className="p-2 bg-brand rounded-lg text-white">
                                             <Rocket size={20} />
                                         </div>
-                                        <span className="font-bold tracking-tight">Accélération Digitale</span>
+                                        <span className="font-bold tracking-tight">{t('about.digital_acceleration')}</span>
                                     </div>
                                 </div>
                             </motion.div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Linkedin, Github, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const defaultTeamMembers = [
     {
@@ -87,11 +88,16 @@ const defaultTeamMembers = [
 
 export default function Team({
     teamMembers = defaultTeamMembers,
-    headline = 'UNE ÉQUIPE D\'EXPERTS',
-    subheadline = 'DÉDIÉE À VOTRE RÉUSSITE',
-    description1 = 'Recolty est né d\'une volonté de simplifier le quotidien des agriculteurs. Ce qui n\'était qu\'un projet pour aider nos proches est devenu une plateforme complète.',
-    description2 = 'Aujourd\'hui, nous fournissons des outils avancés pour que chaque exploitant puisse gérer son domaine avec la précision d\'un expert technologique. Notre mission : éliminer vos maux de tête administratifs.',
 }) {
+    const { t } = useTranslation();
+    const teamMembersFinal = teamMembers.map((member, idx) => ({
+        ...member,
+        role: t(`team.${[
+            'ceo_role', 'cto_role', 'ops_role', 'ia_role',
+            'backend_role', 'systems_role', 'frontend_role', 'sre_role'
+        ][idx]}`)
+    }));
+
     return (
         <section className="w-full bg-slate-50 py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -100,31 +106,32 @@ export default function Team({
                         <div className="mb-6 flex items-center gap-2">
                             <span className="text-brand"><Star size={20} fill="currentColor" /></span>
                             <div className="flex gap-1 overflow-hidden rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold tracking-widest text-slate-500 uppercase">
-                                <span>QUI</span>
-                                <span className="text-slate-300">•</span>
-                                <span>NOUS</span>
-                                <span className="text-slate-300">•</span>
-                                <span>SOMMES</span>
+                                {t('team.who_we_are', { returnObjects: true })?.map((word, i) => (
+                                    <React.Fragment key={i}>
+                                        <span>{word}</span>
+                                        {i < 2 && <span className="text-slate-300">•</span>}
+                                    </React.Fragment>
+                                ))}
                             </div>
                         </div>
                         <h2 className="mb-6 text-4xl font-extrabold text-slate-900 md:text-5xl lg:text-6xl tracking-tight leading-none">
-                            {headline} <br />
-                            <span className="text-brand">{subheadline}</span>
+                            {t('team.headline')} <br />
+                            <span className="text-brand">{t('team.subheadline')}</span>
                         </h2>
                     </div>
                     <div className="lg:w-1/2 lg:pt-14">
-                        <p className="mb-6 text-slate-600 text-lg leading-relaxed">{description1}</p>
-                        <p className="text-slate-600 text-lg leading-relaxed">{description2}</p>
+                        <p className="mb-6 text-slate-600 text-lg leading-relaxed">{t('team.desc1')}</p>
+                        <p className="text-slate-600 text-lg leading-relaxed">{t('team.desc2')}</p>
                     </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                    {teamMembers.slice(0, 4).map((member) => (
+                    {teamMembersFinal.slice(0, 4).map((member) => (
                         <div
                             key={member.id}
                             className={`group flex flex-col items-center text-center p-8 rounded-[2.5rem] transition-all duration-300 border ${member.id === 4
-                                    ? 'bg-brand text-white border-brand shadow-xl shadow-brand/20 scale-105'
-                                    : 'bg-white text-slate-900 border-slate-100 hover:shadow-lg hover:border-brand/10'
+                                ? 'bg-brand text-white border-brand shadow-xl shadow-brand/20 scale-105'
+                                : 'bg-white text-slate-900 border-slate-100 hover:shadow-lg hover:border-brand/10'
                                 }`}
                         >
                             <div className="relative mb-6 h-48 w-48 overflow-hidden rounded-full border-4 border-white/20 shadow-inner">
@@ -146,7 +153,7 @@ export default function Team({
 
                             {member.id === 4 && (
                                 <p className="mt-6 text-sm italic font-medium leading-relaxed text-white/90">
-                                    "L'innovation agricole n'est pas une option, c'est l'avenir."
+                                    "{t('team.quote')}"
                                 </p>
                             )}
 
@@ -163,7 +170,7 @@ export default function Team({
                 </div>
 
                 <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                    {teamMembers.slice(4).map((member) => (
+                    {teamMembersFinal.slice(4).map((member) => (
                         <div key={member.id} className="group flex flex-col items-center text-center p-8 rounded-[2.5rem] bg-white text-slate-900 border border-slate-100 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-brand/10">
                             <div className="relative mb-6 h-40 w-40 overflow-hidden rounded-full border-2 border-slate-50 shadow-inner transition-transform duration-500 group-hover:scale-105">
                                 <img

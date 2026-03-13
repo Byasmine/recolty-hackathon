@@ -4,52 +4,53 @@ import { cn } from '../../lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/Avatar';
 import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
-
-const defaultTestimonials = [
-    {
-        text: "Recolty a totalement transformé ma façon de gérer mes récoltes. Le suivi par parcelle est devenu indispensable pour mon exploitation.",
-        imageSrc: 'https://i.pravatar.cc/150?u=1',
-        name: 'Ahmed Mansour',
-        username: '@ahmed_agri',
-        role: 'Producteur de Blé',
-    },
-    {
-        text: "L'interface est d'une fluidité incroyable. Je peux suivre mes équipes directement depuis mon smartphone, même en plein champ.",
-        imageSrc: 'https://i.pravatar.cc/150?u=2',
-        name: 'Sami Ben Ali',
-        username: '@samib',
-        role: 'Viticulteur',
-    },
-    {
-        text: "Grâce aux analyses de Recolty, nous avons optimisé notre consommation d'eau de 20%. C'est un gain énorme.",
-        imageSrc: 'https://i.pravatar.cc/150?u=3',
-        name: 'Leila Trabelsi',
-        username: '@leila.bio',
-        role: 'Maraîchère Bio',
-    },
-    {
-        text: "La gestion des salaires et des présences me prenait des heures. Maintenant, tout est réglé en quelques clics.",
-        imageSrc: 'https://i.pravatar.cc/150?u=4',
-        name: 'Mourad Gharbi',
-        username: '@mourad_g',
-        role: 'Chef d\'Entreprise Agricole',
-    },
-    {
-        text: "Une plateforme moderne qui comprend enfin les vrais besoins des agriculteurs tunisiens. Bravo à l'équipe !",
-        imageSrc: 'https://i.pravatar.cc/150?u=5',
-        name: 'Salma Fakhfakh',
-        username: '@salma_f',
-        role: 'Oléicultrice',
-    },
-];
+import { useTranslation } from 'react-i18next';
 
 export default function Testimonials({
-    testimonials = defaultTestimonials,
-    title = 'Ce que disent nos utilisateurs',
-    subtitle = 'De la gestion simplifiée aux analyses puissantes, Recolty est devenu l\'outil essentiel des agriculteurs modernes.',
     autoplaySpeed = 4000,
     className,
 }) {
+    const { t } = useTranslation();
+    const testimonials = [
+        {
+            text: t('testimonials.user1_text'),
+            imageSrc: 'https://i.pravatar.cc/150?u=1',
+            name: 'Ahmed Mansour',
+            username: '@ahmed_agri',
+            role: t('testimonials.user1_role'),
+        },
+        {
+            text: t('testimonials.user2_text'),
+            imageSrc: 'https://i.pravatar.cc/150?u=2',
+            name: 'Sami Ben Ali',
+            username: '@samib',
+            role: t('testimonials.user2_role'),
+        },
+        {
+            text: t('testimonials.user3_text'),
+            imageSrc: 'https://i.pravatar.cc/150?u=3',
+            name: 'Leila Trabelsi',
+            username: '@leila.bio',
+            role: t('testimonials.user3_role'),
+        },
+        {
+            text: t('testimonials.user4_text'),
+            imageSrc: 'https://i.pravatar.cc/150?u=4',
+            name: 'Mourad Gharbi',
+            username: '@mourad_g',
+            role: t('testimonials.user4_role'),
+        },
+        {
+            text: t('testimonials.user5_text'),
+            imageSrc: 'https://i.pravatar.cc/150?u=5',
+            name: 'Salma Fakhfakh',
+            username: '@salma_f',
+            role: t('testimonials.user5_role'),
+        },
+    ];
+
+    const title = t('testimonials.title');
+    const subtitle = t('testimonials.subtitle');
     const [emblaRef, emblaApi] = useEmblaCarousel({
         loop: true,
         align: 'center',

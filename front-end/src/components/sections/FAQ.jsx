@@ -4,6 +4,8 @@ import { ChevronDown, Mail } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { Badge } from '../ui/Badge';
 
+import { useTranslation } from 'react-i18next';
+
 function FAQItem({ question, answer, index }) {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -107,31 +109,27 @@ function FAQItem({ question, answer, index }) {
 }
 
 export default function FAQ() {
+    const { t } = useTranslation();
     const faqs = [
         {
-            question: 'Qu\'est-ce qui rend Recolty unique pour les agriculteurs tunisiens ?',
-            answer:
-                "Recolty est conçu spécifiquement pour les réalités du terrain en Tunisie. Il combine une interface ultra-simple (utilisable même en plein champ) avec une intelligence artificielle qui analyse vos parcelles, gère vos ouvriers et optimise vos marges, le tout en tenant compte des variétés locales.",
+            question: t('faq.q1'),
+            answer: t('faq.a1'),
         },
         {
-            question: 'Comment puis-je personnaliser le suivi de mes cultures ?',
-            answer:
-                'Vous pouvez créer des projets spécifiques pour chaque type de culture (oliviers, blé, vigne, agrumes...). Chaque projet possède ses propres indicateurs, rappels d\'irrigation et suivis de traitements sanitaires personnalisables.',
+            question: t('faq.q2'),
+            answer: t('faq.a2'),
         },
         {
-            question: 'Mes données d\'exploitation sont-elles sécurisées ?',
-            answer:
-                "Absolument. La sécurité est notre priorité absolue. Vos données sont cryptées et stockées sur des serveurs sécurisés. Vous restez l'unique propriétaire de vos informations agricoles et elles ne sont jamais partagées sans votre consentement explicite.",
+            question: t('faq.q3'),
+            answer: t('faq.a3'),
         },
         {
-            question: 'Puis-je utiliser Recolty sans connexion internet ?',
-            answer:
-                'Recolty propose un mode "terrain" qui vous permet de saisir des données (présences des ouvriers, notes de récolte) même lorsque vous n\'avez pas de réseau. Dès que vous retrouvez une connexion, les données se synchronisent automatiquement avec votre tableau de bord.',
+            question: t('faq.q4'),
+            answer: t('faq.a4'),
         },
         {
-            question: 'L\'essai gratuit est-il vraiment sans engagement ?',
-            answer:
-                "Tout à fait. Notre formule 'Essentiel' est gratuite à vie pour les petites structures. Pour les formules Pro, vous bénéficiez de 14 jours d'essai complet sans avoir à saisir de carte bancaire. Si vous n'êtes pas convaincu, vous pouvez arrêter à tout moment.",
+            question: t('faq.q5'),
+            answer: t('faq.a5'),
         },
     ];
 
@@ -153,14 +151,14 @@ export default function FAQ() {
                         variant="outline"
                         className="border-brand text-brand mb-4 px-4 py-1.5 text-[10px] font-bold tracking-widest uppercase rounded-full"
                     >
-                        QUESTIONS FRÉQUENTES
+                        {t('faq.badge')}
                     </Badge>
 
                     <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl mb-6">
-                        Tout ce que vous devez savoir sur <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-emerald-400">Recolty</span>
+                        {t('faq.title_main')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-emerald-400">Recolty</span>
                     </h2>
                     <p className="text-slate-500 text-lg">
-                        Vous avez des questions sur la gestion de votre exploitation ? Nous avons les réponses.
+                        {t('faq.subtitle')}
                     </p>
                 </motion.div>
 
@@ -181,10 +179,10 @@ export default function FAQ() {
                         <Mail className="h-6 w-6" />
                     </div>
                     <h4 className="text-slate-900 text-xl font-bold mb-2">
-                        Encore des questions ?
+                        {t('faq.more_questions')}
                     </h4>
                     <p className="text-slate-500 mb-8">
-                        Notre équipe est là pour vous aider à optimiser votre transition numérique.
+                        {t('faq.more_desc')}
                     </p>
                     <button
                         type="button"
@@ -194,7 +192,7 @@ export default function FAQ() {
                             'active:scale-95'
                         )}
                     >
-                        Contacter le Support
+                        {t('faq.contact_support')}
                     </button>
                 </motion.div>
             </div>

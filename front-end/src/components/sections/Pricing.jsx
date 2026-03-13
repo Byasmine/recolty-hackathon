@@ -9,68 +9,69 @@ import { buttonVariants } from '../ui/Button';
 import { Label } from '../ui/Label';
 import { Switch } from '../ui/Switch';
 import { useMediaQuery } from '../../hooks/use-media-query';
+import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/utils';
 
-const plans = [
-    {
-        name: 'ESSENTIEL',
-        price: '0',
-        yearlyPrice: '0',
-        period: 'par mois',
-        features: [
-            '1 exploitation agricole',
-            'Suivi de base des cultures',
-            'Accès météo locale',
-            'Gestion de stock limitée',
-            'Support par communauté',
-        ],
-        description: 'Parfait pour les petits exploitants débutant le digital',
-        buttonText: 'Commencer Gratuitement',
-        href: '/register',
-        isPopular: false,
-    },
-    {
-        name: 'PROFESSIONNEL',
-        price: '99',
-        yearlyPrice: '79',
-        period: 'par mois',
-        features: [
-            'Exploitations illimitées',
-            'Analyses de rendement avancées',
-            'Gestion d\'équipe complète',
-            'Assistant IA (Recolty AI)',
-            'Support prioritaire 24h/7',
-            'Exportation de rapports PDF',
-            'Gestion financière intégrée',
-        ],
-        description: 'Idéal pour les fermes en croissance et entreprises',
-        buttonText: 'Essai de 14 Jours',
-        href: '/register',
-        isPopular: true,
-    },
-    {
-        name: 'ENTREPRISE',
-        price: '299',
-        yearlyPrice: '239',
-        period: 'par mois',
-        features: [
-            'Tout de l\'offre Professionnel',
-            'Solutions sur mesure',
-            'Gestionnaire de compte dédié',
-            'Intégration capteurs IoT',
-            'Authentification SSO',
-            'Sécurité avancée',
-            'Contrats personnalisés',
-            'Accords SLA garantis',
-        ],
-        description: 'Pour les grandes structures et coopératives',
-        buttonText: 'Contacter la Vente',
-        href: '/contact',
-        isPopular: false,
-    },
-];
-
 export default function Pricing() {
+    const { t } = useTranslation();
+    const plans = [
+        {
+            name: 'ESSENTIEL',
+            price: '0',
+            yearlyPrice: '0',
+            period: t('pricing.per_month'),
+            features: [
+                '1 exploitation agricole',
+                'Suivi de base des cultures',
+                'Accès météo locale',
+                'Gestion de stock limitée',
+                'Support par communauté',
+            ],
+            description: 'Parfait pour les petits exploitants débutant le digital',
+            buttonText: t('pricing.start_free'),
+            href: '/register',
+            isPopular: false,
+        },
+        {
+            name: 'PROFESSIONNEL',
+            price: '99',
+            yearlyPrice: '79',
+            period: t('pricing.per_month'),
+            features: [
+                'Exploitations illimitées',
+                'Analyses de rendement avancées',
+                'Gestion d\'équipe complète',
+                'Assistant IA (Recolty AI)',
+                'Support prioritaire 24h/7',
+                'Exportation de rapports PDF',
+                'Gestion financière intégrée',
+            ],
+            description: 'Idéal pour les fermes en croissance et entreprises',
+            buttonText: t('pricing.trial_14'),
+            href: '/register',
+            isPopular: true,
+        },
+        {
+            name: 'ENTREPRISE',
+            price: '299',
+            yearlyPrice: '239',
+            period: t('pricing.per_month'),
+            features: [
+                'Tout de l\'offre Professionnel',
+                'Solutions sur mesure',
+                'Gestionnaire de compte dédié',
+                'Intégration capteurs IoT',
+                'Authentification SSO',
+                'Sécurité avancée',
+                'Contrats personnalisés',
+                'Accords SLA garantis',
+            ],
+            description: 'Pour les grandes structures et coopératives',
+            buttonText: t('pricing.contact_sales'),
+            href: '/contact',
+            isPopular: false,
+        },
+    ];
     const [isMonthly, setIsMonthly] = useState(true);
     const isDesktop = useMediaQuery('(min-width: 1024px)');
     const switchRef = useRef(null);
@@ -109,18 +110,17 @@ export default function Pricing() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="mb-16 space-y-4 text-center">
                     <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-                        Une tarification simple et transparente.
+                        {t('pricing.title')}
                     </h2>
                     <p className="text-slate-600 text-lg max-w-2xl mx-auto italic">
-                        Choisissez le plan qui correspond à la taille de votre exploitation.
-                        Tous les plans incluent l'accès à notre plateforme de base et au support.
+                        {t('pricing.subtitle')}
                     </p>
                 </div>
 
                 <div className="mb-12 flex flex-col items-center justify-center gap-4">
                     <div className="flex items-center gap-4 p-1 bg-white rounded-full shadow-sm border border-slate-200">
                         <span className={cn("text-sm font-medium px-4 py-2 rounded-full transition-colors", isMonthly ? "bg-brand text-white" : "text-slate-500 hover:text-slate-700")}>
-                            Mensuel
+                            {t('pricing.monthly')}
                         </span>
                         <Label className="relative cursor-pointer">
                             <Switch
@@ -131,11 +131,11 @@ export default function Pricing() {
                             />
                         </Label>
                         <span className={cn("text-sm font-medium px-4 py-2 rounded-full transition-colors", !isMonthly ? "bg-brand text-white" : "text-slate-500 hover:text-slate-700")}>
-                            Annuel
+                            {t('pricing.yearly')}
                         </span>
                     </div>
                     <p className="text-brand font-bold text-sm bg-brand/10 px-3 py-1 rounded-full">
-                        Économisez 20% avec la facturation annuelle
+                        {t('pricing.save_20')}
                     </p>
                 </div>
 
@@ -172,7 +172,7 @@ export default function Pricing() {
                                 <div className="bg-brand absolute -top-4 left-1/2 -translate-x-1/2 flex items-center rounded-full px-4 py-1 text-white shadow-lg">
                                     <Star className="h-4 w-4 fill-current mr-2" />
                                     <span className="text-sm font-bold">
-                                        Plus Populaire
+                                        {t('pricing.popular')}
                                     </span>
                                 </div>
                             )}
@@ -188,7 +188,7 @@ export default function Pricing() {
                                             value={isMonthly ? Number(plan.price) : Number(plan.yearlyPrice)}
                                             format={{
                                                 style: 'currency',
-                                                currency: 'TND',
+                                                currency: t('pricing.currency') === 'TND' ? 'TND' : 'USD', // Simple logic for now
                                                 minimumFractionDigits: 0,
                                                 maximumFractionDigits: 0,
                                             }}
@@ -207,7 +207,7 @@ export default function Pricing() {
                                 </div>
 
                                 <p className="text-slate-400 text-xs mt-1">
-                                    {isMonthly ? 'facturé mensuellement' : 'facturé annuellement'}
+                                    {isMonthly ? t('pricing.billed_monthly') : t('pricing.billed_yearly')}
                                 </p>
 
                                 <p className="text-slate-600 my-6 text-sm leading-relaxed">

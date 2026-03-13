@@ -2,47 +2,44 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../lib/utils';
 import { Sprout, BarChart3, Users, LayoutDashboard } from 'lucide-react';
-
-const features = [
-    {
-        step: 'Étape 1',
-        title: 'Planifiez vos Cultures',
-        content:
-            'Définissez vos parcelles, choisissez vos variétés et planifiez vos cycles de récolte en quelques clics.',
-        icon: <Sprout className="text-brand h-6 w-6" />,
-        image:
-            'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=2070&auto=format&fit=crop',
-    },
-    {
-        step: 'Étape 2',
-        title: 'Suivi en Temps Réel',
-        content:
-            'Surveillez l\'état de vos champs, la météo et les besoins en irrigation grâce à nos outils de monitoring.',
-        icon: <BarChart3 className="text-brand h-6 w-6" />,
-        image:
-            'https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=2068&auto=format&fit=crop',
-    },
-    {
-        step: 'Étape 3',
-        title: 'Gérez vos Équipes',
-        content:
-            'Assignez des tâches, suivez les présences et automatisez le calcul des salaires de vos ouvriers agricoles.',
-        icon: <Users className="text-brand h-6 w-6" />,
-        image:
-            'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop',
-    },
-    {
-        step: 'Étape 4',
-        title: 'Optimisez vos Revenus',
-        content:
-            'Analysez vos coûts et vos bénéfices pour prendre les meilleures décisions pour votre prochaine saison.',
-        icon: <LayoutDashboard className="text-brand h-6 w-6" />,
-        image:
-            'https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop',
-    },
-];
+import { useTranslation } from 'react-i18next';
 
 export default function FeatureSteps() {
+    const { t } = useTranslation();
+    const features = [
+        {
+            step: t('steps.step1_badge'),
+            title: t('steps.step1_title'),
+            content: t('steps.step1_desc'),
+            icon: <Sprout className="text-brand h-6 w-6" />,
+            image:
+                'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=2070&auto=format&fit=crop',
+        },
+        {
+            step: t('steps.step2_badge'),
+            title: t('steps.step2_title'),
+            content: t('steps.step2_desc'),
+            icon: <BarChart3 className="text-brand h-6 w-6" />,
+            image:
+                'https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=2068&auto=format&fit=crop',
+        },
+        {
+            step: t('steps.step3_badge'),
+            title: t('steps.step3_title'),
+            content: t('steps.step3_desc'),
+            icon: <Users className="text-brand h-6 w-6" />,
+            image:
+                'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop',
+        },
+        {
+            step: t('steps.step4_badge'),
+            title: t('steps.step4_title'),
+            content: t('steps.step4_desc'),
+            icon: <LayoutDashboard className="text-brand h-6 w-6" />,
+            image:
+                'https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070&auto=format&fit=crop',
+        },
+    ];
     const [currentFeature, setCurrentFeature] = useState(0);
     const [progress, setProgress] = useState(0);
 
@@ -65,11 +62,10 @@ export default function FeatureSteps() {
                 <div className="relative mx-auto mb-16 max-w-3xl text-center md:mb-24">
                     <div className="relative z-10">
                         <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl mb-6">
-                            Modernisez votre ferme en <span className="text-brand">4 étapes</span>
+                            {t('steps.title')} <span className="text-brand">{t('steps.steps_count')}</span>
                         </h2>
                         <p className="text-slate-600 text-lg md:text-xl leading-relaxed">
-                            Recolty vous accompagne à chaque phase de votre production pour garantir une gestion fluide,
-                            humaine et rentable de votre exploitation.
+                            {t('steps.subtitle')}
                         </p>
                     </div>
                     <div
