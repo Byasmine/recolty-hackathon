@@ -127,8 +127,10 @@ export default function Register() {
         setIsSubmitting(true);
         // Simulate registration logic
         await new Promise(resolve => setTimeout(resolve, 2000));
+        // Après inscription on force le rôle \"farmer\" pour aller sur le bon dashboard
+        localStorage.setItem('userRole', 'farmer');
         setIsSubmitting(false);
-        navigate('/dashboard');
+        navigate('/dashboard/farmer');
     };
 
     const stepVariants = {
@@ -254,13 +256,6 @@ export default function Register() {
                                                             <div className="relative">
                                                                 <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                                                 <Input id="name" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder={t('register.name_placeholder')} />
-                                                            </div>
-                                                        </div>
-                                                        <div className="space-y-2">
-                                                            <Label htmlFor="email" className="font-bold text-slate-700">{t('register.email_label')}</Label>
-                                                            <div className="relative">
-                                                                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                                                                <Input id="email" type="email" required className="h-14 pl-12 rounded-2xl border-slate-100" placeholder={t('register.email_placeholder')} />
                                                             </div>
                                                         </div>
                                                         <div className="space-y-2">
