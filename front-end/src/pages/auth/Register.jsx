@@ -15,31 +15,96 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import PageBanner from '../../components/common/PageBanner';
 
-const tunisiaLocations = {
-    "Ariana": ["Ariana Ville", "Ettadhamen", "La Soukra", "Mnihla", "Raoued"],
-    "Béja": ["Béja Nord", "Béja Sud", "Medjez el-Bab", "Testour"],
-    "Ben Arous": ["Ben Arous", "El Mourouj", "Ezzahra", "Radès", "Hammam Lif"],
-    "Bizerte": ["Bizerte Nord", "Bizerte Sud", "Menzel Bourguiba", "Mateur", "Ras Jebel"],
-    "Gabès": ["Gabès Médina", "Gabès Ouest", "Gabès Sud", "Mareth"],
-    "Gafsa": ["Gafsa Nord", "Gafsa Sud", "Metlaoui", "Redeyef"],
-    "Jendouba": ["Jendouba Ville", "Tabarka", "Aïn Draham"],
-    "Kairouan": ["Kairouan Nord", "Kairouan Sud", "Bou Hajla"],
-    "Kasserine": ["Kasserine Nord", "Sbeïtla", "Thala"],
-    "Kébili": ["Kébili Ville", "Douz"],
-    "Le Kef": ["Le Kef Ville", "Dahmani"],
-    "Mahdia": ["Mahdia Ville", "El Jem", "Ksour Essef"],
-    "Manouba": ["Manouba Ville", "Denden", "Douar Hicher"],
-    "Médenine": ["Médenine Ville", "Zarzis", "Houmt Souk", "Midoun"],
-    "Monastir": ["Monastir Ville", "Moknine", "Ksar Hellal"],
-    "Nabeul": ["Nabeul Ville", "Hammamet", "Korba", "Soliman", "Menzel Temime"],
-    "Sfax": ["Sfax Médina", "Sfax Ouest", "Sfax Sud", "Sakiet Ezzit", "Sakiet Eddaier"],
-    "Sidi Bouzid": ["Sidi Bouzid Ville", "Regueb"],
-    "Siliana": ["Siliana Ville", "Makthar"],
-    "Sousse": ["Sousse Ville", "Hammam Sousse", "Akouda", "M'saken", "Kalaâ Kebira"],
-    "Tataouine": ["Tataouine Ville", "Ghomrassen"],
-    "Tozeur": ["Tozeur Ville", "Nefta"],
-    "Tunis": ["Tunis Médina", "Le Bardo", "La Marsa", "Carthage", "La Goulette", "Sidi Bou Saïd"],
-    "Zaghouan": ["Zaghouan Ville", "El Fahs"]
+// Pays d'Afrique — Maroc en priorité
+const africaLocations = {
+    "🇲🇦 Maroc": {
+        "Casablanca-Settat": ["Casablanca", "Mohammedia", "El Jadida", "Settat", "Berrechid", "Benslimane"],
+        "Rabat-Salé-Kénitra": ["Rabat", "Salé", "Kénitra", "Témara", "Skhirate"],
+        "Marrakech-Safi": ["Marrakech", "Safi", "Essaouira", "Kelaat Sraghna", "Chichaoua"],
+        "Fès-Meknès": ["Fès", "Meknès", "Taza", "Ifrane", "Boulemane", "Sefrou"],
+        "Tanger-Tétouan-Al Hoceïma": ["Tanger", "Tétouan", "Al Hoceïma", "Larache", "Chefchaouen"],
+        "L'Oriental": ["Oujda", "Nador", "Berkane", "Taourirt", "Jerada"],
+        "Souss-Massa": ["Agadir", "Tiznit", "Taroudant", "Chtouka-Aït Baha", "Inezgane"],
+        "Béni Mellal-Khénifra": ["Béni Mellal", "Khénifra", "Azilal", "Fquih Ben Salah", "Khouribga"],
+        "Drâa-Tafilalet": ["Errachidia", "Ouarzazate", "Zagora", "Tinghir", "Midelt"],
+        "Guelmim-Oued Noun": ["Guelmim", "Tan-Tan", "Sidi Ifni", "Assa-Zag"],
+        "Laâyoune-Sakia El Hamra": ["Laâyoune", "Boujdour", "Tarfaya", "Es-Semara"],
+        "Dakhla-Oued Ed-Dahab": ["Dakhla", "Aousserd"]
+    },
+    "🇩🇿 Algérie": {
+        "Alger": ["Alger Centre", "Bab El Oued", "El Harrach", "Bir Mourad Raïs", "Kouba"],
+        "Oran": ["Oran", "Aïn Turk", "Es Sénia", "Bir El Djir", "Arzew"],
+        "Constantine": ["Constantine", "El Khroub", "Didouche Mourad", "Hamma Bouziane"],
+        "Blida": ["Blida", "Boufarik", "Bougara", "Larbaa"],
+        "Tlemcen": ["Tlemcen", "Ghazaouet", "Nedroma", "Maghnia"],
+        "Sétif": ["Sétif", "El Eulma", "Aïn Oulmane", "Bougaa"],
+        "Annaba": ["Annaba", "El Hadjar", "Berrahal", "El Bouni"],
+        "Batna": ["Batna", "Barika", "Aïn Touta", "Merouana"]
+    },
+    "🇹🇳 Tunisie": {
+        "Tunis": ["Tunis Médina", "La Marsa", "Carthage", "Sidi Bou Saïd", "Le Bardo"],
+        "Sfax": ["Sfax Médina", "Sfax Ouest", "Sakiet Ezzit", "Agareb"],
+        "Sousse": ["Sousse Ville", "Hammam Sousse", "Akouda", "M'saken"],
+        "Nabeul": ["Nabeul", "Hammamet", "Korba", "Soliman"],
+        "Ariana": ["Ariana Ville", "La Soukra", "Ettadhamen", "Raoued"],
+        "Bizerte": ["Bizerte Nord", "Menzel Bourguiba", "Mateur"],
+        "Monastir": ["Monastir Ville", "Moknine", "Ksar Hellal"],
+        "Gabès": ["Gabès Médina", "Mareth", "El Hamma"]
+    },
+    "🇪🇬 Égypte": {
+        "Le Caire": ["Le Caire Centre", "Héliopolis", "Nasr City", "Maadi", "Zamalek"],
+        "Alexandrie": ["Alexandrie", "Smouha", "Gleem", "Montaza"],
+        "Gizeh": ["Gizeh", "6 Octobre", "Cheikh Zayed", "Badrashin"],
+        "Assouan": ["Assouan", "Koum Ombo", "Edfu"],
+        "Louxor": ["Louxor", "Esna", "Armant"]
+    },
+    "🇸🇳 Sénégal": {
+        "Dakar": ["Dakar Plateau", "Pikine", "Guédiawaye", "Rufisque", "Bargny"],
+        "Thiès": ["Thiès", "Mbour", "Tivaouane", "Joal-Fadiouth"],
+        "Saint-Louis": ["Saint-Louis", "Podor", "Richard-Toll", "Dagana"],
+        "Kaolack": ["Kaolack", "Nioro du Rip", "Guinguinéo"]
+    },
+    "🇨🇮 Côte d'Ivoire": {
+        "Abidjan": ["Cocody", "Plateau", "Yopougon", "Treichville", "Adjamé", "Marcory"],
+        "Yamoussoukro": ["Yamoussoukro", "Attiégouakro"],
+        "Bouaké": ["Bouaké Centre", "Bouaké Nord", "Sakassou"],
+        "Daloa": ["Daloa", "Issia", "Zoukougbeu"]
+    },
+    "🇳🇬 Nigeria": {
+        "Lagos": ["Lagos Island", "Ikeja", "Lekki", "Victoria Island", "Surulere"],
+        "Abuja FCT": ["Abuja Central", "Gwagwalada", "Kuje"],
+        "Kano": ["Kano Municipal", "Nassarawa", "Tarauni"],
+        "Rivers": ["Port Harcourt", "Obio-Akpor", "Eleme"]
+    },
+    "🇰🇪 Kenya": {
+        "Nairobi": ["Nairobi Central", "Westlands", "Embakasi", "Kasarani"],
+        "Mombasa": ["Mombasa Island", "Likoni", "Nyali"],
+        "Kisumu": ["Kisumu East", "Kisumu West", "Seme"],
+        "Nakuru": ["Nakuru Town", "Naivasha", "Gilgil"]
+    },
+    "🇿🇦 Afrique du Sud": {
+        "Gauteng": ["Johannesburg", "Pretoria", "Soweto", "Sandton", "Midrand"],
+        "Western Cape": ["Le Cap", "Stellenbosch", "Paarl", "George"],
+        "KwaZulu-Natal": ["Durban", "Pietermaritzburg", "Richards Bay"],
+        "Eastern Cape": ["Port Elizabeth", "East London", "Mthatha"]
+    },
+    "🇬🇭 Ghana": {
+        "Greater Accra": ["Accra", "Tema", "Madina", "Ashaiman"],
+        "Ashanti": ["Kumasi", "Obuasi", "Ejisu"],
+        "Western": ["Takoradi", "Sekondi", "Tarkwa"],
+        "Brong-Ahafo": ["Sunyani", "Techiman", "Berekum"]
+    },
+    "🇨🇲 Cameroun": {
+        "Centre": ["Yaoundé", "Mbalmayo", "Obala", "Eseka"],
+        "Littoral": ["Douala", "Nkongsamba", "Edéa", "Loum"],
+        "Adamaoua": ["Ngaoundéré", "Meiganga", "Tibati"],
+        "Sud-Ouest": ["Buea", "Limbe", "Kumba"]
+    },
+    "🇪🇹 Éthiopie": {
+        "Addis-Abeba": ["Bole", "Kirkos", "Kolfe Keranio", "Lideta"],
+        "Oromia": ["Adama", "Jimma", "Dire Dawa", "Bishoftu"],
+        "Amhara": ["Bahir Dar", "Gondar", "Dessie", "Debre Markos"]
+    }
 };
 
 export default function Register() {
@@ -47,7 +112,8 @@ export default function Register() {
     const navigate = useNavigate();
     const [step, setStep] = useState(1);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [selectedGov, setSelectedGov] = useState('');
+    const [selectedCountry, setSelectedCountry] = useState('🇲🇦 Maroc');
+    const [selectedRegion, setSelectedRegion] = useState('');
 
     const nextStep = () => setStep(prev => Math.min(prev + 1, 3));
     const prevStep = () => setStep(prev => Math.max(prev - 1, 1));
@@ -216,24 +282,46 @@ export default function Register() {
                                                         exit="exit"
                                                         className="space-y-4"
                                                     >
+                                                        {/* Pays */}
                                                         <div className="space-y-2">
-                                                            <Label htmlFor="gov" className="font-bold text-slate-700">{t('register.gov_label')}</Label>
+                                                            <Label htmlFor="country" className="font-bold text-slate-700">Pays</Label>
                                                             <div className="relative">
-                                                                <Map className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                                                                <Globe className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                                                                 <select
-                                                                    id="gov"
+                                                                    id="country"
                                                                     required
-                                                                    value={selectedGov}
-                                                                    onChange={(e) => setSelectedGov(e.target.value)}
+                                                                    value={selectedCountry}
+                                                                    onChange={(e) => { setSelectedCountry(e.target.value); setSelectedRegion(''); }}
                                                                     className="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-100 bg-white font-medium focus:ring-2 focus:ring-brand/20 outline-none appearance-none"
                                                                 >
-                                                                    <option value="" disabled>{t('register.gov_placeholder')}</option>
-                                                                    {Object.keys(tunisiaLocations).map(gov => (
-                                                                        <option key={gov} value={gov}>{gov}</option>
+                                                                    {Object.keys(africaLocations).map(country => (
+                                                                        <option key={country} value={country}>{country}</option>
                                                                     ))}
                                                                 </select>
                                                             </div>
                                                         </div>
+
+                                                        {/* Région */}
+                                                        <div className="space-y-2">
+                                                            <Label htmlFor="region" className="font-bold text-slate-700">{t('register.gov_label')}</Label>
+                                                            <div className="relative">
+                                                                <Map className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                                                                <select
+                                                                    id="region"
+                                                                    required
+                                                                    value={selectedRegion}
+                                                                    onChange={(e) => setSelectedRegion(e.target.value)}
+                                                                    className="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-100 bg-white font-medium focus:ring-2 focus:ring-brand/20 outline-none appearance-none"
+                                                                >
+                                                                    <option value="" disabled>{t('register.gov_placeholder')}</option>
+                                                                    {selectedCountry && Object.keys(africaLocations[selectedCountry]).map(region => (
+                                                                        <option key={region} value={region}>{region}</option>
+                                                                    ))}
+                                                                </select>
+                                                            </div>
+                                                        </div>
+
+                                                        {/* Ville */}
                                                         <div className="space-y-2">
                                                             <Label htmlFor="city" className="font-bold text-slate-700">{t('register.city_label')}</Label>
                                                             <div className="relative">
@@ -241,11 +329,11 @@ export default function Register() {
                                                                 <select
                                                                     id="city"
                                                                     required
-                                                                    disabled={!selectedGov}
+                                                                    disabled={!selectedRegion}
                                                                     className="w-full h-14 pl-12 pr-4 rounded-2xl border border-slate-100 bg-white font-medium focus:ring-2 focus:ring-brand/20 outline-none appearance-none disabled:opacity-50"
                                                                 >
                                                                     <option value="" disabled>{t('register.city_placeholder')}</option>
-                                                                    {selectedGov && tunisiaLocations[selectedGov].map(city => (
+                                                                    {selectedRegion && africaLocations[selectedCountry][selectedRegion].map(city => (
                                                                         <option key={city} value={city}>{city}</option>
                                                                     ))}
                                                                 </select>

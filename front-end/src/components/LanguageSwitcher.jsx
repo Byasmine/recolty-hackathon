@@ -6,7 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 const languages = [
     { code: 'fr', name: 'Français', flag: '🇫🇷' },
     { code: 'en', name: 'English', flag: '🇬🇧' },
-    { code: 'ar', name: 'العربية', flag: '🇹🇳' }
+    { code: 'ar', name: 'العربية', flag: '🇹🇳' },
+    { code: 'ma', name: 'الدارجة', flag: '🇲🇦' }
 ];
 
 export default function LanguageSwitcher() {
@@ -40,7 +41,7 @@ export default function LanguageSwitcher() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 10, scale: 0.95 }}
                             className="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-2xl border border-slate-100 py-2 z-50 overflow-hidden"
-                            style={{ right: i18n.language === 'ar' ? 'auto' : 0, left: i18n.language === 'ar' ? 0 : 'auto' }}
+                            style={{ right: (i18n.language === 'ar' || i18n.language === 'ma') ? 'auto' : 0, left: (i18n.language === 'ar' || i18n.language === 'ma') ? 0 : 'auto' }}
                         >
                             <p className="px-4 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 mb-1">
                                 Sélectionner la langue
