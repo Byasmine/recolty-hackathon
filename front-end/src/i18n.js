@@ -46,7 +46,7 @@ const resources = {
                 "badge": "L'agriculture Tunisienne en Mode IA",
                 "hero_title": "L'intelligence digitale au service de votre terre.",
                 "hero_desc": "La plateforme SaaS n°1 en Tunisie pour la gestion intelligente et connectée des exploitations agricoles.",
-                "trust_tunisia": "TUNISIE",
+                "trust_tunisia": "MAROC",
                 "trust_secure": "SÉCURISÉ",
                 "trust_rating": "4.9/5"
             },
@@ -655,7 +655,7 @@ const resources = {
                 "badge": "Tunisian Agriculture in AI Mode",
                 "hero_title": "Digital intelligence at the service of your land.",
                 "hero_desc": "The #1 SaaS platform in Tunisia for smart and connected farm management.",
-                "trust_tunisia": "TUNISIA",
+                "trust_tunisia": "MOROCCO",
                 "trust_secure": "SECURE",
                 "trust_rating": "4.9/5"
             },
@@ -1264,7 +1264,7 @@ const resources = {
                 "badge": "الفلاحة التونسية بتقنية الذكاء الاصطناعي",
                 "hero_title": "الذكاء الرقمي في خدمة أرضك.",
                 "hero_desc": "منصة SaaS الأولى في تونس لتدبير الضيعات الفلاحية بشكل ذكي ومتصل.",
-                "trust_tunisia": "تونس",
+                "trust_tunisia": "المغرب",
                 "trust_secure": "آمن",
                 "trust_rating": "4.9/5"
             },
