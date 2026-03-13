@@ -159,25 +159,25 @@ export default function Contact() {
                                 >
                                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                                         <div className="space-y-2">
-                                            <Label htmlFor="name" className="text-slate-700 font-bold">{t('contact.name_label')}</Label>
+                                            <Label htmlFor="name" className="text-slate-700 font-bold">{t('Name')}</Label>
                                             <Input
                                                 id="name"
                                                 value={name}
                                                 onChange={(e) => setName(e.target.value)}
-                                                placeholder={t('contact.name_placeholder')}
+                                                placeholder={t('Name')}
                                                 required
                                                 className="rounded-2xl border-slate-100 py-6"
                                             />
                                         </div>
 
                                         <div className="space-y-2">
-                                            <Label htmlFor="email" className="text-slate-700 font-bold">{t('contact.email_label')}</Label>
+                                            <Label htmlFor="email" className="text-slate-700 font-bold">{t('Email')}</Label>
                                             <Input
                                                 id="email"
                                                 type="email"
                                                 value={email}
                                                 onChange={(e) => setEmail(e.target.value)}
-                                                placeholder={t('contact.email_placeholder')}
+                                                placeholder={t('Email')}
                                                 required
                                                 className="rounded-2xl border-slate-100 py-6"
                                             />
@@ -185,12 +185,12 @@ export default function Contact() {
                                     </div>
 
                                     <div className="space-y-2">
-                                        <Label htmlFor="message" className="text-slate-700 font-bold">{t('contact.message_label')}</Label>
+                                        <Label htmlFor="message" className="text-slate-700 font-bold">{t('Message')}</Label>
                                         <Textarea
                                             id="message"
                                             value={message}
                                             onChange={(e) => setMessage(e.target.value)}
-                                            placeholder={t('contact.message_placeholder')}
+                                            placeholder={t('Message')}
                                             required
                                             className="h-40 resize-none rounded-2xl border-slate-100 p-4"
                                         />
@@ -213,12 +213,12 @@ export default function Contact() {
                                             ) : isSubmitted ? (
                                                 <>
                                                     <Check size={20} />
-                                                    {t('contact.sent')}
+                                                    {t('sent')}
                                                 </>
                                             ) : (
                                                 <>
                                                     <Send size={20} />
-                                                    {t('contact.submit_btn')}
+                                                    {t('submit')}
                                                 </>
                                             )}
                                         </Button>
