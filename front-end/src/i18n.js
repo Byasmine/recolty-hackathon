@@ -489,7 +489,12 @@ const resources = {
                     "status_done": "Terminé",
                     "status_absent": "Absent",
                     "clock_in": "Entrée",
-                    "clock_out": "Sortie"
+                    "clock_out": "Sortie",
+                    "salary": "Montant (TND)",
+                    "total_advances": "Avances",
+                    "net": "Net",
+                    "give_advance": "Donner une avance",
+                    "add_advance_btn": "Ajouter"
                 },
                 "transactions": {
                     "title": "Gestion Financière",
@@ -1035,7 +1040,12 @@ const resources = {
                     "status_done": "Done",
                     "status_absent": "Absent",
                     "clock_in": "Clock In",
-                    "clock_out": "Clock Out"
+                    "clock_out": "Clock Out",
+                    "salary": "Amount (TND)",
+                    "total_advances": "Advances",
+                    "net": "Net",
+                    "give_advance": "Give an advance",
+                    "add_advance_btn": "Add"
                 },
                 "transactions": {
                     "title": "Financial Management",
@@ -1581,7 +1591,12 @@ const resources = {
                     "status_done": "انتهى",
                     "status_absent": "غائب",
                     "clock_in": "دخول",
-                    "clock_out": "خروج"
+                    "clock_out": "خروج",
+                    "salary": "المبلغ (د.ت)",
+                    "total_advances": "السلف",
+                    "net": "صافي",
+                    "give_advance": "منح سلفة",
+                    "add_advance_btn": "إضافة"
                 },
                 "transactions": {
                     "title": "الإدارة المالية",
