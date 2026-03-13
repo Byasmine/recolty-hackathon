@@ -1,7 +1,7 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import {
     Leaf, LayoutDashboard, CloudRain, Droplets, Sun,
-    Settings, LogOut, Users, User, Bell, ChevronDown, Wrench, Briefcase, MessageSquare
+    Settings, LogOut, Users, User, Bell, ChevronDown, Wrench, Briefcase, MessageSquare, Newspaper
 } from 'lucide-react';
 
 export default function DashboardLayout() {
@@ -25,6 +25,7 @@ export default function DashboardLayout() {
         { name: 'Mes Projets', icon: Briefcase, href: '/dashboard/projects' },
         { name: 'Messagerie', icon: MessageSquare, href: '/dashboard/messages' },
         { name: 'Mes Employés', icon: Users, href: '/dashboard/employees' },
+        { name: 'Actualités', icon: Newspaper, href: '/dashboard/news' },
         { name: 'Météo Locale', icon: CloudRain, href: '/dashboard/weather' },
         { name: 'Paramètres', icon: Settings, href: '/dashboard/settings' },
     ];

@@ -47,6 +47,7 @@ function App() {
           <Route path="/dashboard/account" element={<Account />} />
           <Route path="/dashboard/settings" element={<Settings />} />
           <Route path="/dashboard/weather" element={<Weather />} />
+          <Route path="/dashboard/news" element={<News />} />
           <Route path="/dashboard/*" element={<Navigate to="/dashboard" replace />} />
         </Route>
 
