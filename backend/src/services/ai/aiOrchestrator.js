@@ -89,7 +89,7 @@ export const handleChat = async ({ userId, user, message, history = [], projectI
       try {
         const audioBase64 = await textToSpeech(rawResponse);
         result.audioBase64 = audioBase64;
-        result.audioMimeType = 'audio/mp3';
+        result.audioMimeType = 'audio/wav';
       } catch (ttsErr) {
         console.warn('[AI] TTS indisponible:', ttsErr.message);
       }
