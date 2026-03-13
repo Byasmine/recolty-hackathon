@@ -339,7 +339,29 @@ const resources = {
             "projects": {
                 "title": "Mes Projets Agricoles",
                 "subtitle": "Suivez l'avancement de vos cultures et investissements.",
-                "new_project": "Nouveau Projet"
+                "new_project": "Nouveau Projet",
+                "add_modal_title": "Nouveau Projet Agricole",
+                "edit_modal_title": "Modifier le Projet",
+                "save_btn": "Créer le Projet",
+                "update_btn": "Mettre à jour",
+                "search_placeholder": "Rechercher un projet...",
+                "filters": "Filtres",
+                "archives": "Archives",
+                "progression": "Progression",
+                "no_projects": "Aucun projet trouvé",
+                "form": {
+                    "name_label": "Nom du Projet",
+                    "name_placeholder": "Ex: Parcelle Nord - Blé",
+                    "type_label": "Type de Culture",
+                    "type_placeholder": "Ex: Céréales, Maraîchage...",
+                    "area_label": "Superficie",
+                    "area_placeholder": "Ex: 15 ha",
+                    "status_label": "Statut",
+                    "status_placeholder": "Ex: En croissance",
+                    "progress_label": "Progression (%)",
+                    "last_action_label": "Dernière Action",
+                    "last_action_placeholder": "Ex: Fertilisation le 10/03"
+                }
             },
             "account": {
                 "title": "Mon Compte",
@@ -754,7 +776,29 @@ const resources = {
             "projects": {
                 "title": "My Agricultural Projects",
                 "subtitle": "Track the progress of your crops and investments.",
-                "new_project": "New Project"
+                "new_project": "New Project",
+                "add_modal_title": "New Agricultural Project",
+                "edit_modal_title": "Edit Project",
+                "save_btn": "Create Project",
+                "update_btn": "Update",
+                "search_placeholder": "Search for a project...",
+                "filters": "Filters",
+                "archives": "Archives",
+                "progression": "Progression",
+                "no_projects": "No projects found",
+                "form": {
+                    "name_label": "Project Name",
+                    "name_placeholder": "E.g: North Plot - Wheat",
+                    "type_label": "Crop Type",
+                    "type_placeholder": "E.g: Cereals, Market Gardening...",
+                    "area_label": "Area",
+                    "area_placeholder": "E.g: 15 ha",
+                    "status_label": "Status",
+                    "status_placeholder": "E.g: Growing",
+                    "progress_label": "Progress (%)",
+                    "last_action_label": "Last Action",
+                    "last_action_placeholder": "E.g: Fertilization on 03/10"
+                }
             },
             "account": {
                 "title": "My Account",
@@ -1169,7 +1213,29 @@ const resources = {
             "projects": {
                 "title": "مشاريعي الفلاحية",
                 "subtitle": "تتبع تقدم محاصيلك واستثماراتك.",
-                "new_project": "مشروع جديد"
+                "new_project": "مشروع جديد",
+                "add_modal_title": "مشروع فلاحي جديد",
+                "edit_modal_title": "تعديل المشروع",
+                "save_btn": "إنشاء المشروع",
+                "update_btn": "تحديث",
+                "search_placeholder": "البحث عن مشروع...",
+                "filters": "تصفية",
+                "archives": "الأرشيف",
+                "progression": "التقدم",
+                "no_projects": "لم يتم العثور على مشاريع",
+                "form": {
+                    "name_label": "اسم المشروع",
+                    "name_placeholder": "مثال: القطعة الشمالية - قمح",
+                    "type_label": "نوع الزراعة",
+                    "type_placeholder": "مثال: حبوب، بستنة...",
+                    "area_label": "المساحة",
+                    "area_placeholder": "مثال: 15 هكتار",
+                    "status_label": "الحالة",
+                    "status_placeholder": "مثال: في طور النمو",
+                    "progress_label": "التقدم (%)",
+                    "last_action_label": "آخر إجراء",
+                    "last_action_placeholder": "مثال: تسميد يوم 10/03"
+                }
             },
             "account": {
                 "title": "حسابي",
