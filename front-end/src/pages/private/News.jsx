@@ -4,13 +4,14 @@ import {
     MessageCircle, Heart, Share2, Tag,
     Search, TrendingUp, Filter, Sparkles,
     X, Send, Link as LinkIcon, Image as ImageIcon,
-    CheckCircle2
+    CheckCircle2, Trash2
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export default function News() {
     const { t } = useTranslation();
     const [searchTerm, setSearchTerm] = useState('');
+    const userRole = localStorage.getItem('userRole') || 'farmer';
     const [selectedPost, setSelectedPost] = useState(null);
     const [isReadMoreModalOpen, setIsReadMoreModalOpen] = useState(false);
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -82,6 +83,12 @@ export default function News() {
         setPosts([post, ...posts]);
         setIsCreateModalOpen(false);
         setNewPost({ title: '', category: 'Conseils', content: '', image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80' });
+    };
+
+    const handleDeletePost = (id) => {
+        if (window.confirm(t('common.confirm_delete') || "Supprimer cet article ?")) {
+            setPosts(posts.filter(p => p.id !== id));
+        }
     };
 
     const handleSubscribe = (e) => {
@@ -181,6 +188,14 @@ export default function News() {
                                             <MessageCircle size={20} />
                                             <span className="text-xs font-black">{post.comments}</span>
                                         </button>
+                                        {userRole === 'admin' && (
+                                            <button
+                                                onClick={() => handleDeletePost(post.id)}
+                                                className="flex items-center gap-2 text-slate-400 hover:text-red-500 transition-colors"
+                                            >
+                                                <Trash2 size={20} />
+                                            </button>
+                                        )}
                                     </div>
                                     <button
                                         onClick={() => handleReadMore(post)}
