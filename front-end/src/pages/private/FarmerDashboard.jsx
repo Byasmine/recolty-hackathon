@@ -6,6 +6,7 @@ import {
     Users, Briefcase, MessageSquare,
     ChevronRight, ArrowUpRight, Sun
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 // Mock Data for Farmer
 const activeProjects = [
@@ -19,14 +20,15 @@ const messages = [
 ];
 
 export default function FarmerDashboard() {
+    const { t } = useTranslation();
     return (
         <div className="space-y-6">
 
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 tracking-tight">Bonjour, Mohamed ! 👋</h1>
-                    <p className="text-slate-500 font-medium text-sm">Voici l'état de votre exploitation aujourd'hui.</p>
+                    <h1 className="text-2xl font-black text-slate-800 tracking-tight">{t('farmer_dashboard.greeting')} 👋</h1>
+                    <p className="text-slate-500 font-medium text-sm">{t('farmer_dashboard.subtitle')}</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <div className="bg-white px-4 py-2 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2 text-slate-600 font-bold text-sm">
@@ -53,7 +55,7 @@ export default function FarmerDashboard() {
 
                             <div>
                                 <div className="text-6xl font-black tracking-tighter">22°C</div>
-                                <p className="text-emerald-100 font-bold text-lg mt-1">Partiellement nuageux</p>
+                                <p className="text-emerald-100 font-bold text-lg mt-1">{t('farmer_dashboard.weather')}</p>
                                 <p className="text-emerald-50/70 text-sm">Ressenti 24°C • Humidité 45%</p>
                             </div>
 
@@ -63,7 +65,7 @@ export default function FarmerDashboard() {
                                         <Droplets size={18} />
                                     </div>
                                     <div className="text-xs">
-                                        <p className="opacity-70 font-bold">Humidité Sol</p>
+                                        <p className="opacity-70 font-bold">{t('farmer_dashboard.soil_moisture')}</p>
                                         <p className="font-black text-sm">62% (Optimal)</p>
                                     </div>
                                 </div>
@@ -72,7 +74,7 @@ export default function FarmerDashboard() {
                                         <Wind size={18} />
                                     </div>
                                     <div className="text-xs">
-                                        <p className="opacity-70 font-bold">Vent</p>
+                                        <p className="opacity-70 font-bold">{t('farmer_dashboard.wind')}</p>
                                         <p className="font-black text-sm">12 km/h NE</p>
                                     </div>
                                 </div>
@@ -80,7 +82,7 @@ export default function FarmerDashboard() {
                         </div>
 
                         <div className="mt-8 md:mt-0 md:text-right flex flex-col justify-end">
-                            <p className="text-emerald-100/80 text-sm font-bold uppercase tracking-widest mb-4">Prévisions 3 jours</p>
+                            <p className="text-emerald-100/80 text-sm font-bold uppercase tracking-widest mb-4">{t('farmer_dashboard.forecast_3_days')}</p>
                             <div className="flex gap-4">
                                 {['Sam', 'Dim', 'Lun'].map((day, i) => (
                                     <div key={day} className="bg-white/10 p-3 rounded-2xl backdrop-blur-md text-center min-w-[70px]">

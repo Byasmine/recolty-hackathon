@@ -5,8 +5,10 @@ import {
     Upload, X, Trash2, Edit2, CheckCircle2, AlertCircle,
     MapPin, Fingerprint
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Employees() {
+    const { t } = useTranslation();
     // Initial data with the new required fields
     const [employeeList, setEmployeeList] = useState([
         { id: 1, name: 'Ahmed Mansour', phone: '+216 98 123 456', status: 'Sur place', cin: '09876543', address: 'Béja Nord, Rue de la Gare', image: null },
@@ -77,8 +79,8 @@ export default function Employees() {
             {/* Header Section */}
             <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-800 tracking-tight">Gestion de la Main d'Œuvre</h1>
-                    <p className="text-slate-500 font-medium">Gérez vos employés, leurs documents (CIN) et leurs informations de contact.</p>
+                    <h1 className="text-3xl font-black text-slate-800 tracking-tight">{t('employees.title')}</h1>
+                    <p className="text-slate-500 font-medium">{t('employees.subtitle')}</p>
                 </div>
                 <div className="flex gap-3 w-full lg:w-auto">
                     <button
@@ -86,14 +88,14 @@ export default function Employees() {
                         className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-6 py-3.5 bg-white border border-slate-100 text-slate-600 font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-slate-50 transition-all shadow-sm"
                     >
                         <FileSpreadsheet size={18} className="text-emerald-500" />
-                        Importer (Excel/CSV)
+                        {t('employees.import_btn')}
                     </button>
                     <button
                         onClick={() => setIsModalOpen(true)}
                         className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-6 py-3.5 bg-brand text-white font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-emerald-600 transition-all shadow-lg shadow-brand/20"
                     >
                         <UserPlus size={18} />
-                        Nouvel Employé
+                        {t('employees.add_btn')}
                     </button>
                 </div>
             </div>
@@ -104,7 +106,7 @@ export default function Employees() {
                     <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
                     <input
                         type="text"
-                        placeholder="Rechercher par nom, CIN ou téléphone..."
+                        placeholder={t('employees.search_placeholder')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="w-full h-14 pl-14 pr-6 bg-slate-50 border-transparent focus:border-brand focus:ring-8 focus:ring-brand/5 border rounded-[20px] outline-none font-bold text-slate-700 transition-all placeholder:text-slate-400"
@@ -112,7 +114,7 @@ export default function Employees() {
                 </div>
                 <button className="h-14 px-6 flex items-center gap-3 bg-white rounded-[20px] border border-slate-100 text-slate-500 font-black text-xs uppercase tracking-widest hover:text-brand transition-all shadow-sm">
                     <Filter size={18} />
-                    Filtres Avancés
+                    {t('employees.filters_btn')}
                 </button>
             </div>
 
@@ -122,11 +124,11 @@ export default function Employees() {
                     <table className="w-full text-left">
                         <thead className="bg-slate-50/50 border-b border-slate-50">
                             <tr>
-                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Employé & Photo</th>
-                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">CIN / Identité</th>
-                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Statut</th>
-                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Adresse & Localisation</th>
-                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('employees.table.employee')}</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('employees.table.cin')}</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('employees.table.status')}</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('employees.table.address')}</th>
+                                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">{t('employees.table.actions')}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50">
@@ -151,8 +153,8 @@ export default function Employees() {
                                     </td>
                                     <td className="px-8 py-5">
                                         <span className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest ${emp.status === 'Sur place' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' :
-                                                emp.status === 'Absent' ? 'bg-red-50 text-red-600 border border-red-100' :
-                                                    'bg-blue-50 text-blue-600 border border-blue-100'
+                                            emp.status === 'Absent' ? 'bg-red-50 text-red-600 border border-red-100' :
+                                                'bg-blue-50 text-blue-600 border border-blue-100'
                                             }`}>
                                             {emp.status}
                                         </span>
@@ -185,7 +187,7 @@ export default function Employees() {
                                     <td colSpan="5" className="px-8 py-20 text-center">
                                         <div className="flex flex-col items-center gap-4 opacity-30">
                                             <Users size={64} />
-                                            <p className="font-black uppercase tracking-widest text-xs">Aucun employé trouvé</p>
+                                            <p className="font-black uppercase tracking-widest text-xs">{t('employees.not_found')}</p>
                                         </div>
                                     </td>
                                 </tr>
@@ -200,7 +202,7 @@ export default function Employees() {
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
                     <div className="bg-white w-full max-w-xl rounded-[40px] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
                         <div className="p-8 border-b border-slate-50 flex justify-between items-center">
-                            <h2 className="text-2xl font-black text-slate-800 tracking-tight">Nouvel Employé</h2>
+                            <h2 className="text-2xl font-black text-slate-800 tracking-tight">{t('employees.add_modal_title')}</h2>
                             <button onClick={() => setIsModalOpen(false)} className="p-2 text-slate-400 hover:text-brand transition-colors"><X size={24} /></button>
                         </div>
                         <form onSubmit={handleAddEmployee} className="p-8 space-y-6">
@@ -223,7 +225,7 @@ export default function Employees() {
                                 </div>
                             </div>
                             <button type="submit" className="w-full py-5 bg-brand text-white font-black text-sm uppercase tracking-widest rounded-[24px] hover:bg-emerald-600 transition-all shadow-xl shadow-brand/20">
-                                Enregistrer l'employé
+                                {t('employees.save_btn')}
                             </button>
                         </form>
                     </div>
@@ -235,7 +237,7 @@ export default function Employees() {
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
                     <div className="bg-white w-full max-w-xl rounded-[40px] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300">
                         <div className="p-8 border-b border-slate-50 flex justify-between items-center">
-                            <h2 className="text-2xl font-black text-slate-800 tracking-tight">Modifier l'Employé</h2>
+                            <h2 className="text-2xl font-black text-slate-800 tracking-tight">{t('employees.edit_modal_title')}</h2>
                             <button onClick={() => setIsEditModalOpen(false)} className="p-2 text-slate-400 hover:text-brand transition-colors"><X size={24} /></button>
                         </div>
                         <form onSubmit={handleUpdateEmployee} className="p-8 space-y-6">
@@ -270,7 +272,7 @@ export default function Employees() {
                                 </div>
                             </div>
                             <button type="submit" className="w-full py-5 bg-emerald-500 text-white font-black text-sm uppercase tracking-widest rounded-[24px] hover:bg-emerald-600 transition-all shadow-xl shadow-emerald-500/20">
-                                Mettre à jour les informations
+                                {t('employees.update_btn')}
                             </button>
                         </form>
                     </div>

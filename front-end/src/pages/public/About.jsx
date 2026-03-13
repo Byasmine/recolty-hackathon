@@ -3,13 +3,15 @@ import PageBanner from '../../components/common/PageBanner';
 import Team from '../../components/sections/Team';
 import { Badge } from '../../components/ui/Badge';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 export default function About() {
+    const { t } = useTranslation();
     return (
         <div className="bg-white min-h-screen">
             <PageBanner
-                title="À propos de Recolty"
-                description="Découvrez l'histoire, les valeurs et les visages derrière la première plateforme de gestion agricole intelligente en Tunisie."
+                title={t('about.title')}
+                description={t('about.desc')}
             />
 
             {/* Notre Histoire Section */}
@@ -40,9 +42,9 @@ export default function About() {
                             </div>
                         </div>
                         <div className="lg:w-1/2">
-                            <Badge variant="outline" className="border-brand text-brand mb-6">NOTRE HISTOIRE</Badge>
+                            <Badge variant="outline" className="border-brand text-brand mb-6">{t('about.history_badge')}</Badge>
                             <h2 className="text-4xl font-extrabold text-slate-900 mb-8 leading-tight">
-                                Une idée née de la passion <br /> pour la <span className="text-brand">terre tunisienne</span>
+                                {t('about.history_title')}
                             </h2>
                             <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
                                 <p>
@@ -65,8 +67,8 @@ export default function About() {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.05),transparent_50%)]"></div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="text-center max-w-3xl mx-auto mb-20">
-                        <Badge variant="outline" className="border-brand text-brand mb-4">NOS PILIERS</Badge>
-                        <h2 className="text-4xl font-extrabold text-slate-900 mb-6">Ce qui nous anime</h2>
+                        <Badge variant="outline" className="border-brand text-brand mb-4">{t('about.values_badge')}</Badge>
+                        <h2 className="text-4xl font-extrabold text-slate-900 mb-6">{t('about.values_title')}</h2>
                         <p className="text-slate-500 text-lg italic uppercase tracking-widest font-bold">
                             "Rendre l'agriculture plus humaine, plus connectée et plus rentable."
                         </p>
@@ -120,11 +122,10 @@ export default function About() {
                         <div className="lg:w-3/5">
                             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand/20 text-brand font-bold text-sm tracking-widest mb-8 border border-brand/30 uppercase">
                                 <Target size={18} />
-                                <span>Vision 2030</span>
+                                <span>{t('about.vision_badge')}</span>
                             </div>
                             <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-10 leading-tight">
-                                Vers une agriculture <br />
-                                <span className="text-brand underline decoration-brand/30 decoration-8 underline-offset-8">100% connectée</span>
+                                {t('about.vision_title')}
                             </h2>
                             <p className="text-xl text-slate-400 mb-12 leading-relaxed font-light">
                                 Notre ambition est de devenir le partenaire indispensable de chaque exploitation en Tunisie, en intégrant l'IA agricole dans le quotidien pour anticiper les défis climatiques et économiques.

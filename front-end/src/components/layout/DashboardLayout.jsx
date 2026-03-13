@@ -3,8 +3,11 @@ import {
     Leaf, LayoutDashboard, CloudRain, Droplets, Sun,
     Settings, LogOut, Users, User, Bell, ChevronDown, Wrench, Briefcase, MessageSquare, Newspaper
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import LanguageSwitcher from '../LanguageSwitcher';
 
 export default function DashboardLayout() {
+    const { t } = useTranslation();
     const location = useLocation();
 
     // Re-read role on every render for demo reactivity
@@ -21,20 +24,20 @@ export default function DashboardLayout() {
     ];
 
     const farmerNavigation = [
-        { name: 'Dashboard', icon: LayoutDashboard, href: '/dashboard/farmer' },
-        { name: 'Mes Projets', icon: Briefcase, href: '/dashboard/projects' },
-        { name: 'Messagerie', icon: MessageSquare, href: '/dashboard/messages' },
-        { name: 'Mes Employés', icon: Users, href: '/dashboard/employees' },
-        { name: 'Actualités', icon: Newspaper, href: '/dashboard/news' },
-        { name: 'Météo Locale', icon: CloudRain, href: '/dashboard/weather' },
-        { name: 'Paramètres', icon: Settings, href: '/dashboard/settings' },
+        { name: t('common.dashboard'), icon: LayoutDashboard, href: '/dashboard/farmer' },
+        { name: t('common.projects'), icon: Briefcase, href: '/dashboard/projects' },
+        { name: t('common.messages'), icon: MessageSquare, href: '/dashboard/messages' },
+        { name: t('common.employees'), icon: Users, href: '/dashboard/employees' },
+        { name: t('common.news'), icon: Newspaper, href: '/dashboard/news' },
+        { name: t('common.weather'), icon: CloudRain, href: '/dashboard/weather' },
+        { name: t('common.settings'), icon: Settings, href: '/dashboard/settings' },
     ];
 
     const navigation = userRole === 'farmer' ? farmerNavigation : adminNavigation;
 
     const bottomNav = [
         { name: 'Support Technique', icon: Bell, href: '#' },
-        { name: 'Mon Compte', icon: User, href: '/dashboard/account' },
+        { name: t('common.account'), icon: User, href: '/dashboard/account' },
     ];
 
     return (
@@ -86,7 +89,7 @@ export default function DashboardLayout() {
                         className="flex items-center gap-4 px-4 py-3 rounded-2xl text-red-500 font-bold text-sm hover:bg-red-50 transition-all mt-4"
                     >
                         <LogOut size={20} />
-                        Déconnexion
+                        {t('common.logout')}
                     </Link>
                 </div>
             </aside>
@@ -101,7 +104,7 @@ export default function DashboardLayout() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
                         </div>
-                        <input type="text" className="block w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none" placeholder="Search something here..." />
+                        <input type="text" className="block w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:border-brand focus:ring-1 focus:ring-brand outline-none" placeholder={t('common.search')} />
                     </div>
 
                     <div className="flex items-center gap-6 ml-auto">
@@ -109,7 +112,10 @@ export default function DashboardLayout() {
                             <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-green-500 border-2 border-white rounded-full"></span>
                             <Bell size={20} />
                         </button>
-                        <div className="flex items-center gap-3 cursor-pointer">
+
+                        <LanguageSwitcher />
+
+                        <div className="flex items-center gap-3 cursor-pointer border-l border-slate-100 pl-6 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-6">
                             <img className="h-10 w-10 rounded-full object-cover border border-slate-200" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Avatar User" />
                             <div className="hidden md:block text-sm">
                                 <p className="font-semibold text-slate-800">Albert Flores</p>

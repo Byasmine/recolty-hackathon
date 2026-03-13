@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Input } from '../../components/ui/Input';
 import { Textarea } from '../../components/ui/Textarea';
 import { Button } from '../../components/ui/Button';
@@ -26,6 +27,7 @@ import {
 import PageBanner from '../../components/common/PageBanner';
 
 export default function Contact() {
+    const { t } = useTranslation();
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [message, setMessage] = useState('');
@@ -81,16 +83,16 @@ export default function Contact() {
     return (
         <div className="bg-white min-h-screen">
             <PageBanner
-                title="Contactez-nous"
-                description="Une question sur nos solutions agricoles ? Notre équipe d'experts est à votre écoute pour vous accompagner dans votre transition digitale."
+                title={t('contact.title')}
+                description={t('contact.desc')}
             />
 
             {/* Support Channels Grid */}
             <section className="py-24 bg-slate-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-3xl mx-auto mb-16">
-                        <Badge variant="outline" className="border-brand text-brand mb-4">NOS CANAUX</Badge>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">Comment pouvons-nous vous aider ?</h2>
+                        <Badge variant="outline" className="border-brand text-brand mb-4">{t('contact.channels_badge')}</Badge>
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">{t('contact.channels_title')}</h2>
                         <p className="text-slate-500 text-lg">Choisissez le service qui correspond le mieux à votre besoin pour une réponse plus rapide.</p>
                     </div>
 
@@ -131,9 +133,9 @@ export default function Contact() {
                                     transition={{ duration: 0.5, delay: 0.1 }}
                                     className="relative"
                                 >
-                                    <Badge variant="outline" className="border-brand text-brand mb-6">ENVOYEZ UN MESSAGE</Badge>
+                                    <Badge variant="outline" className="border-brand text-brand mb-6">{t('contact.form_badge')}</Badge>
                                     <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-none mb-4">
-                                        Parlons de votre <span className="text-brand">exploitation</span>
+                                        {t('contact.form_title')}
                                     </h2>
                                     <p className="text-slate-500 text-lg mb-8">Remplissez ce formulaire et nous reviendrons vers vous sous 24h.</p>
 
@@ -157,7 +159,7 @@ export default function Contact() {
                                 >
                                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                                         <div className="space-y-2">
-                                            <Label htmlFor="name" className="text-slate-700 font-bold">Nom Complet</Label>
+                                            <Label htmlFor="name" className="text-slate-700 font-bold">{t('contact.name_label')}</Label>
                                             <Input
                                                 id="name"
                                                 value={name}
@@ -169,7 +171,7 @@ export default function Contact() {
                                         </div>
 
                                         <div className="space-y-2">
-                                            <Label htmlFor="email" className="text-slate-700 font-bold">Email</Label>
+                                            <Label htmlFor="email" className="text-slate-700 font-bold">{t('contact.email_label')}</Label>
                                             <Input
                                                 id="email"
                                                 type="email"
@@ -183,7 +185,7 @@ export default function Contact() {
                                     </div>
 
                                     <div className="space-y-2">
-                                        <Label htmlFor="message" className="text-slate-700 font-bold">Votre Message</Label>
+                                        <Label htmlFor="message" className="text-slate-700 font-bold">{t('contact.message_label')}</Label>
                                         <Textarea
                                             id="message"
                                             value={message}
@@ -206,17 +208,17 @@ export default function Contact() {
                                             {isSubmitting ? (
                                                 <>
                                                     <Loader2 className="animate-spin" size={20} />
-                                                    Envoi en cours...
+                                                    {t('contact.sending')}
                                                 </>
                                             ) : isSubmitted ? (
                                                 <>
                                                     <Check size={20} />
-                                                    Message envoyé !
+                                                    {t('contact.sent')}
                                                 </>
                                             ) : (
                                                 <>
                                                     <Send size={20} />
-                                                    Envoyer le message
+                                                    {t('contact.submit_btn')}
                                                 </>
                                             )}
                                         </Button>
@@ -239,7 +241,7 @@ export default function Contact() {
                                     </div>
 
                                     <h3 className="text-3xl md:text-4xl font-extrabold mb-6 leading-tight text-white">
-                                        Une présence <span className="text-brand">proche</span> de <br /> vos champs.
+                                        {t('contact.presence_title')}
                                     </h3>
 
                                     <p className="text-slate-400 text-lg mb-12">

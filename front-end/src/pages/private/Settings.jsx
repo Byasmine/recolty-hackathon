@@ -5,8 +5,10 @@ import {
     Droplets, CloudRain, Zap, Smartphone,
     Moon, Sun, Gauge, Languages
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Settings() {
+    const { t } = useTranslation();
     const [isSaving, setIsSaving] = useState(false);
     const [saved, setSaved] = useState(false);
 
@@ -28,9 +30,9 @@ export default function Settings() {
                         <div className="p-3 bg-brand text-white rounded-2xl shadow-lg shadow-brand/20">
                             <SettingsIcon size={28} />
                         </div>
-                        Paramètres de la Plateforme
+                        {t('settings.title')}
                     </h1>
-                    <p className="text-slate-500 font-medium mt-2">Personnalisez votre expérience de gestion agricole.</p>
+                    <p className="text-slate-500 font-medium mt-2">{t('settings.subtitle')}</p>
                 </div>
                 <button
                     onClick={handleSave}
@@ -41,9 +43,9 @@ export default function Settings() {
                     {isSaving ? (
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                     ) : saved ? (
-                        <><CheckCircle2 size={20} /> Appliqué</>
+                        <><CheckCircle2 size={20} /> {t('settings.applied') || 'Appliqué'}</>
                     ) : (
-                        <><Save size={20} /> Enregistrer</>
+                        <><Save size={20} /> {t('common.save') || 'Enregistrer'}</>
                     )}
                 </button>
             </div>

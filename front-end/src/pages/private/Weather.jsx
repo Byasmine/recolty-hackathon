@@ -4,8 +4,10 @@ import {
     Thermometer, SunMedium, CloudSun, MapPin, Calendar,
     ArrowDown, ArrowUp, Info, AlertTriangle, Eye, Navigation
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Weather() {
+    const { t } = useTranslation();
     const hourlyForecast = [
         { time: '08:00', temp: 18, icon: Sun, desc: 'Ensoleillé' },
         { time: '10:00', temp: 20, icon: CloudSun, desc: 'Quelques nuages' },
@@ -34,7 +36,7 @@ export default function Weather() {
                         <MapPin size={32} />
                     </div>
                     <div>
-                        <h1 className="text-3xl font-black text-slate-800 tracking-tight">Météo Locale</h1>
+                        <h1 className="text-3xl font-black text-slate-800 tracking-tight">{t('weather_page.title')}</h1>
                         <p className="text-slate-500 font-bold text-sm flex items-center gap-2">
                             <span className="text-brand">Béja, Tunisie</span> • Mise à jour il y a 5 min
                         </p>
@@ -79,10 +81,10 @@ export default function Weather() {
 
                             <div className="grid grid-cols-2 gap-4 w-full md:w-auto">
                                 {[
-                                    { icon: Droplets, label: 'Humidité', val: '42%' },
-                                    { icon: Wind, label: 'Vent', val: '14 km/h' },
-                                    { icon: Navigation, label: 'Direction', val: 'Nord-Est' },
-                                    { icon: Eye, label: 'Visibilité', val: '10 km' }
+                                    { icon: Droplets, label: t('weather_page.humidity'), val: '42%' },
+                                    { icon: Wind, label: t('weather_page.wind'), val: '14 km/h' },
+                                    { icon: Navigation, label: t('weather_page.direction') || 'Direction', val: 'Nord-Est' },
+                                    { icon: Eye, label: t('weather_page.visibility') || 'Visibilité', val: '10 km' }
                                 ].map((item, i) => (
                                     <div key={i} className="p-4 bg-white/10 rounded-3xl backdrop-blur-md border border-white/5 text-center">
                                         <item.icon size={20} className="mx-auto mb-2 opacity-70" />

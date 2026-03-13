@@ -1,5 +1,6 @@
 import React from 'react';
 import { MessageSquare, Send, Search, Users, MoreVertical, Phone, Video, Image as ImageIcon, Smile } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const contacts = [
     { id: 1, name: 'Agence Agricole Béja', status: 'En ligne', avatar: 'AB', lastMsg: 'Votre rapport est prêt.', time: '10:30', unread: 2 },
@@ -8,12 +9,13 @@ const contacts = [
 ];
 
 export default function Messaging() {
+    const { t } = useTranslation();
     return (
         <div className="h-[calc(100vh-140px)] flex gap-6 overflow-hidden">
             {/* Sidebar: Conversations */}
             <div className="w-80 flex flex-col bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden">
                 <div className="p-6 border-b border-slate-50">
-                    <h2 className="text-xl font-black text-slate-800 tracking-tight mb-4">Messages</h2>
+                    <h2 className="text-xl font-black text-slate-800 tracking-tight mb-4">{t('common.messages')}</h2>
                     <div className="relative">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                         <input type="text" placeholder="Rechercher..." className="w-full h-10 pl-10 pr-4 bg-slate-50 rounded-xl outline-none text-sm font-medium" />
@@ -97,7 +99,7 @@ export default function Messaging() {
                         <button className="text-slate-400 hover:text-brand transition-colors"><ImageIcon size={20} /></button>
                         <input
                             type="text"
-                            placeholder="Écrivez votre message..."
+                            placeholder={t('messaging.type_message') || "Écrivez votre message..."}
                             className="flex-1 bg-transparent py-2 outline-none text-sm font-medium"
                         />
                         <button className="w-10 h-10 bg-brand text-white rounded-xl flex items-center justify-center shadow-lg shadow-brand/20 hover:scale-105 active:scale-95 transition-all">

@@ -1,7 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Leaf } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Header() {
+    const { t } = useTranslation();
     const location = useLocation();
     const isActive = (path) => location.pathname === path ? 'text-brand font-semibold' : 'text-slate-600 font-medium hover:text-brand';
 
@@ -15,13 +18,14 @@ export default function Header() {
                     <span className="text-2xl font-bold text-slate-800">Recolty</span>
                 </Link>
                 <nav className="hidden md:flex gap-8 items-center">
-                    <Link to="/" className={`${isActive('/')} transition-colors`}>Accueil</Link>
-                    <Link to="/about" className={`${isActive('/about')} transition-colors`}>À propos</Link>
-                    <Link to="/contact" className={`${isActive('/contact')} transition-colors`}>Contact</Link>
+                    <Link to="/" className={`${isActive('/')} transition-colors`}>{t('common.home')}</Link>
+                    <Link to="/about" className={`${isActive('/about')} transition-colors`}>{t('common.about')}</Link>
+                    <Link to="/contact" className={`${isActive('/contact')} transition-colors`}>{t('common.contact')}</Link>
                 </nav>
                 <div className="flex items-center gap-4">
-                    <Link to="/login" className="hidden sm:block text-slate-700 font-medium hover:text-brand transition-colors">Connexion</Link>
-                    <Link to="/register" className="btn-primary">S'inscrire</Link>
+                    <LanguageSwitcher />
+                    <Link to="/login" className="hidden sm:block text-slate-700 font-medium hover:text-brand transition-colors">{t('common.login')}</Link>
+                    <Link to="/register" className="btn-primary">{t('common.register')}</Link>
                 </div>
             </div>
         </header>

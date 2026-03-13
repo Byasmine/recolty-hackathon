@@ -6,8 +6,10 @@ import {
     X, Send, Link as LinkIcon, Image as ImageIcon,
     CheckCircle2
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function News() {
+    const { t } = useTranslation();
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedPost, setSelectedPost] = useState(null);
     const [isReadMoreModalOpen, setIsReadMoreModalOpen] = useState(false);
@@ -105,9 +107,9 @@ export default function News() {
                         <div className="p-3 bg-brand text-white rounded-[20px] shadow-lg shadow-brand/20">
                             <Newspaper size={32} />
                         </div>
-                        Actualités Agricoles
+                        {t('news.title')}
                     </h1>
-                    <p className="text-slate-500 font-medium mt-2">Restez informé des dernières nouvelles, conseils et prix du marché.</p>
+                    <p className="text-slate-500 font-medium mt-2">{t('news.subtitle')}</p>
                 </div>
                 <div className="flex items-center gap-2 px-6 py-3 bg-white border border-slate-100 rounded-2xl shadow-sm">
                     <TrendingUp size={20} className="text-brand" />
@@ -121,7 +123,7 @@ export default function News() {
                     <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-brand transition-all" size={20} />
                     <input
                         type="text"
-                        placeholder="Rechercher un article, une catégorie..."
+                        placeholder={t('news.search_placeholder') || "Rechercher..."}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="w-full h-16 pl-16 pr-6 bg-white border border-slate-100 rounded-[28px] outline-none font-bold text-slate-700 focus:ring-8 focus:ring-brand/5 focus:border-brand transition-all shadow-sm"
@@ -130,7 +132,7 @@ export default function News() {
                 <div className="md:col-span-4 flex gap-4">
                     <button onClick={() => setIsCreateModalOpen(true)} className="flex-1 h-16 flex items-center justify-center gap-3 bg-brand text-white rounded-[28px] font-black text-xs uppercase tracking-widest hover:bg-emerald-600 transition-all shadow-lg shadow-brand/20">
                         <Sparkles size={20} />
-                        Publier
+                        {t('news.add_post')}
                     </button>
                 </div>
             </div>
@@ -184,7 +186,7 @@ export default function News() {
                                         onClick={() => handleReadMore(post)}
                                         className="flex items-center gap-2 text-brand font-black text-xs uppercase tracking-widest hover:gap-3 transition-all"
                                     >
-                                        Lire la suite <ChevronRight size={16} />
+                                        {t('news.read_more')} <ChevronRight size={16} />
                                     </button>
                                 </div>
                             </div>
@@ -194,7 +196,7 @@ export default function News() {
                             <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto text-slate-300">
                                 <Newspaper size={40} />
                             </div>
-                            <p className="font-black text-slate-400 uppercase tracking-widest text-sm">Aucun article trouvé</p>
+                            <p className="font-black text-slate-400 uppercase tracking-widest text-sm">{t('news.no_posts')}</p>
                         </div>
                     )}
                 </div>

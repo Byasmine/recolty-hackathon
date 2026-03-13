@@ -1,5 +1,6 @@
 import React from 'react';
 import { Briefcase, Plus, Search, Filter, MoreVertical, Calendar } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const projects = [
     { id: 1, name: 'Parcelle Nord - Blé', type: 'Céréales', area: '15 ha', status: 'En croissance', progress: 65, lastAction: 'Fertilisation le 10/03' },
@@ -8,16 +9,17 @@ const projects = [
 ];
 
 export default function Projects() {
+    const { t } = useTranslation();
     return (
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 tracking-tight">Mes Projets Agricoles</h1>
-                    <p className="text-slate-500 font-medium text-sm">Gérez vos parcelles et suivez l'évolution de vos cultures.</p>
+                    <h1 className="text-2xl font-black text-slate-800 tracking-tight">{t('projects.title')}</h1>
+                    <p className="text-slate-500 font-medium text-sm">{t('projects.subtitle')}</p>
                 </div>
                 <button className="btn-primary group">
                     <Plus size={20} className="group-hover:rotate-90 transition-transform" />
-                    Nouveau Projet
+                    {t('projects.new_project')}
                 </button>
             </div>
 

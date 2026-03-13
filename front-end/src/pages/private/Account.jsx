@@ -4,8 +4,10 @@ import {
     Camera, Save, Lock, ChevronRight, CheckCircle2,
     Briefcase, Award, Zap, Globe
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Account() {
+    const { t } = useTranslation();
     const userRole = localStorage.getItem('userRole') || 'farmer';
     const [isSaving, setIsSaving] = useState(false);
     const [saved, setSaved] = useState(false);
@@ -43,7 +45,7 @@ export default function Account() {
                             <h1 className="text-3xl font-black text-white tracking-tight">Mohamed Ali</h1>
                             <div className="flex flex-wrap justify-center md:justify-start gap-3">
                                 <span className="px-4 py-1.5 bg-white/10 text-brand rounded-full text-[10px] font-black uppercase tracking-widest backdrop-blur-md border border-white/5">
-                                    {userRole === 'farmer' ? 'Agriculteur' : 'Directeur Agence'}
+                                    {userRole === 'farmer' ? t('common.farmer') || 'Agriculteur' : t('common.admin') || 'Directeur Agence'}
                                 </span>
                                 <span className="px-4 py-1.5 bg-emerald-500/10 text-emerald-400 rounded-full text-[10px] font-black uppercase tracking-widest backdrop-blur-md border border-emerald-500/20 flex items-center gap-2">
                                     <Shield size={12} /> Compte Vérifié
@@ -62,9 +64,9 @@ export default function Account() {
                         {isSaving ? (
                             <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                         ) : saved ? (
-                            <><CheckCircle2 size={20} /> Enregistré</>
+                            <><CheckCircle2 size={20} /> {t('account.saved_success') || 'Enregistré'}</>
                         ) : (
-                            <><Save size={20} /> Sauvegarder</>
+                            <><Save size={20} /> {t('account.save_changes')}</>
                         )}
                     </button>
                 </div>
@@ -131,7 +133,7 @@ export default function Account() {
                                 <User size={24} />
                             </div>
                             <div>
-                                <h3 className="text-xl font-black text-slate-800 tracking-tight">Informations de Profil</h3>
+                                <h3 className="text-xl font-black text-slate-800 tracking-tight">{t('account.personal_info')}</h3>
                                 <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">Données Publiques & Privées</p>
                             </div>
                         </div>
@@ -175,7 +177,7 @@ export default function Account() {
 
                     <section className="bg-white rounded-[40px] border border-slate-100 shadow-xl shadow-slate-200/50 overflow-hidden">
                         <div className="p-10 pb-4 border-b border-slate-50">
-                            <h3 className="text-xl font-black text-slate-800 tracking-tight">Paramètres du Système</h3>
+                            <h3 className="text-xl font-black text-slate-800 tracking-tight">{t('account.security')}</h3>
                         </div>
                         <div className="divide-y divide-slate-50">
                             {[

@@ -6,11 +6,14 @@ import { Input } from '../../components/ui/Input';
 import { Label } from '../../components/ui/Label';
 import { Card, CardContent } from '../../components/ui/Card';
 import { Leaf, Lock, ShieldCheck, Headphones, TrendingUp, ChevronRight, Loader2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import PageBanner from '../../components/common/PageBanner';
+import LanguageSwitcher from '../../components/LanguageSwitcher';
 
 export default function Login() {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [email, setEmail] = useState('oussama.naya');
@@ -121,14 +124,17 @@ export default function Login() {
                             >
                                 <Card className="w-full max-w-md border-slate-100 shadow-2xl rounded-[2.5rem] bg-white overflow-hidden">
                                     <CardContent className="p-8 md:p-12 space-y-8">
+                                        <div className="flex justify-end mb-4">
+                                            <LanguageSwitcher />
+                                        </div>
                                         <div className="text-center space-y-2">
-                                            <h2 className="text-3xl font-black text-slate-900 tracking-tight">Connexion</h2>
-                                            <p className="text-slate-500">Heureux de vous revoir parmi nous !</p>
+                                            <h2 className="text-3xl font-black text-slate-900 tracking-tight">{t('login.title')}</h2>
+                                            <p className="text-slate-500">{t('login.welcome')}</p>
                                         </div>
 
                                         <form className="space-y-5" onSubmit={handleSubmit}>
                                             <div className="space-y-2">
-                                                <Label htmlFor="email" className="font-bold text-slate-700">Nom d'utilisateur</Label>
+                                                <Label htmlFor="email" className="font-bold text-slate-700">{t('login.username')}</Label>
                                                 <Input
                                                     id="email"
                                                     type="text"
@@ -142,8 +148,8 @@ export default function Login() {
 
                                             <div className="space-y-2">
                                                 <div className="flex justify-between items-center">
-                                                    <Label htmlFor="password" title="password" className="font-bold text-slate-700">Mot de passe</Label>
-                                                    <a href="#" className="text-xs font-bold text-brand hover:underline">Oublié ?</a>
+                                                    <Label htmlFor="password" title="password" className="font-bold text-slate-700">{t('login.password')}</Label>
+                                                    <a href="#" className="text-xs font-bold text-brand hover:underline">{t('login.forgot_password')}</a>
                                                 </div>
                                                 <Input
                                                     id="password"
@@ -171,7 +177,7 @@ export default function Login() {
                                                             Vérification...
                                                         </>
                                                     ) : (
-                                                        "Se connecter"
+                                                        t('login.submit')
                                                     )}
                                                 </Button>
                                             </motion.div>
@@ -182,7 +188,7 @@ export default function Login() {
                                                 <div className="w-full border-t border-slate-100"></div>
                                             </div>
                                             <div className="relative flex justify-center text-xs uppercase">
-                                                <span className="bg-white px-4 text-slate-400 font-bold tracking-widest">OU</span>
+                                                <span className="bg-white px-4 text-slate-400 font-bold tracking-widest">{t('login.or')}</span>
                                             </div>
                                         </div>
 
@@ -196,19 +202,19 @@ export default function Login() {
                                                 <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
                                                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
                                             </svg>
-                                            Continuer avec Google
+                                            {t('login.google')}
                                         </Button>
 
                                         <p className="text-center text-sm text-slate-500">
-                                            Nouveau sur Recolty ?{' '}
+                                            {t('login.new_user')}{' '}
                                             <Link to="/register" className="text-brand font-bold hover:underline">
-                                                Créer un compte
+                                                {t('login.create_account')}
                                             </Link>
                                         </p>
 
                                         {/* Quick Access Section */}
                                         <div className="pt-6 border-t border-slate-50">
-                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-4">Accès Rapide (Test)</p>
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-4">{t('login.quick_access')}</p>
                                             <div className="flex gap-3">
                                                 <Button
                                                     type="button"
