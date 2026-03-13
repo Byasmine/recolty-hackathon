@@ -404,6 +404,60 @@ const resources = {
                 "subtitle": "Communiquez avec vos équipes et experts agronomes.",
                 "type_message": "Tapez votre message..."
             },
+            "admin_dashboard": {
+                "greeting": "Bienvenue sur Recolty Admin",
+                "subtitle": "Vue d'ensemble de la plateforme agricole Recolty.",
+                "this_month": "Ce mois",
+                "export": "Exporter",
+                "total_farmers": "Agriculteurs Total",
+                "active_projects": "Projets Actifs",
+                "total_revenue": "Revenu Global",
+                "total_area": "Surface Totale",
+                "revenue_chart": "Évolution des Revenus",
+                "production_type": "Types de Production",
+                "yearly": "Annuel",
+                "total_production": "Production Totale",
+                "farmers_by_region": "Agriculteurs par Région",
+                "harvest_summary": "Récapitulatif des Récoltes",
+                "recent_farmers": "Derniers Agriculteurs Inscrits",
+                "add_farmer": "Ajouter Agriculteur",
+                "view_all": "Voir tout",
+                "table": {
+                    "name": "Nom",
+                    "region": "Région",
+                    "projects": "Projets",
+                    "join_date": "Date d'inscription",
+                    "status": "Statut",
+                    "action": "Action"
+                },
+                "menu": {
+                    "dashboard": "Dashboard",
+                    "farmers": "Gestion Agriculteurs",
+                    "projects": "Tous les Projets",
+                    "team": "Gestion de l'Équipe",
+                    "news": "Actualités",
+                    "payments": "Transactions Plateforme"
+                },
+                "team": {
+                    "title": "Gestion de l'Équipe",
+                    "subtitle": "Gérez les administrateurs et le personnel de support de Recolty.",
+                    "add_btn": "Ajouter Membre",
+                    "table": {
+                        "member": "Membre",
+                        "role": "Rôle",
+                        "email": "Email",
+                        "status": "Statut",
+                        "actions": "Actions"
+                    },
+                    "roles": {
+                        "admin": "Administrateur",
+                        "support": "Support Client",
+                        "agronomist": "Expert Agronome"
+                    },
+                    "status_active": "Actif",
+                    "status_inactive": "Inactif"
+                }
+            },
             "farmer_dashboard": {
                 "greeting": "Bonjour",
                 "subtitle": "Optimisez vos opérations avec des informations en temps réel.",
@@ -436,6 +490,124 @@ const resources = {
                     "success": "Succès",
                     "pending": "En attente",
                     "failed": "Échoué"
+                }
+            },
+            "project_dashboard": {
+                "title": "Tableau de Bord du Projet",
+                "subtitle": "Gérez et suivez votre projet agricole.",
+                "tabs": {
+                    "dashboard": "Tableau de Bord",
+                    "production": "Production",
+                    "employees": "Employés",
+                    "transactions": "Transactions",
+                    "extra": "Trans. Suppl.",
+                    "monitoring": "Suivi"
+                },
+                "dashboard_subtitle": "Vue d'ensemble des indicateurs clés du projet.",
+                "no_data": "Ajoutez des données de production pour voir les statistiques.",
+                "stats": {
+                    "total_quantity": "Quantité Totale",
+                    "units": "unités",
+                    "global_revenue": "Revenu Global",
+                    "max_price": "Prix de Vente Max",
+                    "min_price": "Prix de Vente Min"
+                },
+                "production": {
+                    "title": "Gestion de la Production",
+                    "add_title": "Ajouter une récolte/vente",
+                    "quantity": "Quantité",
+                    "unit": "Unité",
+                    "price": "Prix (TND/unité)",
+                    "date": "Date",
+                    "add_btn": "Ajouter",
+                    "history": "Historique",
+                    "no_records": "Aucun enregistrement de production.",
+                    "table": {
+                        "date": "Date",
+                        "invoice": "Facture",
+                        "product": "Produit",
+                        "revenue": "Revenu",
+                        "actions": "Actions"
+                    }
+                },
+                "employees": {
+                    "title": "Employés Affectés",
+                    "add_title": "Affecter un employé",
+                    "name": "Nom",
+                    "role": "Rôle / Fonction",
+                    "add_btn": "Affecter",
+                    "list_title": "Liste des employés",
+                    "no_employees": "Aucun employé affecté à ce projet.",
+                    "select_placeholder": "-- Sélectionner un employé --",
+                    "status_working": "En poste",
+                    "status_done": "Terminé",
+                    "status_absent": "Absent",
+                    "clock_in": "Entrée",
+                    "clock_out": "Sortie",
+                    "salary": "Montant (TND)",
+                    "total_advances": "Avances",
+                    "net": "Net",
+                    "give_advance": "Donner une avance",
+                    "add_advance_btn": "Ajouter",
+                    "pointage_history": "Historique du Pointage",
+                    "pointage_date": "Date",
+                    "pointage_status": "Statut",
+                    "no_pointage": "Aucun pointage trouvé pour cette période."
+                },
+                "transactions": {
+                    "title": "Gestion Financière",
+                    "add_title": "Ajouter une transaction",
+                    "revenue": "Revenu",
+                    "expense": "Dépense",
+                    "amount": "Montant (TND)",
+                    "date": "Date",
+                    "description": "Description",
+                    "add_btn": "Ajouter",
+                    "history": "Historique des transactions",
+                    "no_records": "Aucune transaction enregistrée.",
+                    "table": {
+                        "date": "Date",
+                        "description": "Description",
+                        "amount": "Montant",
+                        "actions": "Actions"
+                    }
+                },
+                "extra": {
+                    "title": "Transactions Supplémentaires",
+                    "add_title": "Ajouter une dépense supplémentaire",
+                    "amount": "Montant (TND)",
+                    "date": "Date",
+                    "description": "Description",
+                    "add_btn": "Ajouter",
+                    "history": "Historique",
+                    "no_records": "Aucune transaction supplémentaire.",
+                    "table": {
+                        "date": "Date",
+                        "description": "Description",
+                        "amount": "Montant",
+                        "actions": "Actions"
+                    }
+                },
+                "monitoring": {
+                    "title": "Suivi et Contrôle",
+                    "subtitle": "Gérez vos interventions et contrôles agricoles.",
+                    "features": "Fonctionnalités",
+                    "feature_date": "Date de l'intervention",
+                    "feature_desc": "Description de l'intervention",
+                    "add_title": "Ajouter une intervention",
+                    "intervention_date": "Date de l'intervention",
+                    "description_hint": "Documentez les travaux effectués, les traitements appliqués et les résultats.",
+                    "details": "Détails",
+                    "details_placeholder": "Détails supplémentaires (dose, durée, observations...)",
+                    "status": "Statut",
+                    "status_planned": "Planifié",
+                    "status_in_progress": "En cours",
+                    "status_completed": "Terminé",
+                    "type_technical": "Intervention technique",
+                    "type_treatment": "Traitement",
+                    "save_btn": "Enregistrer",
+                    "history": "Historique des interventions",
+                    "no_records": "Aucune intervention enregistrée."
                 }
             }
         }
@@ -841,6 +1013,60 @@ const resources = {
                 "subtitle": "Communicate with your teams and expert agronomists.",
                 "type_message": "Type your message..."
             },
+            "admin_dashboard": {
+                "greeting": "Welcome to Recolty Admin",
+                "subtitle": "Overview of the Recolty agricultural platform.",
+                "this_month": "This Month",
+                "export": "Export",
+                "total_farmers": "Total Farmers",
+                "active_projects": "Active Projects",
+                "total_revenue": "Total Revenue",
+                "total_area": "Total Area",
+                "revenue_chart": "Revenue Evolution",
+                "production_type": "Production Types",
+                "yearly": "Yearly",
+                "total_production": "Total Production",
+                "farmers_by_region": "Farmers by Region",
+                "harvest_summary": "Harvest Summary",
+                "recent_farmers": "Recently Registered Farmers",
+                "add_farmer": "Add Farmer",
+                "view_all": "View All",
+                "table": {
+                    "name": "Name",
+                    "region": "Region",
+                    "projects": "Projects",
+                    "join_date": "Join Date",
+                    "status": "Status",
+                    "action": "Action"
+                },
+                "menu": {
+                    "dashboard": "Dashboard",
+                    "farmers": "Farmer Management",
+                    "projects": "Global Projects",
+                    "team": "Team Management",
+                    "news": "News",
+                    "payments": "Platform Payments"
+                },
+                "team": {
+                    "title": "Team Management",
+                    "subtitle": "Manage Recolty administrators and support staff.",
+                    "add_btn": "Add Member",
+                    "table": {
+                        "member": "Member",
+                        "role": "Role",
+                        "email": "Email",
+                        "status": "Status",
+                        "actions": "Actions"
+                    },
+                    "roles": {
+                        "admin": "Administrator",
+                        "support": "Customer Support",
+                        "agronomist": "Agronomist Expert"
+                    },
+                    "status_active": "Active",
+                    "status_inactive": "Inactive"
+                }
+            },
             "farmer_dashboard": {
                 "greeting": "Good Morning",
                 "subtitle": "Optimize your farm operations with real-time insights.",
@@ -873,6 +1099,124 @@ const resources = {
                     "success": "Success",
                     "pending": "Pending",
                     "failed": "Failed"
+                }
+            },
+            "project_dashboard": {
+                "title": "Project Dashboard",
+                "subtitle": "Manage and track your agricultural project.",
+                "tabs": {
+                    "dashboard": "Dashboard",
+                    "production": "Production",
+                    "employees": "Employees",
+                    "transactions": "Transactions",
+                    "extra": "Extra Trans.",
+                    "monitoring": "Monitoring"
+                },
+                "dashboard_subtitle": "Overview of key project indicators.",
+                "no_data": "Add production data to see statistics.",
+                "stats": {
+                    "total_quantity": "Total Quantity",
+                    "units": "units",
+                    "global_revenue": "Global Revenue",
+                    "max_price": "Max Sale Price",
+                    "min_price": "Min Sale Price"
+                },
+                "production": {
+                    "title": "Production Management",
+                    "add_title": "Add a harvest/sale",
+                    "quantity": "Quantity",
+                    "unit": "Unit",
+                    "price": "Price (TND/unit)",
+                    "date": "Date",
+                    "add_btn": "Add",
+                    "history": "History",
+                    "no_records": "No production records.",
+                    "table": {
+                        "date": "Date",
+                        "invoice": "Invoice",
+                        "product": "Product",
+                        "revenue": "Revenue",
+                        "actions": "Actions"
+                    }
+                },
+                "employees": {
+                    "title": "Assigned Employees",
+                    "add_title": "Assign an employee",
+                    "name": "Name",
+                    "role": "Role / Function",
+                    "add_btn": "Assign",
+                    "list_title": "Employee list",
+                    "no_employees": "No employees assigned to this project.",
+                    "select_placeholder": "-- Select an employee --",
+                    "status_working": "Working",
+                    "status_done": "Done",
+                    "status_absent": "Absent",
+                    "clock_in": "Clock In",
+                    "clock_out": "Clock Out",
+                    "salary": "Amount (TND)",
+                    "total_advances": "Advances",
+                    "net": "Net",
+                    "give_advance": "Give an advance",
+                    "add_advance_btn": "Add",
+                    "pointage_history": "Attendance History",
+                    "pointage_date": "Date",
+                    "pointage_status": "Status",
+                    "no_pointage": "No attendance records found for this period."
+                },
+                "transactions": {
+                    "title": "Financial Management",
+                    "add_title": "Add a transaction",
+                    "revenue": "Revenue",
+                    "expense": "Expense",
+                    "amount": "Amount (TND)",
+                    "date": "Date",
+                    "description": "Description",
+                    "add_btn": "Add",
+                    "history": "Transaction history",
+                    "no_records": "No transactions recorded.",
+                    "table": {
+                        "date": "Date",
+                        "description": "Description",
+                        "amount": "Amount",
+                        "actions": "Actions"
+                    }
+                },
+                "extra": {
+                    "title": "Extra Transactions",
+                    "add_title": "Add an extra expense",
+                    "amount": "Amount (TND)",
+                    "date": "Date",
+                    "description": "Description",
+                    "add_btn": "Add",
+                    "history": "History",
+                    "no_records": "No extra transactions.",
+                    "table": {
+                        "date": "Date",
+                        "description": "Description",
+                        "amount": "Amount",
+                        "actions": "Actions"
+                    }
+                },
+                "monitoring": {
+                    "title": "Monitoring & Control",
+                    "subtitle": "Manage your interventions and agricultural controls.",
+                    "features": "Features",
+                    "feature_date": "Intervention date",
+                    "feature_desc": "Intervention description",
+                    "add_title": "Add an intervention",
+                    "intervention_date": "Intervention date",
+                    "description_hint": "Document the work done, treatments applied, and results.",
+                    "details": "Details",
+                    "details_placeholder": "Additional details (dose, duration, observations...)",
+                    "status": "Status",
+                    "status_planned": "Planned",
+                    "status_in_progress": "In Progress",
+                    "status_completed": "Completed",
+                    "type_technical": "Technical intervention",
+                    "type_treatment": "Treatment",
+                    "save_btn": "Save",
+                    "history": "Intervention history",
+                    "no_records": "No interventions recorded."
                 }
             }
         }
@@ -1278,6 +1622,60 @@ const resources = {
                 "subtitle": "تواصل مع فرقك وخبراء الزراعة.",
                 "type_message": "اكتب رسالتك..."
             },
+            "admin_dashboard": {
+                "greeting": "مرحباً في لوحة تحكم Recolty",
+                "subtitle": "نظرة عامة على منصة Recolty الفلاحية.",
+                "this_month": "هذا الشهر",
+                "export": "تصدير",
+                "total_farmers": "إجمالي المزارعين",
+                "active_projects": "المشاريع النشطة",
+                "total_revenue": "إجمالي الإيرادات",
+                "total_area": "إجمالي المساحة",
+                "revenue_chart": "تطور الإيرادات",
+                "production_type": "أنواع الإنتاج",
+                "yearly": "سنوي",
+                "total_production": "إجمالي الإنتاج",
+                "farmers_by_region": "المزارعون حسب المنطقة",
+                "harvest_summary": "ملخص الحصاد",
+                "recent_farmers": "آخر المزارعين المسجلين",
+                "add_farmer": "إضافة مزارع",
+                "view_all": "عرض الكل",
+                "table": {
+                    "name": "الاسم",
+                    "region": "المنطقة",
+                    "projects": "المشاريع",
+                    "join_date": "تاريخ التسجيل",
+                    "status": "الحالة",
+                    "action": "إجراء"
+                },
+                "menu": {
+                    "dashboard": "لوحة التحكم",
+                    "farmers": "إدارة المزارعين",
+                    "projects": "جميع المشاريع",
+                    "team": "إدارة الفريق",
+                    "news": "الأخبار",
+                    "payments": "معاملات المنصة"
+                },
+                "team": {
+                    "title": "إدارة الفريق",
+                    "subtitle": "إدارة مسؤولي وموظفي دعم Recolty.",
+                    "add_btn": "إضافة عضو",
+                    "table": {
+                        "member": "العضو",
+                        "role": "الدور",
+                        "email": "البريد الإلكتروني",
+                        "status": "الحالة",
+                        "actions": "الإجراءات"
+                    },
+                    "roles": {
+                        "admin": "مدير",
+                        "support": "دعم العملاء",
+                        "agronomist": "خبير زراعي"
+                    },
+                    "status_active": "نشط",
+                    "status_inactive": "غير نشط"
+                }
+            },
             "farmer_dashboard": {
                 "greeting": "صباح الخير",
                 "subtitle": "قم بتحسين عملياتك الزراعية من خلال رؤى فورية.",
@@ -1310,6 +1708,124 @@ const resources = {
                     "success": "ناجح",
                     "pending": "قيد الانتظار",
                     "failed": "فاشل"
+                }
+            },
+            "project_dashboard": {
+                "title": "لوحة قيادة المشروع",
+                "subtitle": "إدارة ومتابعة مشروعك الفلاحي.",
+                "tabs": {
+                    "dashboard": "لوحة القيادة",
+                    "production": "الإنتاج",
+                    "employees": "الموظفين",
+                    "transactions": "المعاملات",
+                    "extra": "معاملات إضافية",
+                    "monitoring": "المتابعة"
+                },
+                "dashboard_subtitle": "نظرة عامة على المؤشرات الرئيسية للمشروع.",
+                "no_data": "أضف بيانات الإنتاج لمشاهدة الإحصائيات.",
+                "stats": {
+                    "total_quantity": "الكمية الإجمالية",
+                    "units": "وحدات",
+                    "global_revenue": "الإيرادات الإجمالية",
+                    "max_price": "أعلى سعر بيع",
+                    "min_price": "أدنى سعر بيع"
+                },
+                "production": {
+                    "title": "إدارة الإنتاج",
+                    "add_title": "إضافة حصاد/بيع",
+                    "quantity": "الكمية",
+                    "unit": "الوحدة",
+                    "price": "السعر (د.ت/وحدة)",
+                    "date": "التاريخ",
+                    "add_btn": "إضافة",
+                    "history": "السجل",
+                    "no_records": "لا توجد سجلات إنتاج.",
+                    "table": {
+                        "date": "التاريخ",
+                        "invoice": "الفاتورة",
+                        "product": "المنتج",
+                        "revenue": "الإيرادات",
+                        "actions": "الإجراءات"
+                    }
+                },
+                "employees": {
+                    "title": "الموظفين المعينين",
+                    "add_title": "تعيين موظف",
+                    "name": "الاسم",
+                    "role": "الدور / الوظيفة",
+                    "add_btn": "تعيين",
+                    "list_title": "قائمة الموظفين",
+                    "no_employees": "لا يوجد موظفين معينين لهذا المشروع.",
+                    "select_placeholder": "-- اختر موظفًا --",
+                    "status_working": "في العمل",
+                    "status_done": "انتهى",
+                    "status_absent": "غائب",
+                    "clock_in": "دخول",
+                    "clock_out": "خروج",
+                    "salary": "المبلغ (د.ت)",
+                    "total_advances": "السلف",
+                    "net": "صافي",
+                    "give_advance": "منح سلفة",
+                    "add_advance_btn": "إضافة",
+                    "pointage_history": "سجل الحضور",
+                    "pointage_date": "التاريخ",
+                    "pointage_status": "الحالة",
+                    "no_pointage": "لا توجد سجلات حضور لهذه الفترة."
+                },
+                "transactions": {
+                    "title": "الإدارة المالية",
+                    "add_title": "إضافة معاملة",
+                    "revenue": "إيراد",
+                    "expense": "مصروف",
+                    "amount": "المبلغ (د.ت)",
+                    "date": "التاريخ",
+                    "description": "الوصف",
+                    "add_btn": "إضافة",
+                    "history": "سجل المعاملات",
+                    "no_records": "لا توجد معاملات مسجلة.",
+                    "table": {
+                        "date": "التاريخ",
+                        "description": "الوصف",
+                        "amount": "المبلغ",
+                        "actions": "الإجراءات"
+                    }
+                },
+                "extra": {
+                    "title": "معاملات إضافية",
+                    "add_title": "إضافة مصروف إضافي",
+                    "amount": "المبلغ (د.ت)",
+                    "date": "التاريخ",
+                    "description": "الوصف",
+                    "add_btn": "إضافة",
+                    "history": "السجل",
+                    "no_records": "لا توجد معاملات إضافية.",
+                    "table": {
+                        "date": "التاريخ",
+                        "description": "الوصف",
+                        "amount": "المبلغ",
+                        "actions": "الإجراءات"
+                    }
+                },
+                "monitoring": {
+                    "title": "المتابعة والمراقبة",
+                    "subtitle": "إدارة تدخلاتك ومراقباتك الفلاحية.",
+                    "features": "الميزات",
+                    "feature_date": "تاريخ التدخل",
+                    "feature_desc": "وصف التدخل",
+                    "add_title": "إضافة تدخل",
+                    "intervention_date": "تاريخ التدخل",
+                    "description_hint": "وثق الأعمال المنجزة والمعالجات المطبقة والنتائج.",
+                    "details": "التفاصيل",
+                    "details_placeholder": "تفاصيل إضافية (جرعة، مدة، ملاحظات...)",
+                    "status": "الحالة",
+                    "status_planned": "مخطط",
+                    "status_in_progress": "قيد التنفيذ",
+                    "status_completed": "مكتمل",
+                    "type_technical": "تدخل تقني",
+                    "type_treatment": "معالجة",
+                    "save_btn": "حفظ",
+                    "history": "سجل التدخلات",
+                    "no_records": "لا توجد تدخلات مسجلة."
                 }
             }
         }

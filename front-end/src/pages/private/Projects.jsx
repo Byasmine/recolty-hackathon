@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Briefcase, Plus, Search, Filter, MoreVertical, Calendar, X, Leaf } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,6 +12,7 @@ const initialProjects = [
 
 export default function Projects() {
     const { t } = useTranslation();
+    const navigate = useNavigate();
     const [projects, setProjects] = useState(initialProjects);
     const [showModal, setShowModal] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
@@ -80,6 +82,7 @@ export default function Projects() {
                         key={project.id}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
+                        onClick={() => navigate(`/dashboard/projects/${project.id}`)}
                         className="card-widget hover:shadow-xl transition-all cursor-pointer group border-b-4 border-b-brand/10 hover:border-b-brand"
                     >
                         <div className="flex justify-between items-start mb-4">
