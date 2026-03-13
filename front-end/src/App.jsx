@@ -4,7 +4,7 @@ import About from './pages/public/About';
 import Contact from './pages/public/Contact';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
-import Dashboard from './pages/private/Dashboard';
+import AdminDashboard from './pages/private/AdminDashboard';
 import FarmerDashboard from './pages/private/FarmerDashboard';
 import Projects from './pages/private/Projects';
 import Messaging from './pages/private/Messaging';
@@ -44,7 +44,7 @@ function App() {
 
         {/* Private Routes */}
         <Route element={<DashboardLayout />}>
-          <Route path="/dashboard/admin" element={<Dashboard />} />
+          <Route path="/dashboard/admin" element={<AdminDashboard />} />
           <Route path="/dashboard/farmer" element={<FarmerDashboard />} />
           <Route
             path="/dashboard"

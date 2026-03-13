@@ -404,6 +404,33 @@ const resources = {
                 "subtitle": "Communiquez avec vos équipes et experts agronomes.",
                 "type_message": "Tapez votre message..."
             },
+            "admin_dashboard": {
+                "greeting": "Bienvenue sur Recolty Admin",
+                "subtitle": "Vue d'ensemble de la plateforme agricole Recolty.",
+                "this_month": "Ce mois",
+                "export": "Exporter",
+                "total_farmers": "Agriculteurs Total",
+                "active_projects": "Projets Actifs",
+                "total_revenue": "Revenu Global",
+                "total_area": "Surface Totale",
+                "revenue_chart": "Évolution des Revenus",
+                "production_type": "Types de Production",
+                "yearly": "Annuel",
+                "total_production": "Production Totale",
+                "farmers_by_region": "Agriculteurs par Région",
+                "harvest_summary": "Récapitulatif des Récoltes",
+                "recent_farmers": "Derniers Agriculteurs Inscrits",
+                "add_farmer": "Ajouter Agriculteur",
+                "view_all": "Voir tout",
+                "table": {
+                    "name": "Nom",
+                    "region": "Région",
+                    "projects": "Projets",
+                    "join_date": "Date d'inscription",
+                    "status": "Statut",
+                    "action": "Action"
+                }
+            },
             "farmer_dashboard": {
                 "greeting": "Bonjour",
                 "subtitle": "Optimisez vos opérations avec des informations en temps réel.",
@@ -959,6 +986,33 @@ const resources = {
                 "subtitle": "Communicate with your teams and expert agronomists.",
                 "type_message": "Type your message..."
             },
+            "admin_dashboard": {
+                "greeting": "Welcome to Recolty Admin",
+                "subtitle": "Overview of the Recolty agricultural platform.",
+                "this_month": "This Month",
+                "export": "Export",
+                "total_farmers": "Total Farmers",
+                "active_projects": "Active Projects",
+                "total_revenue": "Total Revenue",
+                "total_area": "Total Area",
+                "revenue_chart": "Revenue Evolution",
+                "production_type": "Production Types",
+                "yearly": "Yearly",
+                "total_production": "Total Production",
+                "farmers_by_region": "Farmers by Region",
+                "harvest_summary": "Harvest Summary",
+                "recent_farmers": "Recently Registered Farmers",
+                "add_farmer": "Add Farmer",
+                "view_all": "View All",
+                "table": {
+                    "name": "Name",
+                    "region": "Region",
+                    "projects": "Projects",
+                    "join_date": "Join Date",
+                    "status": "Status",
+                    "action": "Action"
+                }
+            },
             "farmer_dashboard": {
                 "greeting": "Good Morning",
                 "subtitle": "Optimize your farm operations with real-time insights.",
@@ -1513,6 +1567,33 @@ const resources = {
                 "title": "الرسائل المباشرة",
                 "subtitle": "تواصل مع فرقك وخبراء الزراعة.",
                 "type_message": "اكتب رسالتك..."
+            },
+            "admin_dashboard": {
+                "greeting": "مرحباً في لوحة تحكم Recolty",
+                "subtitle": "نظرة عامة على منصة Recolty الفلاحية.",
+                "this_month": "هذا الشهر",
+                "export": "تصدير",
+                "total_farmers": "إجمالي المزارعين",
+                "active_projects": "المشاريع النشطة",
+                "total_revenue": "إجمالي الإيرادات",
+                "total_area": "إجمالي المساحة",
+                "revenue_chart": "تطور الإيرادات",
+                "production_type": "أنواع الإنتاج",
+                "yearly": "سنوي",
+                "total_production": "إجمالي الإنتاج",
+                "farmers_by_region": "المزارعون حسب المنطقة",
+                "harvest_summary": "ملخص الحصاد",
+                "recent_farmers": "آخر المزارعين المسجلين",
+                "add_farmer": "إضافة مزارع",
+                "view_all": "عرض الكل",
+                "table": {
+                    "name": "الاسم",
+                    "region": "المنطقة",
+                    "projects": "المشاريع",
+                    "join_date": "تاريخ التسجيل",
+                    "status": "الحالة",
+                    "action": "إجراء"
+                }
             },
             "farmer_dashboard": {
                 "greeting": "صباح الخير",
