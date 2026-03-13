@@ -12,6 +12,7 @@ import Employees from './pages/private/Employees';
 import Account from './pages/private/Account';
 import Settings from './pages/private/Settings';
 import Weather from './pages/private/Weather';
+import News from './pages/private/News';
 import PublicLayout from './components/layout/PublicLayout';
 import DashboardLayout from './components/layout/DashboardLayout';
 
