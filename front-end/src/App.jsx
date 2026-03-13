@@ -5,10 +5,20 @@ import Contact from './pages/public/Contact';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import Dashboard from './pages/private/Dashboard';
+import FarmerDashboard from './pages/private/FarmerDashboard';
+import Projects from './pages/private/Projects';
+import Messaging from './pages/private/Messaging';
+import Employees from './pages/private/Employees';
+import Account from './pages/private/Account';
+import Weather from './pages/private/Weather';
+import News from './pages/private/News';
+import Payments from './pages/private/Payments';
 import PublicLayout from './components/layout/PublicLayout';
 import DashboardLayout from './components/layout/DashboardLayout';
 
 function App() {
+  const userRole = localStorage.getItem('userRole') || 'farmer';
+
   return (
     <Router>
       <Routes>
@@ -25,7 +35,19 @@ function App() {
 
         {/* Private Routes */}
         <Route element={<DashboardLayout />}>
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/dashboard/admin" element={<Dashboard />} />
+          <Route path="/dashboard/farmer" element={<FarmerDashboard />} />
+          <Route
+            path="/dashboard"
+            element={<Navigate to={userRole === 'admin' ? "/dashboard/admin" : "/dashboard/farmer"} replace />}
+          />
+          <Route path="/dashboard/projects" element={<Projects />} />
+          <Route path="/dashboard/messages" element={<Messaging />} />
+          <Route path="/dashboard/employees" element={<Employees />} />
+          <Route path="/dashboard/account" element={<Account />} />
+          <Route path="/dashboard/weather" element={<Weather />} />
+          <Route path="/dashboard/news" element={<News />} />
+          <Route path="/dashboard/payments" element={<Payments />} />
           <Route path="/dashboard/*" element={<Navigate to="/dashboard" replace />} />
         </Route>
 

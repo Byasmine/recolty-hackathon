@@ -6,6 +6,7 @@ import {
     PieChart, Pie, Cell, ResponsiveContainer,
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip
 } from 'recharts';
+import { useTranslation } from 'react-i18next';
 
 // Mock Data
 const yieldData = [
@@ -32,14 +33,15 @@ const tasks = [
 ];
 
 export default function Dashboard() {
+    const { t } = useTranslation();
     return (
         <div className="space-y-6">
 
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800">Good Morning !</h1>
-                    <p className="text-slate-500">Optimize Your Farm Operations with Real-Time Insights</p>
+                    <h1 className="text-2xl font-bold text-slate-800">{t('dashboard.greeting')}</h1>
+                    <p className="text-slate-500">{t('dashboard.subtitle')}</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <button className="btn-secondary">
@@ -84,7 +86,7 @@ export default function Dashboard() {
                 {/* Production Overview */}
                 <div className="card-widget col-span-1 lg:col-span-1 flex flex-col items-center">
                     <div className="w-full flex justify-between items-center mb-2">
-                        <h3 className="font-bold text-slate-800">Production Overview</h3>
+                        <h3 className="font-bold text-slate-800">{t('dashboard.production')}</h3>
                         <button className="text-xs border border-slate-200 px-3 py-1 rounded-lg text-slate-600 bg-slate-50">Yearly</button>
                     </div>
                     <div className="h-40 w-full relative">
@@ -129,7 +131,7 @@ export default function Dashboard() {
                         <div className="absolute right-4 top-4 bg-green-50 text-green-500 p-2 rounded-xl">
                             <GlobeIcon />
                         </div>
-                        <h3 className="text-slate-500 font-medium mb-1 flex items-center gap-1">Total Land Area</h3>
+                        <h3 className="text-slate-500 font-medium mb-1 flex items-center gap-1">{t('dashboard.land_area')}</h3>
                         <div className="text-3xl font-extrabold text-slate-800 tracking-tight">1,200 acres</div>
                         <p className="text-brand text-sm font-medium mt-2 flex items-center gap-1">
                             <TrendingUp size={16} /> +5.08% from last month
@@ -140,7 +142,7 @@ export default function Dashboard() {
                         <div className="absolute right-4 top-4 bg-purple-50 text-purple-500 p-2 rounded-xl">
                             <DollarSign size={24} />
                         </div>
-                        <h3 className="text-slate-500 font-medium mb-1">Revenue</h3>
+                        <h3 className="text-slate-500 font-medium mb-1">{t('dashboard.revenue')}</h3>
                         <div className="text-3xl font-extrabold text-slate-800 tracking-tight">$50,000</div>
                         <p className="text-red-500 text-sm font-medium mt-2 flex items-center gap-1">
                             <TrendingDown size={16} /> -12.48% from last month
@@ -155,7 +157,7 @@ export default function Dashboard() {
                 {/* Chart */}
                 <div className="card-widget col-span-1 lg:col-span-2">
                     <div className="flex justify-between items-center mb-6">
-                        <h3 className="font-bold text-slate-800">Monthly Yield Analysis</h3>
+                        <h3 className="font-bold text-slate-800">{t('dashboard.yield_analysis')}</h3>
                         <div className="flex gap-2">
                             <select className="border border-slate-200 rounded-lg px-3 py-1 text-sm bg-slate-50 outline-none">
                                 <option>Corn</option>
@@ -226,7 +228,7 @@ export default function Dashboard() {
                 {/* Task Management */}
                 <div className="card-widget col-span-1 lg:col-span-2">
                     <div className="flex justify-between items-center mb-6">
-                        <h3 className="font-bold text-slate-800 text-lg">Task Management</h3>
+                        <h3 className="font-bold text-slate-800 text-lg">{t('dashboard.tasks')}</h3>
                         <div className="flex gap-3">
                             <button className="btn-primary py-1.5 px-4 text-sm scale-95 origin-right">Add New Task +</button>
                             <button className="border border-slate-200 rounded-xl px-4 text-sm font-medium hover:bg-slate-50">View All &gt;</button>
