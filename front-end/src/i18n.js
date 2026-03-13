@@ -9,7 +9,7 @@ const resources = {
                 "dashboard": "Tableau de Bord",
                 "projects": "Mes Projets",
                 "messages": "Messagerie",
-                "employees": "Mes Employés",
+                "employees": "Tous Mes Employés",
                 "news": "Actualités",
                 "weather": "Météo Locale",
                 "settings": "Paramètres",
@@ -303,7 +303,20 @@ const resources = {
                 "add_modal_title": "Nouvel Employé",
                 "edit_modal_title": "Modifier l'Employé",
                 "save_btn": "Enregistrer l'employé",
-                "update_btn": "Mettre à jour"
+                "update_btn": "Mettre à jour",
+                "status_working": "En poste",
+                "status_left": "Quitté",
+                "form": {
+                    "name_label": "Nom Complet",
+                    "name_placeholder": "Ex: Ahmed Mansour",
+                    "cin_label": "Numéro CIN",
+                    "cin_placeholder": "Ex: 09876543",
+                    "phone_label": "Téléphone",
+                    "phone_placeholder": "+216 -- --- ---",
+                    "address_label": "Adresse de Résidence",
+                    "address_placeholder": "Rue, Ville, Gouvernorat",
+                    "status_label": "Statut Actuel"
+                }
             },
             "news": {
                 "title": "Fil d'Actualités Agricoles",
@@ -368,6 +381,17 @@ const resources = {
                 "title": "Messagerie Directe",
                 "subtitle": "Communiquez avec vos équipes et experts agronomes.",
                 "type_message": "Tapez votre message..."
+            },
+            "farmer_dashboard": {
+                "greeting": "Bonjour",
+                "subtitle": "Optimisez vos opérations avec des informations en temps réel.",
+                "weather": "Ciel dégagé",
+                "soil_moisture": "Humidité du sol",
+                "wind": "Vent",
+                "forecast_3_days": "Prévisions 3 jours",
+                "employees_on_site": "Employés sur site",
+                "active_now": "Actif Maintenant",
+                "manage_labor": "Gérer la main d'œuvre"
             }
         }
     },
@@ -377,7 +401,7 @@ const resources = {
                 "dashboard": "Dashboard",
                 "projects": "My Projects",
                 "messages": "Messaging",
-                "employees": "My Employees",
+                "employees": "All My Employees",
                 "news": "News Feed",
                 "weather": "Local Weather",
                 "settings": "Settings",
@@ -671,7 +695,20 @@ const resources = {
                 "add_modal_title": "New Employee",
                 "edit_modal_title": "Edit Employee",
                 "save_btn": "Save Employee",
-                "update_btn": "Update"
+                "update_btn": "Update",
+                "status_working": "Active",
+                "status_left": "Left",
+                "form": {
+                    "name_label": "Full Name",
+                    "name_placeholder": "E.g.: Ahmed Mansour",
+                    "cin_label": "ID Number",
+                    "cin_placeholder": "E.g.: 09876543",
+                    "phone_label": "Phone",
+                    "phone_placeholder": "+216 -- --- ---",
+                    "address_label": "Residential Address",
+                    "address_placeholder": "Street, City, Governorate",
+                    "status_label": "Current Status"
+                }
             },
             "news": {
                 "title": "Agricultural News Feed",
@@ -736,6 +773,17 @@ const resources = {
                 "title": "Direct Messaging",
                 "subtitle": "Communicate with your teams and expert agronomists.",
                 "type_message": "Type your message..."
+            },
+            "farmer_dashboard": {
+                "greeting": "Good Morning",
+                "subtitle": "Optimize your farm operations with real-time insights.",
+                "weather": "Clear skies",
+                "soil_moisture": "Soil moisture",
+                "wind": "Wind",
+                "forecast_3_days": "3-day forecast",
+                "employees_on_site": "Employees on site",
+                "active_now": "Active Now",
+                "manage_labor": "Manage labor"
             }
         }
     },
@@ -745,7 +793,7 @@ const resources = {
                 "dashboard": "لوحة القيادة",
                 "projects": "مشاريعي",
                 "messages": "الرسائل",
-                "employees": "الموظفين",
+                "employees": "جميع الموظفين",
                 "news": "الأخبار",
                 "weather": "الطقس المحلي",
                 "settings": "الإعدادات",
@@ -1039,7 +1087,20 @@ const resources = {
                 "add_modal_title": "موظف جديد",
                 "edit_modal_title": "تعديل الموظف",
                 "save_btn": "حفظ الموظف",
-                "update_btn": "تحديث المعلومات"
+                "update_btn": "تحديث المعلومات",
+                "status_working": "في الخدمة",
+                "status_left": "غادر",
+                "form": {
+                    "name_label": "الاسم الكامل",
+                    "name_placeholder": "مثال: أحمد منصور",
+                    "cin_label": "رقم بطاقة التعريف",
+                    "cin_placeholder": "مثال: 09876543",
+                    "phone_label": "الهاتف",
+                    "phone_placeholder": "+216 -- --- ---",
+                    "address_label": "عنوان الإقامة",
+                    "address_placeholder": "الشارع ، المدينة ، الولاية",
+                    "status_label": "الحالة الحالية"
+                }
             },
             "news": {
                 "title": "أخبار الفلاحة",
@@ -1104,6 +1165,17 @@ const resources = {
                 "title": "الرسائل المباشرة",
                 "subtitle": "تواصل مع فرقك وخبراء الزراعة.",
                 "type_message": "اكتب رسالتك..."
+            },
+            "farmer_dashboard": {
+                "greeting": "صباح الخير",
+                "subtitle": "قم بتحسين عملياتك الزراعية من خلال رؤى فورية.",
+                "weather": "سماء صافية",
+                "soil_moisture": "رطوبة التربة",
+                "wind": "الرياح",
+                "forecast_3_days": "توقعات 3 أيام",
+                "employees_on_site": "الموظفين في الموقع",
+                "active_now": "نشط الآن",
+                "manage_labor": "إدارة اليد العاملة"
             }
         }
     }

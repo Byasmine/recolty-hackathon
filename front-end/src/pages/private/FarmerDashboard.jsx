@@ -103,14 +103,14 @@ export default function FarmerDashboard() {
                             <div className="p-3 bg-emerald-50 text-brand rounded-2xl">
                                 <Users size={28} />
                             </div>
-                            <span className="text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider">Actif Maintenant</span>
+                            <span className="text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider">{t('farmer_dashboard.active_now')}</span>
                         </div>
                         <div>
-                            <h3 className="text-slate-500 font-bold text-xs uppercase tracking-widest mb-1">Employés sur site</h3>
+                            <h3 className="text-slate-500 font-bold text-xs uppercase tracking-widest mb-1">{t('farmer_dashboard.employees_on_site')}</h3>
                             <div className="text-4xl font-black text-slate-800">12 <span className="text-lg text-slate-400 font-bold">/ 15</span></div>
                         </div>
                         <div className="mt-6 pt-4 border-t border-slate-50 flex justify-between items-center group cursor-pointer">
-                            <span className="text-sm font-bold text-brand group-hover:underline">Gérer la main d'œuvre</span>
+                            <span className="text-sm font-bold text-brand group-hover:underline">{t('farmer_dashboard.manage_labor')}</span>
                             <ChevronRight size={18} className="text-slate-300 group-hover:translate-x-1 transition-transform" />
                         </div>
                     </div>
@@ -123,9 +123,9 @@ export default function FarmerDashboard() {
                 {/* My Projects Summary */}
                 <div className="card-widget">
                     <div className="flex justify-between items-center mb-6">
-                        <h3 className="text-lg font-black text-slate-800 tracking-tight">Mes Projets Actifs</h3>
+                        <h3 className="text-lg font-black text-slate-800 tracking-tight">{t('common.projects')}</h3>
                         <button className="text-xs font-bold text-brand hover:underline flex items-center gap-1">
-                            Tout voir <ArrowUpRight size={14} />
+                            {t('common.learn_more')} <ArrowUpRight size={14} />
                         </button>
                     </div>
                     <div className="space-y-4">
@@ -159,7 +159,7 @@ export default function FarmerDashboard() {
                 {/* Recent Messaging */}
                 <div className="card-widget">
                     <div className="flex justify-between items-center mb-6">
-                        <h3 className="text-lg font-black text-slate-800 tracking-tight">Messages Récents</h3>
+                        <h3 className="text-lg font-black text-slate-800 tracking-tight">{t('common.messages')}</h3>
                         <div className="relative">
                             <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 border-2 border-white rounded-full"></span>
                             <MessageSquare className="text-slate-400" size={20} />

@@ -11,10 +11,10 @@ export default function Employees() {
     const { t } = useTranslation();
     // Initial data with the new required fields
     const [employeeList, setEmployeeList] = useState([
-        { id: 1, name: 'Ahmed Mansour', phone: '+216 98 123 456', status: 'Sur place', cin: '09876543', address: 'Béja Nord, Rue de la Gare', image: null },
-        { id: 2, name: 'Sami Ben Ali', phone: '+216 55 456 789', status: 'Sur place', cin: '07654321', address: 'Teboursouk, Béja', image: null },
-        { id: 3, name: 'Leila Trabelsi', phone: '+216 20 789 012', status: 'Absent', cin: '05432109', address: 'Béja Sud, Cité El Khadhra', image: null },
-        { id: 4, name: 'Yassine Toumi', phone: '+216 99 234 567', status: 'En route', cin: '11223344', address: 'Medjez El Bab, Béja', image: null },
+        { id: 1, name: 'Ahmed Mansour', phone: '+216 98 123 456', status: 'working', cin: '09876543', address: 'Béja Nord, Rue de la Gare', image: null },
+        { id: 2, name: 'Sami Ben Ali', phone: '+216 55 456 789', status: 'working', cin: '07654321', address: 'Teboursouk, Béja', image: null },
+        { id: 3, name: 'Leila Trabelsi', phone: '+216 20 789 012', status: 'left', cin: '05432109', address: 'Béja Sud, Cité El Khadhra', image: null },
+        { id: 4, name: 'Yassine Toumi', phone: '+216 99 234 567', status: 'working', cin: '11223344', address: 'Medjez El Bab, Béja', image: null },
     ]);
 
     const [searchTerm, setSearchTerm] = useState('');
@@ -25,7 +25,7 @@ export default function Employees() {
 
     // Employee States
     const [newEmployee, setNewEmployee] = useState({
-        name: '', phone: '', cin: '', address: '', status: 'Sur place'
+        name: '', phone: '', cin: '', address: '', status: 'working'
     });
 
     const [editingEmployee, setEditingEmployee] = useState(null);
@@ -34,7 +34,7 @@ export default function Employees() {
         e.preventDefault();
         const id = employeeList.length > 0 ? Math.max(...employeeList.map(e => e.id)) + 1 : 1;
         setEmployeeList([{ ...newEmployee, id }, ...employeeList]);
-        setNewEmployee({ name: '', phone: '', cin: '', address: '', status: 'Sur place' });
+        setNewEmployee({ name: '', phone: '', cin: '', address: '', status: 'working' });
         setIsModalOpen(false);
     };
 
@@ -152,11 +152,10 @@ export default function Employees() {
                                         </div>
                                     </td>
                                     <td className="px-8 py-5">
-                                        <span className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest ${emp.status === 'Sur place' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' :
-                                            emp.status === 'Absent' ? 'bg-red-50 text-red-600 border border-red-100' :
-                                                'bg-blue-50 text-blue-600 border border-blue-100'
+                                        <span className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest ${emp.status === 'working' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' :
+                                            'bg-slate-50 text-slate-500 border border-slate-100'
                                             }`}>
-                                            {emp.status}
+                                            {emp.status === 'working' ? t('employees.status_working') : t('employees.status_left')}
                                         </span>
                                     </td>
                                     <td className="px-8 py-5">
@@ -208,20 +207,20 @@ export default function Employees() {
                         <form onSubmit={handleAddEmployee} className="p-8 space-y-6">
                             <div className="grid grid-cols-2 gap-6">
                                 <div className="col-span-2 space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Nom Complet</label>
-                                    <input required type="text" placeholder="Ex: Ahmed Mansour" value={newEmployee.name} onChange={e => setNewEmployee({ ...newEmployee, name: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.name_label')}</label>
+                                    <input required type="text" placeholder={t('employees.form.name_placeholder')} value={newEmployee.name} onChange={e => setNewEmployee({ ...newEmployee, name: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Numéro CIN</label>
-                                    <input required type="text" placeholder="Ex: 09876543" value={newEmployee.cin} onChange={e => setNewEmployee({ ...newEmployee, cin: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.cin_label')}</label>
+                                    <input required type="text" placeholder={t('employees.form.cin_placeholder')} value={newEmployee.cin} onChange={e => setNewEmployee({ ...newEmployee, cin: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Téléphone</label>
-                                    <input required type="text" placeholder="+216 -- --- ---" value={newEmployee.phone} onChange={e => setNewEmployee({ ...newEmployee, phone: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.phone_label')}</label>
+                                    <input required type="text" placeholder={t('employees.form.phone_placeholder')} value={newEmployee.phone} onChange={e => setNewEmployee({ ...newEmployee, phone: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
                                 </div>
                                 <div className="col-span-2 space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Adresse de Résidence</label>
-                                    <input required type="text" placeholder="Rue, Ville, Gouvernorat" value={newEmployee.address} onChange={e => setNewEmployee({ ...newEmployee, address: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.address_label')}</label>
+                                    <input required type="text" placeholder={t('employees.form.address_placeholder')} value={newEmployee.address} onChange={e => setNewEmployee({ ...newEmployee, address: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
                                 </div>
                             </div>
                             <button type="submit" className="w-full py-5 bg-brand text-white font-black text-sm uppercase tracking-widest rounded-[24px] hover:bg-emerald-600 transition-all shadow-xl shadow-brand/20">
@@ -243,31 +242,30 @@ export default function Employees() {
                         <form onSubmit={handleUpdateEmployee} className="p-8 space-y-6">
                             <div className="grid grid-cols-2 gap-6">
                                 <div className="col-span-2 space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Nom Complet</label>
-                                    <input required type="text" placeholder="Ex: Ahmed Mansour" value={editingEmployee.name} onChange={e => setEditingEmployee({ ...editingEmployee, name: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.name_label')}</label>
+                                    <input required type="text" placeholder={t('employees.form.name_placeholder')} value={editingEmployee.name} onChange={e => setEditingEmployee({ ...editingEmployee, name: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Numéro CIN</label>
-                                    <input required type="text" placeholder="Ex: 09876543" value={editingEmployee.cin} onChange={e => setEditingEmployee({ ...editingEmployee, cin: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.cin_label')}</label>
+                                    <input required type="text" placeholder={t('employees.form.cin_placeholder')} value={editingEmployee.cin} onChange={e => setEditingEmployee({ ...editingEmployee, cin: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Téléphone</label>
-                                    <input required type="text" placeholder="+216 -- --- ---" value={editingEmployee.phone} onChange={e => setEditingEmployee({ ...editingEmployee, phone: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.phone_label')}</label>
+                                    <input required type="text" placeholder={t('employees.form.phone_placeholder')} value={editingEmployee.phone} onChange={e => setEditingEmployee({ ...editingEmployee, phone: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
                                 </div>
                                 <div className="col-span-2 space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Adresse de Résidence</label>
-                                    <input required type="text" placeholder="Rue, Ville, Gouvernorat" value={editingEmployee.address} onChange={e => setEditingEmployee({ ...editingEmployee, address: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.address_label')}</label>
+                                    <input required type="text" placeholder={t('employees.form.address_placeholder')} value={editingEmployee.address} onChange={e => setEditingEmployee({ ...editingEmployee, address: e.target.value })} className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner" />
                                 </div>
                                 <div className="col-span-2 space-y-2">
-                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">Statut Actuel</label>
+                                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">{t('employees.form.status_label')}</label>
                                     <select
                                         value={editingEmployee.status}
                                         onChange={e => setEditingEmployee({ ...editingEmployee, status: e.target.value })}
                                         className="w-full px-6 py-4 bg-slate-50 border-transparent border focus:border-brand focus:ring-8 focus:ring-brand/5 outline-none font-bold rounded-2xl transition-all shadow-inner appearance-none"
                                     >
-                                        <option value="Sur place">Sur place</option>
-                                        <option value="En route">En route</option>
-                                        <option value="Absent">Absent</option>
+                                        <option value="working">{t('employees.status_working')}</option>
+                                        <option value="left">{t('employees.status_left')}</option>
                                     </select>
                                 </div>
                             </div>
