@@ -1,7 +1,7 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import {
     Leaf, LayoutDashboard, CloudRain, Droplets, Sun,
-    Settings, LogOut, Users, User, Bell, ChevronDown, Wrench, Briefcase, MessageSquare, Newspaper
+    Settings, LogOut, Users, User, Bell, ChevronDown, Wrench, Briefcase, MessageSquare, Newspaper, CreditCard
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../LanguageSwitcher';
@@ -29,6 +29,7 @@ export default function DashboardLayout() {
         { name: t('common.messages'), icon: MessageSquare, href: '/dashboard/messages' },
         { name: t('common.employees'), icon: Users, href: '/dashboard/employees' },
         { name: t('common.news'), icon: Newspaper, href: '/dashboard/news' },
+        { name: t('payments.title'), icon: CreditCard, href: '/dashboard/payments' },
         { name: t('common.weather'), icon: CloudRain, href: '/dashboard/weather' },
         { name: t('common.settings'), icon: Settings, href: '/dashboard/settings' },
     ];

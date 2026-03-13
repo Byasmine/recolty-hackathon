@@ -13,6 +13,7 @@ import Account from './pages/private/Account';
 import Settings from './pages/private/Settings';
 import Weather from './pages/private/Weather';
 import News from './pages/private/News';
+import Payments from './pages/private/Payments';
 import PublicLayout from './components/layout/PublicLayout';
 import DashboardLayout from './components/layout/DashboardLayout';
 
@@ -48,6 +49,7 @@ function App() {
           <Route path="/dashboard/settings" element={<Settings />} />
           <Route path="/dashboard/weather" element={<Weather />} />
           <Route path="/dashboard/news" element={<News />} />
+          <Route path="/dashboard/payments" element={<Payments />} />
           <Route path="/dashboard/*" element={<Navigate to="/dashboard" replace />} />
         </Route>
 

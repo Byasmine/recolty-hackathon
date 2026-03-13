@@ -392,6 +392,29 @@ const resources = {
                 "employees_on_site": "Employés sur site",
                 "active_now": "Actif Maintenant",
                 "manage_labor": "Gérer la main d'œuvre"
+            },
+            "payments": {
+                "title": "Paiements & Facturation",
+                "subtitle": "Gérez vos règlements et consultez votre historique de transactions.",
+                "new_payment": "Effectuer un Paiement",
+                "history": "Historique des Paiements",
+                "amount": "Montant (DT)",
+                "card_number": "Numéro de Carte",
+                "expiry": "Date d'Expiration",
+                "cvv": "CVV",
+                "pay_now": "Payer Maintenant",
+                "table": {
+                    "date": "Date",
+                    "amount": "Montant",
+                    "status": "Statut",
+                    "method": "Méthode",
+                    "id": "ID Transaction"
+                },
+                "status": {
+                    "success": "Succès",
+                    "pending": "En attente",
+                    "failed": "Échoué"
+                }
             }
         }
     },
@@ -784,6 +807,29 @@ const resources = {
                 "employees_on_site": "Employees on site",
                 "active_now": "Active Now",
                 "manage_labor": "Manage labor"
+            },
+            "payments": {
+                "title": "Payments & Billing",
+                "subtitle": "Manage your payments and view your transaction history.",
+                "new_payment": "Make a Payment",
+                "history": "Payment History",
+                "amount": "Amount (DT)",
+                "card_number": "Card Number",
+                "expiry": "Expiry Date",
+                "cvv": "CVV",
+                "pay_now": "Pay Now",
+                "table": {
+                    "date": "Date",
+                    "amount": "Amount",
+                    "status": "Status",
+                    "method": "Method",
+                    "id": "Transaction ID"
+                },
+                "status": {
+                    "success": "Success",
+                    "pending": "Pending",
+                    "failed": "Failed"
+                }
             }
         }
     },
@@ -1176,6 +1222,29 @@ const resources = {
                 "employees_on_site": "الموظفين في الموقع",
                 "active_now": "نشط الآن",
                 "manage_labor": "إدارة اليد العاملة"
+            },
+            "payments": {
+                "title": "الدفع والفواتير",
+                "subtitle": "تدبير عمليات الدفع والاطلاع على تاريخ معاملاتك.",
+                "new_payment": "إجراء دفع جديد",
+                "history": "سجل المدفوعات",
+                "amount": "المبلغ (د.ت)",
+                "card_number": "رقم البطاقة",
+                "expiry": "تاريخ الانتهاء",
+                "cvv": "رمز الأمان",
+                "pay_now": "ادفع الآن",
+                "table": {
+                    "date": "التاريخ",
+                    "amount": "المبلغ",
+                    "status": "الحالة",
+                    "method": "الطريقة",
+                    "id": "رقم المعاملة"
+                },
+                "status": {
+                    "success": "ناجح",
+                    "pending": "قيد الانتظار",
+                    "failed": "فاشل"
+                }
             }
         }
     }
