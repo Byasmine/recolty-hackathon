@@ -1,4 +1,5 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import FloatingChat from '../FloatingChat';
 import {
     Leaf, LayoutDashboard, CloudRain, Droplets, Sun,
     Settings, LogOut, Users, User, Bell, ChevronDown, Wrench, Briefcase, MessageSquare, Newspaper, CreditCard
@@ -133,6 +134,9 @@ export default function DashboardLayout() {
                     </div>
                 </main>
             </div>
+
+            {/* Assistant IA flottant — visible sur toutes les pages privées */}
+            <FloatingChat />
         </div>
     );
 }
