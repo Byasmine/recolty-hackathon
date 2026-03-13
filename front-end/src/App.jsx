@@ -16,6 +16,15 @@ import Payments from './pages/private/Payments';
 import PublicLayout from './components/layout/PublicLayout';
 import DashboardLayout from './components/layout/DashboardLayout';
 
+// Project sub-pages
+import ProjectLayout from './pages/private/project/ProjectLayout';
+import ProjectDashboard from './pages/private/project/ProjectDashboard';
+import ProjectProduction from './pages/private/project/ProjectProduction';
+import ProjectEmployees from './pages/private/project/ProjectEmployees';
+import ProjectTransactions from './pages/private/project/ProjectTransactions';
+import ProjectExtraTransactions from './pages/private/project/ProjectExtraTransactions';
+import ProjectMonitoring from './pages/private/project/ProjectMonitoring';
+
 function App() {
   const userRole = localStorage.getItem('userRole') || 'farmer';
 
@@ -48,6 +57,17 @@ function App() {
           <Route path="/dashboard/weather" element={<Weather />} />
           <Route path="/dashboard/news" element={<News />} />
           <Route path="/dashboard/payments" element={<Payments />} />
+
+          {/* Project Dashboard (nested inside DashboardLayout) */}
+          <Route path="/dashboard/projects/:projectId" element={<ProjectLayout />}>
+            <Route index element={<ProjectDashboard />} />
+            <Route path="production" element={<ProjectProduction />} />
+            <Route path="employees" element={<ProjectEmployees />} />
+            <Route path="transactions" element={<ProjectTransactions />} />
+            <Route path="extra" element={<ProjectExtraTransactions />} />
+            <Route path="monitoring" element={<ProjectMonitoring />} />
+          </Route>
+
           <Route path="/dashboard/*" element={<Navigate to="/dashboard" replace />} />
         </Route>
 

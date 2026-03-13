@@ -437,6 +437,109 @@ const resources = {
                     "pending": "En attente",
                     "failed": "Échoué"
                 }
+            },
+            "project_dashboard": {
+                "title": "Tableau de Bord du Projet",
+                "subtitle": "Gérez et suivez votre projet agricole.",
+                "tabs": {
+                    "dashboard": "Tableau de Bord",
+                    "production": "Production",
+                    "employees": "Employés",
+                    "transactions": "Transactions",
+                    "extra": "Trans. Suppl.",
+                    "monitoring": "Suivi"
+                },
+                "dashboard_subtitle": "Vue d'ensemble des indicateurs clés du projet.",
+                "no_data": "Ajoutez des données de production pour voir les statistiques.",
+                "stats": {
+                    "total_quantity": "Quantité Totale",
+                    "units": "unités",
+                    "global_revenue": "Revenu Global",
+                    "max_price": "Prix de Vente Max",
+                    "min_price": "Prix de Vente Min"
+                },
+                "production": {
+                    "title": "Gestion de la Production",
+                    "add_title": "Ajouter une récolte/vente",
+                    "quantity": "Quantité",
+                    "unit": "Unité",
+                    "price": "Prix (TND/unité)",
+                    "date": "Date",
+                    "add_btn": "Ajouter",
+                    "history": "Historique",
+                    "no_records": "Aucun enregistrement de production.",
+                    "table": {
+                        "date": "Date",
+                        "invoice": "Facture",
+                        "product": "Produit",
+                        "revenue": "Revenu",
+                        "actions": "Actions"
+                    }
+                },
+                "employees": {
+                    "title": "Employés Affectés",
+                    "add_title": "Affecter un employé",
+                    "name": "Nom",
+                    "role": "Rôle / Fonction",
+                    "add_btn": "Affecter",
+                    "list_title": "Liste des employés",
+                    "no_employees": "Aucun employé affecté à ce projet."
+                },
+                "transactions": {
+                    "title": "Gestion Financière",
+                    "add_title": "Ajouter une transaction",
+                    "revenue": "Revenu",
+                    "expense": "Dépense",
+                    "amount": "Montant (TND)",
+                    "date": "Date",
+                    "description": "Description",
+                    "add_btn": "Ajouter",
+                    "history": "Historique des transactions",
+                    "no_records": "Aucune transaction enregistrée.",
+                    "table": {
+                        "date": "Date",
+                        "description": "Description",
+                        "amount": "Montant",
+                        "actions": "Actions"
+                    }
+                },
+                "extra": {
+                    "title": "Transactions Supplémentaires",
+                    "add_title": "Ajouter une dépense supplémentaire",
+                    "amount": "Montant (TND)",
+                    "date": "Date",
+                    "description": "Description",
+                    "add_btn": "Ajouter",
+                    "history": "Historique",
+                    "no_records": "Aucune transaction supplémentaire.",
+                    "table": {
+                        "date": "Date",
+                        "description": "Description",
+                        "amount": "Montant",
+                        "actions": "Actions"
+                    }
+                },
+                "monitoring": {
+                    "title": "Suivi et Contrôle",
+                    "subtitle": "Gérez vos interventions et contrôles agricoles.",
+                    "features": "Fonctionnalités",
+                    "feature_date": "Date de l'intervention",
+                    "feature_desc": "Description de l'intervention",
+                    "add_title": "Ajouter une intervention",
+                    "intervention_date": "Date de l'intervention",
+                    "description_hint": "Documentez les travaux effectués, les traitements appliqués et les résultats.",
+                    "details": "Détails",
+                    "details_placeholder": "Détails supplémentaires (dose, durée, observations...)",
+                    "status": "Statut",
+                    "status_planned": "Planifié",
+                    "status_in_progress": "En cours",
+                    "status_completed": "Terminé",
+                    "type_technical": "Intervention technique",
+                    "type_treatment": "Traitement",
+                    "save_btn": "Enregistrer",
+                    "history": "Historique des interventions",
+                    "no_records": "Aucune intervention enregistrée."
+                }
             }
         }
     },
@@ -874,6 +977,109 @@ const resources = {
                     "pending": "Pending",
                     "failed": "Failed"
                 }
+            },
+            "project_dashboard": {
+                "title": "Project Dashboard",
+                "subtitle": "Manage and track your agricultural project.",
+                "tabs": {
+                    "dashboard": "Dashboard",
+                    "production": "Production",
+                    "employees": "Employees",
+                    "transactions": "Transactions",
+                    "extra": "Extra Trans.",
+                    "monitoring": "Monitoring"
+                },
+                "dashboard_subtitle": "Overview of key project indicators.",
+                "no_data": "Add production data to see statistics.",
+                "stats": {
+                    "total_quantity": "Total Quantity",
+                    "units": "units",
+                    "global_revenue": "Global Revenue",
+                    "max_price": "Max Sale Price",
+                    "min_price": "Min Sale Price"
+                },
+                "production": {
+                    "title": "Production Management",
+                    "add_title": "Add a harvest/sale",
+                    "quantity": "Quantity",
+                    "unit": "Unit",
+                    "price": "Price (TND/unit)",
+                    "date": "Date",
+                    "add_btn": "Add",
+                    "history": "History",
+                    "no_records": "No production records.",
+                    "table": {
+                        "date": "Date",
+                        "invoice": "Invoice",
+                        "product": "Product",
+                        "revenue": "Revenue",
+                        "actions": "Actions"
+                    }
+                },
+                "employees": {
+                    "title": "Assigned Employees",
+                    "add_title": "Assign an employee",
+                    "name": "Name",
+                    "role": "Role / Function",
+                    "add_btn": "Assign",
+                    "list_title": "Employee list",
+                    "no_employees": "No employees assigned to this project."
+                },
+                "transactions": {
+                    "title": "Financial Management",
+                    "add_title": "Add a transaction",
+                    "revenue": "Revenue",
+                    "expense": "Expense",
+                    "amount": "Amount (TND)",
+                    "date": "Date",
+                    "description": "Description",
+                    "add_btn": "Add",
+                    "history": "Transaction history",
+                    "no_records": "No transactions recorded.",
+                    "table": {
+                        "date": "Date",
+                        "description": "Description",
+                        "amount": "Amount",
+                        "actions": "Actions"
+                    }
+                },
+                "extra": {
+                    "title": "Extra Transactions",
+                    "add_title": "Add an extra expense",
+                    "amount": "Amount (TND)",
+                    "date": "Date",
+                    "description": "Description",
+                    "add_btn": "Add",
+                    "history": "History",
+                    "no_records": "No extra transactions.",
+                    "table": {
+                        "date": "Date",
+                        "description": "Description",
+                        "amount": "Amount",
+                        "actions": "Actions"
+                    }
+                },
+                "monitoring": {
+                    "title": "Monitoring & Control",
+                    "subtitle": "Manage your interventions and agricultural controls.",
+                    "features": "Features",
+                    "feature_date": "Intervention date",
+                    "feature_desc": "Intervention description",
+                    "add_title": "Add an intervention",
+                    "intervention_date": "Intervention date",
+                    "description_hint": "Document the work done, treatments applied, and results.",
+                    "details": "Details",
+                    "details_placeholder": "Additional details (dose, duration, observations...)",
+                    "status": "Status",
+                    "status_planned": "Planned",
+                    "status_in_progress": "In Progress",
+                    "status_completed": "Completed",
+                    "type_technical": "Technical intervention",
+                    "type_treatment": "Treatment",
+                    "save_btn": "Save",
+                    "history": "Intervention history",
+                    "no_records": "No interventions recorded."
+                }
             }
         }
     },
@@ -1310,6 +1516,109 @@ const resources = {
                     "success": "ناجح",
                     "pending": "قيد الانتظار",
                     "failed": "فاشل"
+                }
+            },
+            "project_dashboard": {
+                "title": "لوحة قيادة المشروع",
+                "subtitle": "إدارة ومتابعة مشروعك الفلاحي.",
+                "tabs": {
+                    "dashboard": "لوحة القيادة",
+                    "production": "الإنتاج",
+                    "employees": "الموظفين",
+                    "transactions": "المعاملات",
+                    "extra": "معاملات إضافية",
+                    "monitoring": "المتابعة"
+                },
+                "dashboard_subtitle": "نظرة عامة على المؤشرات الرئيسية للمشروع.",
+                "no_data": "أضف بيانات الإنتاج لمشاهدة الإحصائيات.",
+                "stats": {
+                    "total_quantity": "الكمية الإجمالية",
+                    "units": "وحدات",
+                    "global_revenue": "الإيرادات الإجمالية",
+                    "max_price": "أعلى سعر بيع",
+                    "min_price": "أدنى سعر بيع"
+                },
+                "production": {
+                    "title": "إدارة الإنتاج",
+                    "add_title": "إضافة حصاد/بيع",
+                    "quantity": "الكمية",
+                    "unit": "الوحدة",
+                    "price": "السعر (د.ت/وحدة)",
+                    "date": "التاريخ",
+                    "add_btn": "إضافة",
+                    "history": "السجل",
+                    "no_records": "لا توجد سجلات إنتاج.",
+                    "table": {
+                        "date": "التاريخ",
+                        "invoice": "الفاتورة",
+                        "product": "المنتج",
+                        "revenue": "الإيرادات",
+                        "actions": "الإجراءات"
+                    }
+                },
+                "employees": {
+                    "title": "الموظفين المعينين",
+                    "add_title": "تعيين موظف",
+                    "name": "الاسم",
+                    "role": "الدور / الوظيفة",
+                    "add_btn": "تعيين",
+                    "list_title": "قائمة الموظفين",
+                    "no_employees": "لا يوجد موظفين معينين لهذا المشروع."
+                },
+                "transactions": {
+                    "title": "الإدارة المالية",
+                    "add_title": "إضافة معاملة",
+                    "revenue": "إيراد",
+                    "expense": "مصروف",
+                    "amount": "المبلغ (د.ت)",
+                    "date": "التاريخ",
+                    "description": "الوصف",
+                    "add_btn": "إضافة",
+                    "history": "سجل المعاملات",
+                    "no_records": "لا توجد معاملات مسجلة.",
+                    "table": {
+                        "date": "التاريخ",
+                        "description": "الوصف",
+                        "amount": "المبلغ",
+                        "actions": "الإجراءات"
+                    }
+                },
+                "extra": {
+                    "title": "معاملات إضافية",
+                    "add_title": "إضافة مصروف إضافي",
+                    "amount": "المبلغ (د.ت)",
+                    "date": "التاريخ",
+                    "description": "الوصف",
+                    "add_btn": "إضافة",
+                    "history": "السجل",
+                    "no_records": "لا توجد معاملات إضافية.",
+                    "table": {
+                        "date": "التاريخ",
+                        "description": "الوصف",
+                        "amount": "المبلغ",
+                        "actions": "الإجراءات"
+                    }
+                },
+                "monitoring": {
+                    "title": "المتابعة والمراقبة",
+                    "subtitle": "إدارة تدخلاتك ومراقباتك الفلاحية.",
+                    "features": "الميزات",
+                    "feature_date": "تاريخ التدخل",
+                    "feature_desc": "وصف التدخل",
+                    "add_title": "إضافة تدخل",
+                    "intervention_date": "تاريخ التدخل",
+                    "description_hint": "وثق الأعمال المنجزة والمعالجات المطبقة والنتائج.",
+                    "details": "التفاصيل",
+                    "details_placeholder": "تفاصيل إضافية (جرعة، مدة، ملاحظات...)",
+                    "status": "الحالة",
+                    "status_planned": "مخطط",
+                    "status_in_progress": "قيد التنفيذ",
+                    "status_completed": "مكتمل",
+                    "type_technical": "تدخل تقني",
+                    "type_treatment": "معالجة",
+                    "save_btn": "حفظ",
+                    "history": "سجل التدخلات",
+                    "no_records": "لا توجد تدخلات مسجلة."
                 }
             }
         }
