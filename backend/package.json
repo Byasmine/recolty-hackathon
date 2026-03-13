@@ -1,0 +1,17 @@
+{
+  "name": "recolty-backend",
+  "version": "1.0.0",
+  "description": "Recolty - Plateforme de gestion agricole intelligente",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test:setup": "node src/test-setup.js"
+  },
+  "dependencies": {
+    "mongoose": "^8.0.0",
+    "dotenv": "^16.3.1",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
