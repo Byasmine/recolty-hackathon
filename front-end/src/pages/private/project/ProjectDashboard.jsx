@@ -40,7 +40,7 @@ export default function ProjectDashboard() {
     return (
         <div className="space-y-8">
             <div>
-                <h2 className="text-xl font-black text-white mb-1">{t('project_dashboard.tabs.dashboard')}</h2>
+                <h2 className="text-lg font-black text-slate-800 mb-1">{t('project_dashboard.tabs.dashboard')}</h2>
                 <p className="text-slate-500 text-sm font-medium">{t('project_dashboard.dashboard_subtitle')}</p>
             </div>
 
@@ -51,23 +51,22 @@ export default function ProjectDashboard() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: idx * 0.1 }}
-                        className="bg-slate-800 rounded-3xl p-6 border border-slate-700/50 hover:border-slate-600 transition-all"
+                        className="bg-white rounded-3xl p-6 border border-slate-100 hover:shadow-lg transition-all shadow-sm"
                     >
                         <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${stat.color} flex items-center justify-center mb-4 shadow-lg`}>
                             <stat.icon size={22} className="text-white" />
                         </div>
-                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">{stat.label}</p>
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">{stat.label}</p>
                         <div className="flex items-baseline gap-2">
-                            <span className="text-3xl font-black text-white">{stat.value}</span>
-                            <span className="text-sm font-bold text-slate-500">{stat.unit}</span>
+                            <span className="text-3xl font-black text-slate-800">{stat.value}</span>
+                            <span className="text-sm font-bold text-slate-400">{stat.unit}</span>
                         </div>
                     </motion.div>
                 ))}
             </div>
 
-            {/* Placeholder for charts or additional info */}
-            <div className="bg-slate-800 rounded-3xl p-8 border border-slate-700/50 text-center">
-                <p className="text-slate-500 font-bold text-sm">{t('project_dashboard.no_data')}</p>
+            <div className="bg-white rounded-3xl p-8 border border-slate-100 text-center shadow-sm">
+                <p className="text-slate-400 font-bold text-sm">{t('project_dashboard.no_data')}</p>
             </div>
         </div>
     );

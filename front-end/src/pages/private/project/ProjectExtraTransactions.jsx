@@ -19,29 +19,29 @@ export default function ProjectExtraTransactions() {
     const handleDelete = (id) => setRecords(records.filter(r => r.id !== id));
 
     return (
-        <div className="space-y-8">
-            <h2 className="text-xl font-black text-white border-l-4 border-amber-500 pl-4">
+        <div className="space-y-6">
+            <h2 className="text-lg font-black text-slate-800 border-l-4 border-amber-500 pl-4">
                 {t('project_dashboard.extra.title')}
             </h2>
 
             {/* Add Form */}
-            <div className="bg-slate-800 rounded-3xl p-6 border border-slate-700/50">
-                <p className="text-sm font-bold text-slate-400 mb-4">{t('project_dashboard.extra.add_title')}</p>
+            <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
+                <p className="text-sm font-bold text-slate-500 mb-4">{t('project_dashboard.extra.add_title')}</p>
                 <form onSubmit={handleAdd} className="flex flex-wrap items-end gap-4">
                     <div className="space-y-1 flex-1 min-w-[120px]">
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('project_dashboard.extra.amount')}</label>
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('project_dashboard.extra.amount')}</label>
                         <input required type="number" step="0.001" value={form.amount} onChange={e => setForm({ ...form, amount: e.target.value })}
-                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 text-white font-bold rounded-xl outline-none focus:border-amber-500 transition-colors" />
+                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 font-bold rounded-xl outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 transition-all" />
                     </div>
                     <div className="space-y-1 w-40">
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('project_dashboard.extra.date')}</label>
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('project_dashboard.extra.date')}</label>
                         <input type="date" value={form.date} onChange={e => setForm({ ...form, date: e.target.value })}
-                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 text-white font-bold rounded-xl outline-none focus:border-amber-500 transition-colors" />
+                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 font-bold rounded-xl outline-none focus:border-amber-500 transition-all" />
                     </div>
                     <div className="space-y-1 flex-1 min-w-[180px]">
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('project_dashboard.extra.description')}</label>
+                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('project_dashboard.extra.description')}</label>
                         <input type="text" value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}
-                            className="w-full px-4 py-3 bg-slate-700 border border-slate-600 text-white font-bold rounded-xl outline-none focus:border-amber-500 transition-colors" />
+                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 text-slate-800 font-bold rounded-xl outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 transition-all" />
                     </div>
                     <button type="submit" className="px-8 py-3 bg-amber-500 text-white font-black rounded-xl hover:bg-amber-600 transition-colors shadow-lg shadow-amber-500/20">
                         {t('project_dashboard.extra.add_btn')}
@@ -50,26 +50,26 @@ export default function ProjectExtraTransactions() {
             </div>
 
             {/* History Table */}
-            <div className="bg-slate-800 rounded-3xl p-6 border border-slate-700/50">
-                <h3 className="text-sm font-bold text-slate-400 mb-4">{t('project_dashboard.extra.history')}</h3>
+            <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
+                <h3 className="text-sm font-bold text-slate-500 mb-4">{t('project_dashboard.extra.history')}</h3>
                 <div className="overflow-x-auto">
                     <table className="w-full text-left">
                         <thead>
-                            <tr className="border-b border-slate-700">
-                                <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('project_dashboard.extra.table.date')}</th>
-                                <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('project_dashboard.extra.table.description')}</th>
-                                <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('project_dashboard.extra.table.amount')}</th>
-                                <th className="px-4 py-3 text-[10px] font-black text-slate-500 uppercase tracking-widest">{t('project_dashboard.extra.table.actions')}</th>
+                            <tr className="border-b border-slate-100">
+                                <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('project_dashboard.extra.table.date')}</th>
+                                <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('project_dashboard.extra.table.description')}</th>
+                                <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('project_dashboard.extra.table.amount')}</th>
+                                <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">{t('project_dashboard.extra.table.actions')}</th>
                             </tr>
                         </thead>
                         <tbody>
                             {records.map(r => (
-                                <motion.tr key={r.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="border-b border-slate-700/50 hover:bg-slate-700/30">
-                                    <td className="px-4 py-3 text-sm font-bold text-slate-300">{r.date}</td>
-                                    <td className="px-4 py-3 text-sm font-bold text-slate-300">{r.description || '-'}</td>
-                                    <td className="px-4 py-3 text-sm font-black text-amber-400">-{r.amount} TND</td>
+                                <motion.tr key={r.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="border-b border-slate-50 hover:bg-slate-50/50">
+                                    <td className="px-4 py-3 text-sm font-bold text-slate-700">{r.date}</td>
+                                    <td className="px-4 py-3 text-sm font-bold text-slate-700">{r.description || '-'}</td>
+                                    <td className="px-4 py-3 text-sm font-black text-amber-500">-{r.amount} TND</td>
                                     <td className="px-4 py-3">
-                                        <button onClick={() => handleDelete(r.id)} className="p-1.5 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors">
+                                        <button onClick={() => handleDelete(r.id)} className="p-1.5 text-red-400 hover:bg-red-50 rounded-lg transition-colors">
                                             <Trash2 size={16} />
                                         </button>
                                     </td>
@@ -78,7 +78,7 @@ export default function ProjectExtraTransactions() {
                         </tbody>
                     </table>
                     {records.length === 0 && (
-                        <p className="text-center py-10 text-slate-500 font-bold text-sm">{t('project_dashboard.extra.no_records')}</p>
+                        <p className="text-center py-10 text-slate-400 font-bold text-sm">{t('project_dashboard.extra.no_records')}</p>
                     )}
                 </div>
             </div>

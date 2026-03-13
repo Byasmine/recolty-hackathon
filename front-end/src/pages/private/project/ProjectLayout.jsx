@@ -29,53 +29,47 @@ export default function ProjectLayout() {
     };
 
     return (
-        <div className="space-y-0 -m-6 sm:-m-10">
-            {/* Dark Header */}
-            <div className="bg-slate-900 px-6 sm:px-10 pt-6 pb-0">
-                <div className="flex items-center gap-4 mb-6">
-                    <button
-                        onClick={() => navigate('/dashboard/projects')}
-                        className="p-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-colors"
-                    >
-                        <ArrowLeft size={20} />
-                    </button>
-                    <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl">
-                            <Leaf size={20} />
-                        </div>
-                        <div>
-                            <h1 className="text-xl font-black text-white tracking-tight">
-                                {t('project_dashboard.title')}
-                            </h1>
-                            <p className="text-sm text-slate-400 font-medium">{t('project_dashboard.subtitle')}</p>
-                        </div>
+        <div className="space-y-6">
+            {/* Header */}
+            <div className="flex items-center gap-4">
+                <button
+                    onClick={() => navigate('/dashboard/projects')}
+                    className="p-2.5 bg-white border border-slate-100 hover:bg-slate-50 text-slate-500 rounded-2xl transition-colors shadow-sm"
+                >
+                    <ArrowLeft size={20} />
+                </button>
+                <div className="flex items-center gap-3">
+                    <div className="p-2.5 bg-brand/10 text-brand rounded-2xl">
+                        <Leaf size={22} />
+                    </div>
+                    <div>
+                        <h1 className="text-xl font-black text-slate-800 tracking-tight">
+                            {t('project_dashboard.title')}
+                        </h1>
+                        <p className="text-sm text-slate-500 font-medium">{t('project_dashboard.subtitle')}</p>
                     </div>
                 </div>
+            </div>
 
-                {/* Tabs */}
-                <div className="flex gap-1 overflow-x-auto scrollbar-hide -mb-px">
-                    {tabs.map(tab => (
-                        <Link
-                            key={tab.key}
-                            to={basePath + tab.path}
-                            className={`flex items-center gap-2 px-5 py-3.5 rounded-t-2xl text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all ${isActive(tab.path)
-                                    ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-400'
-                                    : 'text-slate-500 hover:text-slate-300 hover:bg-slate-800/50'
-                                }`}
-                        >
-                            <tab.icon size={16} />
-                            {tab.label}
-                        </Link>
-                    ))}
-                </div>
+            {/* Tabs */}
+            <div className="bg-white rounded-2xl border border-slate-100 p-1.5 shadow-sm flex gap-1 overflow-x-auto scrollbar-hide">
+                {tabs.map(tab => (
+                    <Link
+                        key={tab.key}
+                        to={basePath + tab.path}
+                        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all ${isActive(tab.path)
+                                ? 'bg-brand text-white shadow-lg shadow-brand/20'
+                                : 'text-slate-500 hover:text-brand hover:bg-slate-50'
+                            }`}
+                    >
+                        <tab.icon size={16} />
+                        {tab.label}
+                    </Link>
+                ))}
             </div>
 
             {/* Content */}
-            <div className="bg-slate-900 min-h-[calc(100vh-16rem)]">
-                <div className="p-6 sm:p-10">
-                    <Outlet />
-                </div>
-            </div>
+            <Outlet />
         </div>
     );
 }
