@@ -19,7 +19,7 @@ export default function DashboardLayout() {
         { name: t('admin_dashboard.menu.projects'), icon: Briefcase, href: '/dashboard/admin/projects' },
         { name: t('admin_dashboard.menu.team'), icon: Users, href: '/dashboard/admin/team' },
         { name: t('admin_dashboard.menu.news'), icon: Newspaper, href: '/dashboard/news' },
-        { name: t('admin_dashboard.menu.payments'), icon: CreditCard, href: '/dashboard/payments' },
+        { name: t('admin_dashboard.menu.payments'), icon: CreditCard, href: '/dashboard/admin/payments' },
     ];
 
     const farmerNavigation = [
