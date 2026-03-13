@@ -1,11 +1,12 @@
 import React, { useState, useRef } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Trash2, FileSpreadsheet } from 'lucide-react';
 
 export default function ProjectTransactions() {
     const { t } = useTranslation();
-    const [records, setRecords] = useState([]);
+    const { transactions: records, setTransactions: setRecords } = useOutletContext();
     const [type, setType] = useState('revenue');
     const fileInputRef = useRef(null);
     const [form, setForm] = useState({
@@ -110,7 +111,7 @@ export default function ProjectTransactions() {
                                     <td className="px-4 py-3 text-sm font-bold text-slate-700">{r.date}</td>
                                     <td className="px-4 py-3 text-sm font-bold text-slate-700">{r.description || '-'}</td>
                                     <td className={`px-4 py-3 text-sm font-black ${r.type === 'revenue' ? 'text-brand' : 'text-red-500'}`}>
-                                        {r.type === 'revenue' ? '+' : '-'}{r.amount} TND
+                                        {r.type === 'revenue' ? '+' : '-'}{r.amount} MAD    
                                     </td>
                                     <td className="px-4 py-3">
                                         <button onClick={() => handleDelete(r.id)} className="p-1.5 text-red-400 hover:bg-red-50 rounded-lg transition-colors">

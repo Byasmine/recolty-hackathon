@@ -1,11 +1,12 @@
 import React, { useState, useRef } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Trash2, FileSpreadsheet } from 'lucide-react';
 
 export default function ProjectExtraTransactions() {
     const { t } = useTranslation();
-    const [records, setRecords] = useState([]);
+    const { extra: records, setExtra: setRecords } = useOutletContext();
     const fileInputRef = useRef(null);
     const [form, setForm] = useState({
         amount: '', date: new Date().toISOString().split('T')[0], description: ''
@@ -97,7 +98,7 @@ export default function ProjectExtraTransactions() {
                                 <motion.tr key={r.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="border-b border-slate-50 hover:bg-slate-50/50">
                                     <td className="px-4 py-3 text-sm font-bold text-slate-700">{r.date}</td>
                                     <td className="px-4 py-3 text-sm font-bold text-slate-700">{r.description || '-'}</td>
-                                    <td className="px-4 py-3 text-sm font-black text-amber-500">-{r.amount} TND</td>
+                                    <td className="px-4 py-3 text-sm font-black text-amber-500">-{r.amount} MAD</td>
                                     <td className="px-4 py-3">
                                         <button onClick={() => handleDelete(r.id)} className="p-1.5 text-red-400 hover:bg-red-50 rounded-lg transition-colors">
                                             <Trash2 size={16} />

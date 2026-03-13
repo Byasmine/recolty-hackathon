@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import {
@@ -6,12 +7,11 @@ import {
     FileSpreadsheet, Banknote, Plus, CalendarDays, Filter
 } from 'lucide-react';
 
-// Simulate the global employee list (normally from context/API)
 const globalEmployees = [
-    { id: 1, name: 'Ahmed Mansour', phone: '+216 98 123 456', role: 'Ouvrier agricole' },
-    { id: 2, name: 'Sami Ben Ali', phone: '+216 55 456 789', role: "Chef d'équipe" },
-    { id: 3, name: 'Leila Trabelsi', phone: '+216 20 789 012', role: 'Technicienne' },
-    { id: 4, name: 'Yassine Toumi', phone: '+216 99 234 567', role: 'Ouvrier agricole' },
+    { id: 1, name: 'Ahmed Mansour', phone: '+212 98 123 456', role: 'Ouvrier agricole' },
+    { id: 2, name: 'Sami El Alami', phone: '+212 55 456 789', role: "Chef d'équipe" },
+    { id: 3, name: 'Leila Benali', phone: '+212 20 789 012', role: 'Technicienne' },
+    { id: 4, name: 'Yassine Tazi', phone: '+212 99 234 567', role: 'Ouvrier agricole' },
 ];
 
 const MONTHS_FR = [
@@ -21,7 +21,7 @@ const MONTHS_FR = [
 
 export default function ProjectEmployees() {
     const { t } = useTranslation();
-    const [employees, setEmployees] = useState([]);
+    const { employees, setEmployees } = useOutletContext();
     const [selectedId, setSelectedId] = useState('');
     const [salary, setSalary] = useState('');
     const [advanceEmpId, setAdvanceEmpId] = useState(null);
@@ -265,7 +265,7 @@ export default function ProjectEmployees() {
                                                 {emp.advances.map(adv => (
                                                     <div key={adv.id} className="flex justify-between items-center bg-white rounded-lg px-3 py-1.5 text-xs border border-slate-100">
                                                         <span className="text-slate-500">{adv.date}</span>
-                                                        <span className="font-black text-amber-500">-{adv.amount.toFixed(3)} TND</span>
+                                                        <span className="font-black text-amber-500">-{adv.amount.toFixed(3)} MAD</span>
                                                     </div>
                                                 ))}
                                             </div>

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Trash2, Bell, ClipboardCheck } from 'lucide-react';
 
 export default function ProjectMonitoring() {
     const { t } = useTranslation();
-    const [records, setRecords] = useState([]);
+    const { monitoring: records, setMonitoring: setRecords } = useOutletContext();
     const [form, setForm] = useState({
         type: 'observation', date: new Date().toISOString().split('T')[0], description: '', details: '', status: 'planned', notifications: true
     });

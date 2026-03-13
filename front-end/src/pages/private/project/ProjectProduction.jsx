@@ -1,13 +1,14 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Trash2, Camera, FileSpreadsheet } from 'lucide-react';
 
 export default function ProjectProduction() {
     const { t } = useTranslation();
-    const [records, setRecords] = useState([]);
+    const { production: records, setProduction: setRecords } = useOutletContext();
     const fileInputRef = useRef(null);
-    const [form, setForm] = useState({
+    const [form, setForm] = React.useState({
         quantity: '', unit: 'unités', price: '', date: new Date().toISOString().split('T')[0]
     });
 
@@ -116,7 +117,7 @@ export default function ProjectProduction() {
                                     <td className="px-4 py-3 text-sm font-bold text-slate-700">{r.date}</td>
                                     <td className="px-4 py-3 text-sm font-bold text-slate-400">-</td>
                                     <td className="px-4 py-3 text-sm font-bold text-slate-700">{r.product}</td>
-                                    <td className="px-4 py-3 text-sm font-black text-brand">+{r.revenue} TND</td>
+                                    <td className="px-4 py-3 text-sm font-black text-brand">+{r.revenue} MAD</td>   
                                     <td className="px-4 py-3">
                                         <button onClick={() => handleDelete(r.id)} className="p-1.5 text-red-400 hover:bg-red-50 rounded-lg transition-colors">
                                             <Trash2 size={16} />

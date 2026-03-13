@@ -34,8 +34,8 @@ export default function Pricing() {
         },
         {
             name: t('pricing.professionnel.name'),
-            price: '99',
-            yearlyPrice: '79',
+            price: '20',
+            yearlyPrice: '200',
             period: t('pricing.per_month'),
             features: [
                 t('pricing.professionnel.f1'),
@@ -53,8 +53,8 @@ export default function Pricing() {
         },
         {
             name: t('pricing.entreprise.name'),
-            price: '299',
-            yearlyPrice: '239',
+            price: '100',
+            yearlyPrice: '1000',
             period: t('pricing.per_month'),
             features: [
                 t('pricing.entreprise.f1'),
@@ -188,7 +188,7 @@ export default function Pricing() {
                                             value={isMonthly ? Number(plan.price) : Number(plan.yearlyPrice)}
                                             format={{
                                                 style: 'currency',
-                                                currency: t('pricing.currency') === 'TND' ? 'TND' : 'USD', // Simple logic for now
+                                                currency: t('pricing.currency') === 'MAD' ? 'MAD' : 'USD', // Simple logic for now
                                                 minimumFractionDigits: 0,
                                                 maximumFractionDigits: 0,
                                             }}

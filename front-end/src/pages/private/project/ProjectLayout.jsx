@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet, Link, useLocation, useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -10,6 +10,13 @@ export default function ProjectLayout() {
     const { projectId } = useParams();
     const location = useLocation();
     const navigate = useNavigate();
+
+    // ── Shared project data — passed to all sub-pages via Outlet context ──
+    const [production, setProduction] = useState([]);
+    const [employees, setEmployees] = useState([]);
+    const [transactions, setTransactions] = useState([]);
+    const [extra, setExtra] = useState([]);
+    const [monitoring, setMonitoring] = useState([]);
 
     const tabs = [
         { key: 'dashboard', label: t('project_dashboard.tabs.dashboard'), icon: LayoutDashboard, path: '' },
@@ -69,7 +76,7 @@ export default function ProjectLayout() {
             </div>
 
             {/* Content */}
-            <Outlet />
+            <Outlet context={{ production, setProduction, employees, setEmployees, transactions, setTransactions, extra, setExtra, monitoring, setMonitoring }} />
         </div>
     );
 }
