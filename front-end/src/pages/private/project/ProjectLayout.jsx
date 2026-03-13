@@ -29,7 +29,7 @@ export default function ProjectLayout() {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl border border-slate-200 shadow-2xl shadow-brand/5 p-6 sm:p-8 space-y-6 border-l-4 border-l-brand">
             {/* Header */}
             <div className="flex items-center gap-4">
                 <button
@@ -58,8 +58,8 @@ export default function ProjectLayout() {
                         key={tab.key}
                         to={basePath + tab.path}
                         className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all ${isActive(tab.path)
-                                ? 'bg-brand text-white shadow-lg shadow-brand/20'
-                                : 'text-slate-500 hover:text-brand hover:bg-slate-50'
+                            ? 'bg-brand text-white shadow-lg shadow-brand/20'
+                            : 'text-slate-500 hover:text-brand hover:bg-slate-50'
                             }`}
                     >
                         <tab.icon size={16} />
