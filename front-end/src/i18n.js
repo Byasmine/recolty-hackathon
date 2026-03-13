@@ -483,7 +483,13 @@ const resources = {
                     "role": "Rôle / Fonction",
                     "add_btn": "Affecter",
                     "list_title": "Liste des employés",
-                    "no_employees": "Aucun employé affecté à ce projet."
+                    "no_employees": "Aucun employé affecté à ce projet.",
+                    "select_placeholder": "-- Sélectionner un employé --",
+                    "status_working": "En poste",
+                    "status_done": "Terminé",
+                    "status_absent": "Absent",
+                    "clock_in": "Entrée",
+                    "clock_out": "Sortie"
                 },
                 "transactions": {
                     "title": "Gestion Financière",
@@ -1023,7 +1029,13 @@ const resources = {
                     "role": "Role / Function",
                     "add_btn": "Assign",
                     "list_title": "Employee list",
-                    "no_employees": "No employees assigned to this project."
+                    "no_employees": "No employees assigned to this project.",
+                    "select_placeholder": "-- Select an employee --",
+                    "status_working": "Working",
+                    "status_done": "Done",
+                    "status_absent": "Absent",
+                    "clock_in": "Clock In",
+                    "clock_out": "Clock Out"
                 },
                 "transactions": {
                     "title": "Financial Management",
@@ -1563,7 +1575,13 @@ const resources = {
                     "role": "الدور / الوظيفة",
                     "add_btn": "تعيين",
                     "list_title": "قائمة الموظفين",
-                    "no_employees": "لا يوجد موظفين معينين لهذا المشروع."
+                    "no_employees": "لا يوجد موظفين معينين لهذا المشروع.",
+                    "select_placeholder": "-- اختر موظفًا --",
+                    "status_working": "في العمل",
+                    "status_done": "انتهى",
+                    "status_absent": "غائب",
+                    "clock_in": "دخول",
+                    "clock_out": "خروج"
                 },
                 "transactions": {
                     "title": "الإدارة المالية",

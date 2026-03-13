@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { Trash2, Camera } from 'lucide-react';
+import { Trash2, Camera, FileSpreadsheet } from 'lucide-react';
 
 export default function ProjectProduction() {
     const { t } = useTranslation();
     const [records, setRecords] = useState([]);
+    const fileInputRef = useRef(null);
     const [form, setForm] = useState({
         quantity: '', unit: 'unités', price: '', date: new Date().toISOString().split('T')[0]
     });
@@ -20,6 +21,31 @@ export default function ProjectProduction() {
     };
 
     const handleDelete = (id) => setRecords(records.filter(r => r.id !== id));
+
+    const handleCSVImport = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const lines = ev.target.result.split('\n').filter(l => l.trim());
+            const imported = [];
+            for (let i = 1; i < lines.length; i++) {
+                const cols = lines[i].split(/[,;]/).map(c => c.trim().replace(/^"(.*)"$/, '$1'));
+                if (cols[0]) {
+                    const qty = parseFloat(cols[0]) || 0;
+                    const price = parseFloat(cols[2]) || 0;
+                    imported.push({
+                        id: Date.now() + i, quantity: cols[0], unit: cols[1] || 'unités', price: cols[2] || '0',
+                        date: cols[3] || new Date().toISOString().split('T')[0],
+                        revenue: (qty * price).toFixed(3), product: `${cols[0]} ${cols[1] || 'unités'}`
+                    });
+                }
+            }
+            setRecords([...imported, ...records]);
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+    };
 
     return (
         <div className="space-y-6">
@@ -62,6 +88,11 @@ export default function ProjectProduction() {
                     <button type="submit" className="px-8 py-3 bg-brand text-white font-black rounded-xl hover:bg-emerald-600 transition-colors shadow-lg shadow-brand/20">
                         {t('project_dashboard.production.add_btn')}
                     </button>
+                    <button type="button" onClick={() => fileInputRef.current?.click()}
+                        className="px-6 py-3 bg-slate-50 border border-slate-200 text-slate-600 font-black rounded-xl hover:bg-slate-100 transition-colors flex items-center gap-2">
+                        <FileSpreadsheet size={18} /> CSV
+                    </button>
+                    <input ref={fileInputRef} type="file" accept=".csv,.xlsx,.xls" onChange={handleCSVImport} className="hidden" />
                 </form>
             </div>
 
